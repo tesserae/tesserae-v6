@@ -643,7 +643,57 @@ def check_lockstep(store_path, passage_dir):
     for key in ('ids_total', 'unit_windows', 'names_windows_meta'):
         if str(now[key]) != str(meta.get(key)):
             problems.append(f'{key}: passage index has {now[key]}, entity store was built at {meta.get(key)}')
+    if problems and str(now['unit_windows']) == str(meta.get('unit_windows')):
+        problems.append('the counted-window count is unchanged: if the windows added since the build are all of '
+                        'uncounted scales (coarse, poem), the mention rows are in step and only the stamps are '
+                        'stale; run scripts/build_entity_index.py --restamp with the ids.json the store was built '
+                        'against to check the counted set and bring the stamps up to date')
     return problems
+
+
+def restamp(store_path, out_path, passage_dir, previous_ids_path, log=print):
+    """Bring the lockstep stamps (ids_total, names_windows_meta) of a store up to date when the
+    passage index gained only uncounted windows (the whole-poem scale of 29 November 2026, or
+    coarse windows), so no mention row changed. The store is copied to out_path and the stamps
+    are written on the copy. The check is strict: previous_ids_path is the ids.json the store was
+    built against (its length must equal the stored ids_total), and its counted-window set must
+    equal the live counted-window set window for window, not only in number. Returns the stats
+    dict, or raises ValueError with the reason when the sets differ."""
+    import shutil
+    if os.path.realpath(out_path).startswith('/var/www'):
+        raise ValueError('refusing: out_path must be outside /var/www')
+    c = sqlite3.connect(f'file:{store_path}?mode=ro', uri=True)
+    meta = dict(c.execute('select key, value from meta'))
+    store_windows = {r[0] for r in c.execute('select window_id from windows')}
+    c.close()
+    previous = json.load(open(previous_ids_path))
+    if str(len(previous)) != str(meta.get('ids_total')):
+        raise ValueError(f'{previous_ids_path} holds {len(previous)} ids, the store was built at {meta.get("ids_total")}: '
+                         'not the ids.json the store was built against')
+    before = unit_windows(previous)
+    now = fingerprint(os.path.join(passage_dir, 'ids.json'), os.path.join(passage_dir, 'window_names.db'))
+    live = unit_windows(json.load(open(os.path.join(passage_dir, 'ids.json'))))
+    if before != live:
+        gained, lost = len(live - before), len(before - live)
+        raise ValueError(f'the counted-window set changed: {gained} counted windows gained, {lost} lost; '
+                         'a restamp would hide missing mention rows, rebuild or add the works instead')
+    if str(len(before)) != str(meta.get('unit_windows')):
+        raise ValueError(f'the store says {meta.get("unit_windows")} counted windows, the previous ids.json gives {len(before)}')
+    stats = {'ids_total_before': meta.get('ids_total'), 'ids_total_after': str(now['ids_total']),
+             'names_windows_meta_before': meta.get('names_windows_meta'), 'names_windows_meta_after': str(now['names_windows_meta']),
+             'unit_windows': len(before), 'store_windows_outside_counted_set': len(store_windows - live)}
+    shutil.copy2(store_path, out_path)
+    db = sqlite3.connect(out_path)
+    for key in ('ids_total', 'names_windows_meta'):
+        db.execute('delete from meta where key = ?', (key,))
+        db.execute('insert into meta values (?, ?)', (key, stats[f'{key}_after']))
+    db.execute("delete from meta where key = 'restamped'")
+    db.execute("insert into meta values ('restamped', ?)",
+               (json.dumps({'when': time.strftime('%Y-%m-%d %H:%M:%S'), 'previous_ids': os.path.basename(previous_ids_path), **stats}),))
+    db.commit()
+    db.close()
+    log('restamped', json.dumps(stats))
+    return stats
 
 
 # ---------------------------------------------------------------- read side

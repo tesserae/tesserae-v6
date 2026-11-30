@@ -107,6 +107,51 @@ def test_lockstep_check_reports_a_store_left_behind(tmp_path):
     assert any('unit_windows' in p for p in problems)
 
 
+def test_restamp_when_only_uncounted_windows_were_added(tmp_path):
+    pdir = _passage_dir(tmp_path)
+    out = str(tmp_path / 'entities.sqlite')
+    ei.build_store(KEYS, pdir, out, stoplist_path=_stoplist(tmp_path, {}), log=lambda *_: None)
+    assert ei.check_lockstep(out, pdir) == []
+    ids_path = os.path.join(pdir, 'ids.json')
+    previous = os.path.join(pdir, 'ids.json.bak-poem')
+    os.rename(ids_path, previous)
+    ids = json.load(open(previous))
+    json.dump(ids + ['w:poem:0', 'w:coarse:0'], open(ids_path, 'w'))
+    names = sqlite3.connect(os.path.join(pdir, 'window_names.db'))
+    names.execute("update meta set value = '5' where key = 'windows'")
+    names.commit()
+    names.close()
+    problems = ei.check_lockstep(out, pdir)
+    assert any(p.startswith('ids_total') for p in problems)
+    assert any(p.startswith('names_windows_meta') for p in problems)
+    assert not any(p.startswith('unit_windows') for p in problems)
+    assert any('--restamp' in p for p in problems)
+    stamped = str(tmp_path / 'entities.restamped.sqlite')
+    stats = ei.restamp(out, stamped, pdir, previous, log=lambda *_: None)
+    assert stats['ids_total_after'] == '5' and stats['names_windows_meta_after'] == '5'
+    assert ei.check_lockstep(stamped, pdir) == []
+    # the original store is untouched
+    assert ei.check_lockstep(out, pdir) != []
+
+
+def test_restamp_refuses_when_a_counted_window_was_added(tmp_path):
+    import pytest
+    pdir = _passage_dir(tmp_path)
+    out = str(tmp_path / 'entities.sqlite')
+    ei.build_store(KEYS, pdir, out, stoplist_path=_stoplist(tmp_path, {}), log=lambda *_: None)
+    ids_path = os.path.join(pdir, 'ids.json')
+    previous = os.path.join(pdir, 'ids.json.bak')
+    os.rename(ids_path, previous)
+    json.dump(json.load(open(previous)) + ['w2:fine:0'], open(ids_path, 'w'))
+    with pytest.raises(ValueError, match='counted-window set changed: 1 counted windows gained'):
+        ei.restamp(out, str(tmp_path / 'x.sqlite'), pdir, previous, log=lambda *_: None)
+    assert not os.path.exists(tmp_path / 'x.sqlite')
+    # the wrong previous file is refused too
+    json.dump(['a:fine:0'], open(tmp_path / 'wrong.json', 'w'))
+    with pytest.raises(ValueError, match='not the ids.json the store was built against'):
+        ei.restamp(out, str(tmp_path / 'y.sqlite'), pdir, str(tmp_path / 'wrong.json'), log=lambda *_: None)
+
+
 class _FakeResolver:
     """Stands in for backend.entity_lemma.Resolver: a fixed form-to-lemma map."""
     source = {}
