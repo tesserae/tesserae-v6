@@ -75,7 +75,7 @@ def _languages():
 
 def _scale():
     s = (request.args.get('scale') or '').strip().lower()
-    return s if s in ('fine', 'coarse') else None
+    return s if s in ('fine', 'coarse', 'poem') else None
 
 
 def _reader_wanted():
@@ -1299,7 +1299,7 @@ def compare_works_route():
     """Theme comparison of two works or books, by content rather than words.
 
     GET /api/passages/compare?work_a=vergil.aeneid.part.1&work_b=lucan.bellum_civile.part.1
-        [&scale=fine|coarse&limit=50&per_window=3&with_phrases=1]
+        [&scale=fine|coarse|poem&limit=50&per_window=3&with_phrases=1]
     Every window of work_a is scored against every window of work_b on the
     Similar Passages vectors; the best pairs come back with both windows'
     descriptions and a confidence block (median baseline, head lift, level).
@@ -1311,7 +1311,7 @@ def compare_works_route():
     if not work_a or not work_b:
         return jsonify({'error': 'work_a and work_b are required', 'pairs': []})
     scale = (request.args.get('scale') or 'fine').strip()
-    if scale not in ('fine', 'coarse'):
+    if scale not in ('fine', 'coarse', 'poem'):
         scale = 'fine'
     with_phrases = (request.args.get('with_phrases') or '').strip().lower() in ('1', 'true', 'yes')
     out = passage_index.compare_works(

@@ -3749,7 +3749,9 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 Every text in the corpus is cut into overlapping <strong>passage windows</strong>:
                 twelve lines starting a new window every six, and a coarser thirty lines every
                 fifteen. Since October 2026 a long prose work (about a thousand works) is cut instead into
-                paragraph-sized windows, and its chapter-sized windows are dropped. The overlap matters, because a passage that straddles a boundary would
+                paragraph-sized windows, and its chapter-sized windows are dropped. Since 29 November 2026 a collection of short poems (the
+                Greek Anthology, Martial, Catullus, Sappho, the Persian and Urdu divans and 370 more) also has one window per whole poem or
+                fragment of 4 to 30 lines, so a short poem is described whole and not only in the pieces the line count cuts. The overlap matters, because a passage that straddles a boundary would
                 otherwise be split down the middle and neither half would describe it.
               </p>
               <p className="text-gray-700 text-sm mb-3">
@@ -3764,7 +3766,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 the theme words as tags. The tags are the model&rsquo;s own words for that window,
                 not a controlled list, so &ldquo;transience&rdquo; on one passage and
                 &ldquo;impermanence&rdquo; on another mean the same thing. There are about
-                a million descriptions on the site (1,006,240 since 10 November 2026), covering Latin, Greek, English, Coptic,
+                a million descriptions on the site (1,018,442 since 29 November 2026), covering Latin, Greek, English, Coptic,
                 Hebrew, Persian and Urdu, with a few works in Italian, Old French and Middle
                 High German. This is why a Persian passage can answer an English description of a Greek scene.
                 Nothing is being translated and no words are being matched.
