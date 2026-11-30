@@ -7,6 +7,8 @@
     venv/bin/python scripts/build_entity_index.py --documents [--out STORE] [--documents-dir DIR]
     venv/bin/python scripts/build_entity_index.py --catalog [--out STORE]
     venv/bin/python scripts/build_entity_index.py --check [--documents-dir DIR]
+    venv/bin/python scripts/build_entity_index.py --restamp --store LIVE_STORE --out NEW_STORE \
+        --previous-ids OLD_ids.json [--passage-dir DIR]
     venv/bin/python scripts/build_entity_index.py --works STEMS.txt --store LIVE_STORE --out NEW_STORE \
         --entities-json KEYS.json [--decisions FILE]... [--token-blocks FILE] [--report report.json] [--cache FILE]
 
@@ -20,6 +22,12 @@ stage 2b tables are missing. --catalog (the search catalog stored as a table, ru
 hold one line count once) and --documents (the inscriptions and papyri that name each entity)
 add their tables to the store given by --out in place; run them after a build, on a copy, then
 swap in. --documents reads the production documents index read-only. Under 4 GB.
+--restamp is for the case where the passage index gained only windows of uncounted scales (whole-poem
+windows, coarse windows), so no mention row changed and --check reports only the ids_total and
+names_windows_meta stamps. It copies --store to --out (outside /var/www) and writes the two stamps on the
+copy, after checking that --previous-ids (the ids.json the store was built against, kept as a dated .bak
+beside the live one) has the stored ids_total and the same counted-window set, window for window, as the
+live ids.json. It refuses otherwise. Seconds; under 4 GB.
 --works adds the mention rows of works added after the store was built (STEMS.txt: one work stem a line,
 such as plotinus.enneades, which covers its .part.N windows) to a COPY of the store, --store, written to
 --out. Existing rows are never rebuilt, so the hand passes stay (see backend/entity_new_works.py). Under
@@ -79,6 +87,9 @@ def main():
     ap.add_argument('--no-audit-fixes', action='store_true',
                     help='lemma matcher only: skip the stage 1c drops and overrides (the stage 1b table).')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--restamp', action='store_true',
+                    help='copy --store to --out and bring its lockstep stamps up to date when only uncounted windows were added')
+    ap.add_argument('--previous-ids', default=None, help='--restamp: the ids.json the store was built against')
     ap.add_argument('--works', help='file with one work stem a line: add the mentions of these works to a copy of --store')
     ap.add_argument('--store', help='--works: the store to copy (read only)')
     ap.add_argument('--decisions', action='append', default=[],
@@ -125,6 +136,16 @@ def main():
         return 0
     if a.works:
         return run_works(a)
+    if a.restamp:
+        if not (a.store and a.out and a.previous_ids):
+            print('--restamp needs --store, --out and --previous-ids', file=sys.stderr)
+            return 2
+        try:
+            ei.restamp(a.store, a.out, a.passage_dir, a.previous_ids)
+        except ValueError as e:
+            print('refusing:', e, file=sys.stderr)
+            return 1
+        return 0
     if a.check:
         from backend import entity_extras as ex
         problems = ei.check_lockstep(a.out, a.passage_dir) + (ex.extras_problems(a.out, docs_dir) if os.path.exists(a.out) else [])
