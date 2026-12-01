@@ -555,8 +555,70 @@ def extras_problems(store_path, documents_dir=None):
         problems.append('document_mentions not built: run scripts/build_entity_index.py --documents')
     elif documents_dir and meta.get('documents_fingerprint') != documents_fingerprint(documents_dir):
         problems.append('document_mentions was built against a different documents index: '
-                        f'{meta.get("documents_fingerprint")} then, {documents_fingerprint(documents_dir)} now')
+                        f'{meta.get("documents_fingerprint")} then, {documents_fingerprint(documents_dir)} now. '
+                        'If every linked document is still in the index, scripts/build_entity_index.py '
+                        '--restamp-documents --store LIVE --out COPY rewrites the recorded sizes without changing a row; '
+                        'it refuses when a linked document is gone')
     return problems
+
+
+def index_document_ids(documents_dir):
+    """The document ids each documents index holds, by language: the part of a line's ref before the
+    first space, which is the doc_id build_document_mentions writes."""
+    out = {}
+    for lang in ('la', 'grc'):
+        path = os.path.join(documents_dir, f'{lang}_documents_index.db')
+        if not os.path.exists(path):
+            continue
+        src = sqlite3.connect(f'file:{path}?mode=ro&immutable=1', uri=True)
+        out[lang] = {ref.split(' ', 1)[0] for (ref,) in src.execute('select distinct ref from lines')}
+        src.close()
+    return out
+
+
+def restamp_documents(store_path, out_path, documents_dir, log=print):
+    """Bring the documents_fingerprint stamp of a store up to date when the documents index changed
+    in ways that removed no document the table links (the Greek index of 22 October 2026 dropped
+    placeholder papyri the table never linked, the Latin index of 24 October changed the text of the
+    lines). The store is copied to out_path and the stamp is written on the copy; no row of
+    document_mentions changes. The check is strict: every (language, doc_id) in document_mentions must
+    be a document of the current index, else ValueError with the count and examples. Returns the
+    stats dict."""
+    import shutil
+    if os.path.realpath(out_path).startswith('/var/www'):
+        raise ValueError('refusing: out_path must be outside /var/www')
+    c = sqlite3.connect(f'file:{store_path}?mode=ro', uri=True)
+    meta = dict(c.execute('select key, value from meta'))
+    if 'document_mentions' not in meta:
+        c.close()
+        raise ValueError('document_mentions not built: nothing to restamp, run --documents')
+    linked = {}
+    for lang, doc in c.execute('select distinct language, doc_id from document_mentions'):
+        linked.setdefault(lang, set()).add(doc)
+    rows = c.execute('select count(*) from document_mentions').fetchone()[0]
+    c.close()
+    index = index_document_ids(documents_dir)
+    missing = {lang: sorted(docs - index.get(lang, set())) for lang, docs in linked.items()}
+    n_missing = sum(len(v) for v in missing.values())
+    if n_missing:
+        examples = [f'{lang} {d}' for lang, v in missing.items() for d in v[:5]]
+        raise ValueError(f'{n_missing} linked documents are no longer in the index '
+                         f'({", ".join(f"{lang} {len(v)}" for lang, v in missing.items() if v)}), e.g. {examples[:8]}; '
+                         'a restamp would hide rows that point at removed documents, rebuild instead')
+    after = documents_fingerprint(documents_dir)
+    stats = {'documents_fingerprint_before': meta.get('documents_fingerprint'), 'documents_fingerprint_after': after,
+             'rows': rows, 'linked_documents': {lang: len(v) for lang, v in linked.items()},
+             'index_documents': {lang: len(v) for lang, v in index.items()}, 'missing': 0}
+    shutil.copy2(store_path, out_path)
+    db = sqlite3.connect(out_path)
+    db.execute("delete from meta where key in ('documents_fingerprint', 'documents_restamped')")
+    db.execute("insert into meta values ('documents_fingerprint', ?)", (after,))
+    db.execute("insert into meta values ('documents_restamped', ?)",
+               (json.dumps({'when': time.strftime('%Y-%m-%d %H:%M:%S'), **stats}),))
+    db.commit()
+    db.close()
+    log('restamped documents', json.dumps(stats))
+    return stats
 
 
 def match_folded(f, exact, stems, lang):

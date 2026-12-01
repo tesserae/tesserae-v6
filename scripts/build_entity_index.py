@@ -9,6 +9,8 @@
     venv/bin/python scripts/build_entity_index.py --check [--documents-dir DIR]
     venv/bin/python scripts/build_entity_index.py --restamp --store LIVE_STORE --out NEW_STORE \
         --previous-ids OLD_ids.json [--passage-dir DIR]
+    venv/bin/python scripts/build_entity_index.py --restamp-documents --store LIVE_STORE --out NEW_STORE \
+        [--documents-dir DIR]
     venv/bin/python scripts/build_entity_index.py --works STEMS.txt --store LIVE_STORE --out NEW_STORE \
         --entities-json KEYS.json [--decisions FILE]... [--token-blocks FILE] [--report report.json] [--cache FILE]
 
@@ -28,6 +30,10 @@ names_windows_meta stamps. It copies --store to --out (outside /var/www) and wri
 copy, after checking that --previous-ids (the ids.json the store was built against, kept as a dated .bak
 beside the live one) has the stored ids_total and the same counted-window set, window for window, as the
 live ids.json. It refuses otherwise. Seconds; under 4 GB.
+--restamp-documents is the same for the documents_fingerprint stamp (the sizes of the two documents indexes
+recorded when the document_mentions table was built): when the index changed but every document the table
+links is still in it, the copy gets the current sizes and no row changes. It refuses when a linked document
+is gone. Under 2 GB.
 --works adds the mention rows of works added after the store was built (STEMS.txt: one work stem a line,
 such as plotinus.enneades, which covers its .part.N windows) to a COPY of the store, --store, written to
 --out. Existing rows are never rebuilt, so the hand passes stay (see backend/entity_new_works.py). Under
@@ -90,6 +96,9 @@ def main():
     ap.add_argument('--restamp', action='store_true',
                     help='copy --store to --out and bring its lockstep stamps up to date when only uncounted windows were added')
     ap.add_argument('--previous-ids', default=None, help='--restamp: the ids.json the store was built against')
+    ap.add_argument('--restamp-documents', action='store_true',
+                    help='copy --store to --out and write the current documents-index sizes on the copy, '
+                         'after checking that every document the table links is still in the index')
     ap.add_argument('--works', help='file with one work stem a line: add the mentions of these works to a copy of --store')
     ap.add_argument('--store', help='--works: the store to copy (read only)')
     ap.add_argument('--decisions', action='append', default=[],
@@ -142,6 +151,17 @@ def main():
             return 2
         try:
             ei.restamp(a.store, a.out, a.passage_dir, a.previous_ids)
+        except ValueError as e:
+            print('refusing:', e, file=sys.stderr)
+            return 1
+        return 0
+    if a.restamp_documents:
+        if not (a.store and a.out):
+            print('--restamp-documents needs --store and --out', file=sys.stderr)
+            return 2
+        from backend import entity_extras as ex
+        try:
+            ex.restamp_documents(a.store, a.out, docs_dir)
         except ValueError as e:
             print('refusing:', e, file=sys.stderr)
             return 1

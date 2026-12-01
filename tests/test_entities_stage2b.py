@@ -258,3 +258,38 @@ def test_formulas_and_mostly_lower_case_words_are_left_out_of_the_documents(tmp_
     assert counts['excluded_forms_la'] == {'rusellanorum': 1, 'rusellae': 1}
     rows = extras.build_document_mentions(store, d, log=lambda *a: None)['rows']
     assert rows == 2
+
+
+def test_restamp_documents_when_the_index_changed_but_every_linked_document_remains(documents, store, tmp_path):
+    d = os.environ['TESSERAE_DOCUMENTS_INDEX_DIR']
+    path = os.path.join(d, 'la_documents_index.db')
+    c = sqlite3.connect(path)
+    c.executemany('insert into lines values (1, ?, ?, ?, ?)',      # 300 documents added, so the file grows
+                  [(f'edr:B{i}', 'Rusellae in agro ' * 20, '[]', json.dumps(['rusellae', 'in', 'agro'] * 20)) for i in range(300)])
+    c.commit()
+    c.close()
+    problems = extras.extras_problems(store, d)
+    assert any('built against a different documents index' in p and '--restamp-documents' in p for p in problems)
+    out = str(tmp_path / 'entities.docstamped.sqlite')
+    stats = extras.restamp_documents(store, out, d, log=lambda *a: None)
+    assert stats['missing'] == 0 and stats['linked_documents'] == {'la': 2} and stats['index_documents']['la'] == 302
+    assert stats['documents_fingerprint_before'] != stats['documents_fingerprint_after']
+    assert not any('different documents index' in p for p in extras.extras_problems(out, d))
+    live = sqlite3.connect(store)
+    copy = sqlite3.connect(out)
+    assert live.execute('select * from document_mentions order by 1,2,3,4').fetchall() == \
+        copy.execute('select * from document_mentions order by 1,2,3,4').fetchall()
+    assert 'documents_restamped' in dict(copy.execute('select key, value from meta'))
+    # the original store is untouched
+    assert any('different documents index' in p for p in extras.extras_problems(store, d))
+
+
+def test_restamp_documents_refuses_when_a_linked_document_is_gone(documents, store, tmp_path):
+    d = os.environ['TESSERAE_DOCUMENTS_INDEX_DIR']
+    c = sqlite3.connect(os.path.join(d, 'la_documents_index.db'))
+    c.execute("delete from lines where ref = 'edr:A2'")
+    c.commit()
+    c.close()
+    with pytest.raises(ValueError, match='1 linked documents are no longer in the index \\(la 1\\)'):
+        extras.restamp_documents(store, str(tmp_path / 'x.sqlite'), d, log=lambda *a: None)
+    assert not os.path.exists(tmp_path / 'x.sqlite')
