@@ -525,10 +525,6 @@ export const fetchAdminRequests = (params, signal) => adminRequest(`/api/admin/r
 export const fetchAdminRequest = (id, signal) => adminRequest(`/api/admin/requests/${id}`, {
   credentials: 'include', signal
 });
-export const approveAdminRequestQuick = (authHeaders, id) => adminRequest(`/api/admin/requests/${id}/approve`, {
-  method: 'POST',
-  headers: authHeaders
-});
 export const updateAdminRequest = (authHeaders, id, body) => adminRequest(`/api/admin/requests/${id}`, {
   method: 'PUT',
   headers: { ...JSON_TYPE, ...authHeaders },
@@ -538,7 +534,10 @@ export const deleteAdminRequest = (authHeaders, id) => adminRequest(`/api/admin/
   method: 'DELETE',
   headers: authHeaders
 });
-export const approveAdminRequest = (authHeaders, id, body) => adminRequest(`/api/admin/requests/${id}/approve`, {
+// Approves the request and returns the files for its pull request (the .tess file and the
+// record entries). Writes nothing to the server: the text goes live through the pull request
+// and the standard procedure (docs/DATA_OPERATIONS.md, "Adding a text").
+export const prepareAdminRequest = (authHeaders, id, body) => adminRequest(`/api/admin/requests/${id}/prepare`, {
   method: 'POST',
   headers: { ...JSON_TYPE, ...authHeaders },
   body: JSON.stringify(body)
