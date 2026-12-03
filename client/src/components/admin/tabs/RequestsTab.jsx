@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { LANG_NAMES } from '../adminConstants';
 import Pagination from '../../common/Pagination';
 import {
-  fetchAdminRequests, fetchAdminRequest, approveAdminRequestQuick, updateAdminRequest,
-  deleteAdminRequest, approveAdminRequest
+  fetchAdminRequests, fetchAdminRequest, updateAdminRequest,
+  deleteAdminRequest, prepareAdminRequest
 } from '../../../utils/api';
 
 const REQUEST_STATUSES = ['pending', 'approved', 'rejected', 'completed'];
@@ -38,11 +38,25 @@ const parseApiResponse = (outcome, fallbackMessage) => {
   return data;
 };
 
-export default function RequestsTab({ authHeaders, onRefresh }) {
+// Hands the browser a file to save (the prepared .tess file or the record entries).
+const downloadText = (name, text, type = 'text/plain') => {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+};
+
+export default function RequestsTab({ authHeaders }) {
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [editingRequest, setEditingRequest] = useState(null);
   const [savingRequest, setSavingRequest] = useState(false);
   const [tessPreview, setTessPreview] = useState('');
+  // The answer of the prepare step: the .tess file and the record entries for the pull request.
+  const [prepared, setPrepared] = useState(null);
   const [query, setQuery] = useState({ page: 1, perPage: 50, status: 'all', hideCompleted: true, sort: 'status' });
   const [list, setList] = useState({ requests: [], total: 0, pages: 0, pending_count: 0 });
   const [listLoading, setListLoading] = useState(true);
@@ -94,15 +108,6 @@ export default function RequestsTab({ authHeaders, onRefresh }) {
   }, [query, reloadKey]);
 
   useEffect(() => () => detailController.current?.abort(), []);
-
-  const approveRequest = async (requestId) => {
-    try {
-      await approveAdminRequestQuick(authHeaders, requestId);
-      onRefresh();
-    } catch (err) {
-      console.error('Failed to approve request:', err);
-    }
-  };
 
   const setRequestStatus = async (requestId, status) => {
     try {
@@ -174,9 +179,14 @@ export default function RequestsTab({ authHeaders, onRefresh }) {
     }
     const safeAuthor = author.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9._-]/g, '');
     const safeWork = work.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9._-]/g, '');
-    const lines = rawContent.split('\n').filter(l => l.trim());
-    const formatted = lines.slice(0, 10).map((line, idx) => {
-      return `<${safeAuthor}.${safeWork}.${idx + 1}> ${line.trim()}`;
+    // The same rule as backend/request_bundle.py: blank lines dropped, a line that
+    // already carries a tag kept, every other line numbered in sequence.
+    const lines = rawContent.split('\n').map(l => l.trim()).filter(Boolean);
+    let n = 0;
+    const formatted = lines.slice(0, 10).map((line) => {
+      if (line.startsWith('<') && line.includes('>')) return line;
+      n += 1;
+      return `<${safeAuthor}.${safeWork}.${n}> ${line}`;
     });
     if (lines.length > 10) {
       formatted.push(`... and ${lines.length - 10} more lines`);
@@ -221,7 +231,10 @@ export default function RequestsTab({ authHeaders, onRefresh }) {
     setSavingRequest(false);
   };
 
-  const approveWithEdits = async () => {
+  // Approve: save any edits, then ask the server for the files of the pull request.
+  // The server writes nothing; the text goes live through the pull request and the
+  // standard procedure (see the explanation at the top of the tab).
+  const prepareFiles = async () => {
     if (!selectedRequest || !editingRequest) return;
     setSavingRequest(true);
     let saveCompleted = false;
@@ -249,39 +262,17 @@ export default function RequestsTab({ authHeaders, onRefresh }) {
         saveCompleted = true;
       }
 
-      const approveRequestInternal = async (overwrite = false) => {
-        const approveRes = await approveAdminRequest(authHeaders, selectedRequest.id, {
-          content: editingRequest.content, overwrite
-        });
-        return parseApiResponse(approveRes, 'Failed to approve and add text to corpus');
-      };
-
-      try {
-        await approveRequestInternal(false);
-      } catch (err) {
-        if (err?.status === 409) {
-          const shouldOverwrite = window.confirm(
-            `${err.message}\n\nA matching text already exists. Do you want to overwrite it?`
-          );
-          if (!shouldOverwrite) {
-            window.alert('Approval cancelled. Existing corpus text was not overwritten.');
-            return;
-          }
-          await approveRequestInternal(true);
-        } else {
-          throw err;
-        }
-      }
-
+      const res = await prepareAdminRequest(authHeaders, selectedRequest.id, { content: editingRequest.content });
+      const bundle = await parseApiResponse(res, 'Failed to prepare the files for this request');
+      setPrepared(bundle);
       reloadList();
-      onRefresh(); // corpus totals changed
       setSelectedRequest(null);
     } catch (err) {
       const message = saveCompleted
-        ? `Approval failed after saving edits: ${err.message || 'Unknown error'}`
-        : (err.message || 'Failed to approve request');
+        ? `Preparing the files failed after saving edits: ${err.message || 'Unknown error'}`
+        : (err.message || 'Failed to prepare the files for this request');
       window.alert(message);
-      console.error('Failed to approve request:', err);
+      console.error('Failed to prepare request files:', err);
     } finally {
       setSavingRequest(false);
     }
@@ -299,6 +290,33 @@ export default function RequestsTab({ authHeaders, onRefresh }) {
   return (
     <>
       <div className="space-y-4">
+        <details className="border border-gray-200 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-700">
+          <summary className="cursor-pointer font-medium text-gray-900">How a text gets onto the site</summary>
+          <div className="mt-2 space-y-2">
+            <p>
+              A request made with the Suggest a change form arrives here with the text the requester
+              supplied. Approve &amp; prepare files checks the names, numbers the lines, and produces the
+              .tess file and the record entries (the credit row, the author&apos;s dates, the provenance
+              entry and an empty description) from the fields of this form. It writes nothing to the
+              server.
+            </p>
+            <p>
+              Download the files, put them on a branch of the public repository, and open a pull request,
+              as Stage B of the standard procedure in docs/DATA_OPERATIONS.md describes. After the pull
+              request merges, the procedure runs on the server (the lemma cache, the index, the word
+              frequencies, the line vectors, the passage windows and their descriptions, the names table,
+              the reuse table, the map and the downloads), and the text is live when the coverage check
+              passes, and the request is then marked completed. A request marked approved has its files
+              prepared and its pull request still open.
+            </p>
+            <p>
+              Until 3 December 2026 this button wrote the file into the live texts folder and ran four of
+              the twenty-eight steps, so the site held texts that the repository did not. That route is
+              closed.
+            </p>
+          </div>
+        </details>
+
         <div className="flex justify-between items-center">
           <h3 className="font-medium text-gray-900">Text Requests</h3>
           <div className="flex items-center gap-3">
@@ -710,13 +728,65 @@ export default function RequestsTab({ authHeaders, onRefresh }) {
                   {savingRequest ? 'Saving...' : 'Save Changes'}
                 </button>
                 <button
-                  onClick={approveWithEdits}
+                  onClick={prepareFiles}
                   disabled={savingRequest || !editingRequest.content}
                   className="px-4 py-2 bg-red-800 text-white rounded hover:bg-red-900 disabled:opacity-50"
+                  title="Approves the request and prepares the .tess file and record entries for the pull request. Writes nothing to the server."
                 >
-                  {savingRequest ? 'Processing...' : 'Approve & Add to Corpus'}
+                  {savingRequest ? 'Preparing...' : 'Approve & prepare files'}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {prepared && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+            <h3 className="text-lg font-semibold text-gray-900">Files prepared for the pull request</h3>
+            <p className="text-sm text-gray-700">
+              {prepared.filename || 'The .tess file'}{prepared.lines ? ` (${prepared.lines} lines)` : ''}. Nothing was
+              written to the server. The text goes live through the pull request and the standard procedure,
+              and the request is marked approved until then.
+            </p>
+            {prepared.exists_in_corpus && (
+              <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded p-2">
+                A file with this name is already in the live texts folder. The pull request would replace it.
+              </p>
+            )}
+            <div className="flex gap-2 flex-wrap">
+              <button
+                onClick={() => downloadText(prepared.filename || 'text.tess', prepared.tess || '')}
+                className="px-3 py-1.5 text-sm bg-red-700 text-white rounded hover:bg-red-800"
+              >
+                Download the .tess file
+              </button>
+              <button
+                onClick={() => downloadText(`${prepared.text_id || 'text'}.records.json`,
+                  JSON.stringify(prepared.records || {}, null, 2), 'application/json')}
+                className="px-3 py-1.5 text-sm bg-gray-100 text-gray-800 border border-gray-300 rounded hover:bg-gray-200"
+              >
+                Download the record entries
+              </button>
+            </div>
+            {prepared.tess && (
+              <pre className="text-xs bg-gray-50 border rounded p-3 whitespace-pre-wrap overflow-x-auto">
+                {prepared.tess.split('\n').slice(0, 8).join('\n')}
+              </pre>
+            )}
+            {Array.isArray(prepared.next_steps) && prepared.next_steps.length > 0 && (
+              <ol className="list-decimal pl-5 text-sm text-gray-700 space-y-1">
+                {prepared.next_steps.map((step, i) => <li key={i}>{step}</li>)}
+              </ol>
+            )}
+            <div className="flex justify-end">
+              <button
+                onClick={() => setPrepared(null)}
+                className="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-50"
+              >
+                Close
+              </button>
             </div>
           </div>
         </div>
