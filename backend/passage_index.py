@@ -784,7 +784,7 @@ def _ensure_loaded():
             _prose_works, _shadowed = _compute_prose_sets()
             if _prose_works:
                 logger.info('[PASSAGES] %d works have prose-scale windows; '
-                            '%d of their fine windows are left out of ranking',
+                            '%d of their fine and coarse windows are left out of ranking',
                             len(_prose_works), len(_shadowed))
             logger.info('[PASSAGES] index ready: %d windows, %d works, dim %d',
                         len(_ids), len(_by_work), _emb.shape[1])
@@ -891,17 +891,23 @@ _SCORE_THREADS = min(16, max(2, (os.cpu_count() or 4) - 2))
 
 
 def _compute_prose_sets():
-    """(works with prose-scale windows, row indices of those works' fine windows),
-    from the per-row arrays."""
+    """(works with prose-scale windows, row indices of those works' fine and
+    coarse windows), from the per-row arrays.
+
+    The coarse (30-section) windows joined the shadow on 3 December 2026 (N.C.'s
+    decision after the test within Valerius Maximus): one such window covered a
+    whole chapter, so it answered a chapter's question by containing it, and the
+    prose windows cover the same text in chapter-sized pieces.
+    """
     import numpy as np
     if _scale_ix is None or not len(_scale_ix):
         return set(), set()
     prose = [ix for ix, s in enumerate(_scale_names) if s == 'prose']
-    fine = [ix for ix, s in enumerate(_scale_names) if s == 'fine']
+    covered = [ix for ix, s in enumerate(_scale_names) if s in ('fine', 'coarse')]
     prose_work_ix = np.unique(_work_ix[np.isin(_scale_ix, prose)])
     works = {_work_names[w] for w in prose_work_ix.tolist() if _work_names[w]}
     keep = [w for w in prose_work_ix.tolist() if _work_names[w]]
-    shadowed = set(np.flatnonzero(np.isin(_scale_ix, fine)
+    shadowed = set(np.flatnonzero(np.isin(_scale_ix, covered)
                                   & np.isin(_work_ix, keep)).tolist())
     return works, shadowed
 
@@ -1219,9 +1225,13 @@ def _rank(scores, limit, exclude_work=None, languages=None, scale=None,
         if dedup and r.get('scale') == 'prose':
             # Prose windows are pieces of one chapter, so they share a
             # reference and do not overlap: only the same piece twice is a
-            # duplicate.
+            # duplicate. The key is the reference AS WRITTEN, not its numbers:
+            # Valerius Maximus files his Roman and foreign examples as 4.7.1
+            # and 4.7(ext).1, which have the same numbers, and keying on the
+            # numbers dropped one of every such pair (142 of the work's 639
+            # prose windows) from every list (found 2 December 2026).
             spans = seen.setdefault((work, 'prose'), [])
-            key = (_ref_coords(r.get('ref_start')), r.get('sub'))
+            key = (str(r.get('ref_start') or ''), str(r.get('ref_end') or ''), r.get('sub'))
             if key in spans:
                 continue
             spans.append(key)

@@ -36,6 +36,7 @@ from backend.services import get_user_location, is_connector_request, log_search
 from backend import passage_index
 from backend import lexical_density
 from backend import reader_rerank
+from backend import reader_gateway
 from backend import translations
 from backend import machine_translation
 from backend import window_texts
@@ -230,7 +231,18 @@ def theme_search():
     # leaves the response exactly as it was, with no 'reader' field at all,
     # so a request made before this feature existed gets the same answer.
     if reader_on and out.get('results'):
-        out['results'], reader_meta = reader_rerank.apply(q, out['results'])
+        # A search restricted to ONE work is read by the gateway model instead
+        # (backend/reader_gateway.py, N.C. 2026-12-03): every window of the
+        # work is about the work's subject, and the small reader could not tell
+        # a scene from its reverse there. The whole fetched list (READER_HEADS
+        # windows) is scored. When the gateway does not answer, the list stays
+        # in similarity order, as it does when the reader service is down.
+        one_work = (only_works is not None
+                    and len({passage_index.base_work(w) for w in only_works}) == 1)
+        if one_work and reader_gateway.configured():
+            out['results'], reader_meta = reader_gateway.apply(q, out['results'])
+        else:
+            out['results'], reader_meta = reader_rerank.apply(q, out['results'])
         out['reader'] = reader_meta
         out['results'] = out['results'][offset:offset + limit]
     scope, src, tgt = _theme_scope(author_arg, works_arg)

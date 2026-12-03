@@ -1611,7 +1611,13 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 description written for each passage and the closest passages come back.
               </p>
               <p className="text-gray-700 mb-4">
-                The list is ordered by score, the best match first. Each card gives the
+                The list is ordered by score, the best match first. For a search inside one work,
+                the hundred closest passages are read by the university&rsquo;s language model,
+                which scores each of them against your words, and the list is ordered by that
+                score with the similarity score deciding ties. When that service does not answer,
+                the list stays in similarity order and the response says that no reading step ran.
+                In a prose work that has chapter-sized windows, only those windows are ranked.
+                Each card gives the
                 reference, the description, the first lines of the passage and a link that opens
                 it in the Reader. Above the list, the strip called Where in the work lays the
                 books of the work left to right and puts one mark at each passage found. A taller,
