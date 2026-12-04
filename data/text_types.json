@@ -14109,6 +14109,146 @@
   "zosimus.historia_nova.tess": {
    "source": "line_length",
    "text_type": "prose"
+  },
+  "alcaeus_of_mytilene.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "alcaeus_of_mytilene.fragmenta_supplementum.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "alcman.fragmenta_lyrica.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "alcman.fragmenta_supplementum.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "anacreon.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "anacreon.fragmenta_lyrica.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "anacreon.fragmenta_supplementum.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "bacchylides.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "callinus.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "corinna.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "herodas.mimiambi.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "himerius.fragmenta.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "himerius.orationes.tess": {
+   "source": "marker",
+   "text_type": "prose"
+  },
+  "ibycus.fragmenta_lyrica.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "ibycus.fragmenta_supplementum.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "longinus.de_sublimitate.tess": {
+   "source": "marker",
+   "text_type": "prose"
+  },
+  "mimnermus.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "moschus.epitaphius_bionis.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "moschus.eros_drapeta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "moschus.europa.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "moschus.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "moschus.megara.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "musaeus.hero_et_leander.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "pindar.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "semonides.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "simonides.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "simonides.fragmenta_lyrica.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "solon.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "stesichorus.fragmenta_lyrica.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "stesichorus.fragmenta_supplementum.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "theognis_of_megara.elegiae.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "theognis_of_megara.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "tyrtaeus.fragmenta.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
+  },
+  "xenophanes.fragmenta.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
+  },
+  "xenophanes.fragmenta_silli.tess": {
+   "source": "line_length",
+   "text_type": "poetry"
   }
  },
  "he": {

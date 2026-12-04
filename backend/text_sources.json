@@ -24501,7 +24501,7 @@
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
   },
   {
-    "author": "Alcaeus",
+    "author": "Alcaeus (comic poet)",
     "work": "Fragmenta",
     "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0400/tlg001/tlg0400.tlg001.cllg-grc1.xml",
     "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
@@ -33033,7 +33033,7 @@
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
   },
   {
-    "author": "Theognis",
+    "author": "Theognis (historian)",
     "work": "Fragmentum",
     "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg2367/tlg002/tlg2367.tlg002.cllg-grc1.xml",
     "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
@@ -33499,5 +33499,320 @@
     "print_source": "Books 1, 3, 5, 8: J. Willis, Martianus Capella, Leipzig: Teubner, 1983. Book 2: L. Lenaz, Padua: Liviana, 1975. Books 4, 6: M. Ferré, Paris: Les Belles Lettres, 2007. Book 7: J.-Y. Guillaumin, Paris: Les Belles Lettres, 2003. Book 9: L. Cristante, Padua: Antenore, 1987 (the reference editions named in the digilibLT header).",
     "added_by": "Tesserae Project",
     "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Alcaeus of Mytilene",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, files tlg0383/tlg001/tlg0383.tlg001.cllg-grc1.xml and tlg0383/tlg002/tlg0383.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Poetarum Lesbiorum fragmenta. E. Lobel and D. L. Page, eds. Oxford: Clarendon Press, 1955 (reprinted with corrections, 1968).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Alcaeus of Mytilene",
+    "work": "Fragmenta Supplementum",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0383/tlg003/tlg0383.tlg003.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Supplementum lyricis Graecis. D. L. Page, ed. Oxford: Clarendon Press, 1974.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Alcman",
+    "work": "Fragmenta Lyrica",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0291/tlg001/tlg0291.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Poetae melici Graeci. D. L. Page, ed. Oxford: Clarendon Press, 1962 (reprinted with corrections, 1967).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Alcman",
+    "work": "Fragmenta Supplementum",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0291/tlg002/tlg0291.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Supplementum lyricis Graecis. D. L. Page, ed. Oxford: Clarendon Press, 1974.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Anacreon",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0237/tlg001/tlg0237.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Anacreon",
+    "work": "Fragmenta Lyrica",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0237/tlg002/tlg0237.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Poetae melici Graeci. D. L. Page, ed. Oxford: Clarendon Press, 1962 (reprinted with corrections, 1967).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Anacreon",
+    "work": "Fragmenta Supplementum",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0237/tlg003/tlg0237.tlg003.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Supplementum lyricis Graecis. D. L. Page, ed. Oxford: Clarendon Press, 1974.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Bacchylides",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, files tlg0199/tlg011/tlg0199.tlg011.cllg-grc1.xml, tlg0199/tlg013/tlg0199.tlg013.cllg-grc1.xml, tlg0199/tlg014/tlg0199.tlg014.cllg-grc1.xml, tlg0199/tlg015/tlg0199.tlg015.cllg-grc1.xml, tlg0199/tlg016/tlg0199.tlg016.cllg-grc1.xml, tlg0199/tlg018/tlg0199.tlg018.cllg-grc1.xml, tlg0199/tlg019/tlg0199.tlg019.cllg-grc1.xml, tlg0199/tlg020/tlg0199.tlg020.cllg-grc1.xml, tlg0199/tlg021/tlg0199.tlg021.cllg-grc1.xml and tlg0199/tlg022/tlg0199.tlg022.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Bacchylide. Dithyrambes, épinicies, fragments. J. Irigoin, ed. Paris: Les Belles Lettres, 1993.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Callinus",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0243/tlg001/tlg0243.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Corinna",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0294/tlg001/tlg0294.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Poetae melici Graeci. D. L. Page, ed. Oxford: Clarendon Press, 1962 (reprinted with corrections, 1967).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Herodas",
+    "work": "Mimiambi",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0650/tlg001/tlg0650.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Herodas. Mimiambi. I. C. Cunningham, ed. Oxford: Clarendon Press, 1971.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Himerius",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, files tlg2051/tlg002/tlg2051.tlg002.cllg-grc1.xml and tlg2051/tlg003/tlg2051.tlg003.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Himerii declamationes et orationes cum deperditarum fragmentis. A. Colonna, ed. Rome: Polygraphica, 1951 (the fragments of lost speeches). S. Eitrem and L. Amundsen, 'Fragments from the speeches of Himerios, P. Oslo inv. no. 1478', Classica et Mediaevalia 17 (the papyrus).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Himerius",
+    "work": "Orationes",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg2051/tlg001/tlg2051.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Himerii declamationes et orationes cum deperditarum fragmentis. A. Colonna, ed. Rome: Polygraphica, 1951.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Ibycus",
+    "work": "Fragmenta Lyrica",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0293/tlg001/tlg0293.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Poetae melici Graeci. D. L. Page, ed. Oxford: Clarendon Press, 1962 (reprinted with corrections, 1967).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Ibycus",
+    "work": "Fragmenta Supplementum",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0293/tlg002/tlg0293.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Supplementum lyricis Graecis. D. L. Page, ed. Oxford: Clarendon Press, 1974.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Longinus",
+    "work": "De Sublimitate",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0560/tlg001/tlg0560.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "On the Sublime. D. A. Russell, ed. Oxford: Clarendon Press, 1964.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Mimnermus",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0255/tlg001/tlg0255.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Moschus",
+    "work": "Epitaphius Bionis",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0035/tlg003/tlg0035.tlg003.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Bucolici Graeci. A. S. F. Gow, ed. Oxford: Clarendon Press, 1952 (reprinted 1969).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Moschus",
+    "work": "Eros Drapeta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0035/tlg001/tlg0035.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Bucolici Graeci. A. S. F. Gow, ed. Oxford: Clarendon Press, 1952 (reprinted 1969).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Moschus",
+    "work": "Europa",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0035/tlg002/tlg0035.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Bucolici Graeci. A. S. F. Gow, ed. Oxford: Clarendon Press, 1952 (reprinted 1969).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Moschus",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0035/tlg005/tlg0035.tlg005.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Bucolici Graeci. A. S. F. Gow, ed. Oxford: Clarendon Press, 1952 (reprinted 1969).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Moschus",
+    "work": "Megara",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0035/tlg004/tlg0035.tlg004.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Bucolici Graeci. A. S. F. Gow, ed. Oxford: Clarendon Press, 1952 (reprinted 1969).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Musaeus",
+    "work": "Hero et Leander",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg4082/tlg001/tlg4082.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Hero und Leander. H. Färber, ed. Munich: Heimeran, 1961.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Pindar",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0033/tlg005/tlg0033.tlg005.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Pindari carmina cum fragmentis, pt. 2, 4th edn. H. Maehler (post B. Snell), ed. Leipzig: Teubner, 1975.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Semonides",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0260/tlg001/tlg0260.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Simonides",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0261/tlg001/tlg0261.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Simonides",
+    "work": "Fragmenta Lyrica",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0261/tlg002/tlg0261.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Poetae melici Graeci. D. L. Page, ed. Oxford: Clarendon Press, 1962 (reprinted with corrections, 1967).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Solon",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0263/tlg001/tlg0263.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Stesichorus",
+    "work": "Fragmenta Lyrica",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0292/tlg001/tlg0292.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Poetae melici Graeci. D. L. Page, ed. Oxford: Clarendon Press, 1962 (reprinted with corrections, 1967).",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Stesichorus",
+    "work": "Fragmenta Supplementum",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0292/tlg002/tlg0292.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Supplementum lyricis Graecis. D. L. Page, ed. Oxford: Clarendon Press, 1974.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Theognis of Megara",
+    "work": "Elegiae",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0002/tlg001/tlg0002.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Theognis, 2nd edn. D. Young (post E. Diehl), ed. Leipzig: Teubner, 1971.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Theognis of Megara",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, files tlg0002/tlg002/tlg0002.tlg002.cllg-grc1.xml and tlg0002/tlg003/tlg0002.tlg003.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Theognis, 2nd edn. D. Young (post E. Diehl), ed. Leipzig: Teubner, 1971.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Tyrtaeus",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0266/tlg001/tlg0266.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Xenophanes",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0267/tlg001/tlg0267.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Xenophanes",
+    "work": "Fragmenta Silli",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0267/tlg002/tlg0267.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Anthologia lyrica Graeca, fasc. 1, 3rd edn. E. Diehl, ed. Leipzig: Teubner, 1949.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
   }
 ]

@@ -2428,7 +2428,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 <div className="border-l-4 border-gray-300 pl-4">
                   <h4 className="text-lg font-semibold text-gray-900">Greek</h4>
                   <p className="text-gray-600 text-sm mt-1">
-                    A large corpus: about 1,950 works (2,989 files, counting books held separately). Vocabulary, sound, meaning, and
+                    A large corpus: about 1,950 works (3,024 files, counting books held separately). Vocabulary, sound, meaning, and
                     rare-word channels all work. Searches are accent-insensitive, so you can enter text with or without
                     diacritics. Every Greek file is grammatically parsed (about 1.8 million lines), so the
                     syntax channels contribute to every Greek pair.
@@ -2436,6 +2436,11 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                     Aristotle, Byzantine historians, collections of fragments of Greek historians and of comic poets, scholia,
                     and medical, mathematical and Christian writers. These new files are parsed and indexed in every
                     store, with almost no translation yet.
+                    In December 2026 it gained the fragments and shorter works of the archaic and later poets and
+                    thinkers: the elegists Theognis, Callinus, Mimnermus, Solon and Tyrtaeus, the iambic poets Archilochus,
+                    Hipponax and Semonides, the lyric poets Alcman, Stesichorus, Ibycus, Alcaeus, Anacreon, Simonides and
+                    Corinna, the fragments of Pindar and Bacchylides, and Moschus, Herodas, Xenophanes, Longinus,
+                    Himerius and Musaeus.
                     On 121 Homeric parallels in later epic, the search finds 69 percent searching whole works and
                     97 percent book by book (early 2026).
                   </p>
@@ -3393,7 +3398,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
               <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
                 <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-700 mb-2">Greek: Full Coverage</h4>
                 <p className="text-sm text-gray-700">
-                  <strong>Every Greek file</strong> (2,989 files, about 1.8 million lines, since 9 November 2026) has been parsed, using Stanza with
+                  <strong>Every Greek file</strong> (3,024 files, about 1.8 million lines, since 9 November 2026) has been parsed, using Stanza with
                   the {' '}<code className="bg-gray-200 px-1 rounded">grc_proiel</code> model.
                   Syntax matching works for any pair of Greek texts. A work added after the latest parse contributes
                   nothing to the syntax channels until it is parsed.
@@ -3710,7 +3715,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                   <p className="text-gray-600 text-sm mt-1">
                     Syntax matching needs both texts to have been parsed for grammar. Three languages are parsed.
                     Coptic for every file (187 of 187), Latin for every file (1,899 of 1,899), and Greek for
-                    every file (2,989 of 2,989, the files added in November 2026 included). One Latin line in the Natural History of Pliny
+                    every file (3,024 of 3,024, the files added in November 2026 included). One Latin line in the Natural History of Pliny
                     (32.61) is too long for the parser and has none. A work added after the latest parse is not
                     covered until the parses are updated. English, Hebrew, Persian and Urdu are not parsed. Where a
                     text has no parse the syntax channel contributes nothing and the other channels run normally.

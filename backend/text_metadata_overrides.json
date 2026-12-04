@@ -3182,5 +3182,11 @@
   },
   "vitae_prophetarum.de_prophetarum_vita_et_obitu_tlg003.tess": {
     "display_work": "De Prophetarum Vita et Obitu (recensio scholiis Hesychii aliorumque patrum in prophetas adjecta)"
+  },
+  "alcaeus.fragmenta.tess": {
+    "display_author": "Alcaeus (comic poet)"
+  },
+  "theognis.fragmentum.tess": {
+    "display_author": "Theognis (historian)"
   }
 }
