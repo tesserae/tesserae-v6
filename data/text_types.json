@@ -14150,10 +14150,6 @@
    "source": "line_length",
    "text_type": "poetry"
   },
-  "empedocles.fragmenta.tess": {
-   "source": "reviewed",
-   "text_type": "prose"
-  },
   "herodas.mimiambi.tess": {
    "source": "line_length",
    "text_type": "poetry"
@@ -14206,10 +14202,6 @@
    "source": "line_length",
    "text_type": "poetry"
   },
-  "parmenides.fragmenta.tess": {
-   "source": "reviewed",
-   "text_type": "prose"
-  },
   "pindar.fragmenta.tess": {
    "source": "line_length",
    "text_type": "poetry"
@@ -14252,10 +14244,6 @@
   },
   "xenophanes.fragmenta.tess": {
    "source": "reviewed",
-   "text_type": "poetry"
-  },
-  "xenophanes.fragmenta_diels_kranz.tess": {
-   "source": "line_length",
    "text_type": "poetry"
   },
   "xenophanes.fragmenta_silli.tess": {

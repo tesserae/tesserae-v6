@@ -33591,15 +33591,6 @@
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
   },
   {
-    "author": "Empedocles",
-    "work": "Fragmenta",
-    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg1342/tlg004/tlg1342.tlg004.cllg-grc1.xml",
-    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
-    "print_source": "Die Fragmente der Vorsokratiker, vol. 1, 6th edn. H. Diels and W. Kranz, eds. Berlin: Weidmann, 1951 (reprinted 1966).",
-    "added_by": "Tesserae Project",
-    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
-  },
-  {
     "author": "Herodas",
     "work": "Mimiambi",
     "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0650/tlg001/tlg0650.tlg001.cllg-grc1.xml",
@@ -33717,15 +33708,6 @@
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
   },
   {
-    "author": "Parmenides",
-    "work": "Fragmenta",
-    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg1562/tlg002/tlg1562.tlg002.cllg-grc1.xml",
-    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
-    "print_source": "Die Fragmente der Vorsokratiker, vol. 1, 6th edn. H. Diels and W. Kranz, eds. Berlin: Weidmann, 1951 (reprinted 1966).",
-    "added_by": "Tesserae Project",
-    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
-  },
-  {
     "author": "Pindar",
     "work": "Fragmenta",
     "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0033/tlg005/tlg0033.tlg005.cllg-grc1.xml",
@@ -33821,15 +33803,6 @@
     "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0267/tlg001/tlg0267.tlg001.cllg-grc1.xml",
     "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
     "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 2. M. L. West, ed. Oxford: Clarendon Press, 1972.",
-    "added_by": "Tesserae Project",
-    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
-  },
-  {
-    "author": "Xenophanes",
-    "work": "Fragmenta Diels Kranz",
-    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0267/tlg006/tlg0267.tlg006.cllg-grc1.xml",
-    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
-    "print_source": "Die Fragmente der Vorsokratiker, vol. 1, 6th edn. H. Diels and W. Kranz, eds. Berlin: Weidmann, 1951 (reprinted 1966).",
     "added_by": "Tesserae Project",
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
   },

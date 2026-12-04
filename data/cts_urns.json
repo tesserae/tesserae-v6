@@ -8397,11 +8397,6 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0294.tlg001"
   },
-  "empedocles.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1342.tlg004.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg1342.tlg004"
-  },
   "herodas.mimiambi.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0650.tlg001.cllg-grc1.xml",
    "source": "catalog",
@@ -8463,11 +8458,6 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4082.tlg001"
   },
-  "parmenides.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1562.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg1562.tlg002"
-  },
   "pindar.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0033.tlg005.cllg-grc1.xml",
    "source": "catalog",
@@ -8522,11 +8512,6 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0267.tlg001"
-  },
-  "xenophanes.fragmenta_diels_kranz.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg006.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0267.tlg006"
   },
   "xenophanes.fragmenta_silli.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg002.cllg-grc1.xml",

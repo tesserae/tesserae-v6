@@ -41,7 +41,12 @@ stop normalized; NFC. Also: <seg rend="Marginalia"> content dropped; <supplied>,
 three or more dots for a lacuna, square brackets, the paragraphos signs, underdots and daggers, are removed so that a
 word broken by a bracket ("δυ]σπραξίας") is whole again.
 
-    cllg_tei_to_tess.py SOURCE.xml OUT.tess --tag 'simpl. in phys.' [--parts-dir DIR] [--min-parts 2]
+    cllg_tei_to_tess.py SOURCE.xml OUT.tess --tag 'simpl. in phys.' [--parts-dir DIR] [--min-parts 2] [--split-paragraphs]
+
+With --split-paragraphs (rule 1 only) a prose leaf that holds two or more <p> is written as one line per <p>, cited
+<leaf path>.<k> with k counted from 1 within the leaf, instead of one line for the whole leaf. It is for editions whose
+citation structure stops at a long division (Himerius: one leaf per oration, 390 paragraphs in 60 orations). Without
+the option the output is unchanged.
 
 With --parts-dir it also writes <OUT stem>.part.<n>.tess for each top-level division when the edition has at least
 --min-parts of them and the lines run deeper than one level. The last output line is
@@ -80,7 +85,8 @@ def label(n):
 
 
 class Ctx:
-    def __init__(self, ed=None, col_ed=None, columns=False):
+    def __init__(self, ed=None, col_ed=None, columns=False, split_paragraphs=False):
+        self.split_paragraphs = split_paragraphs   # --split-paragraphs: a prose leaf of two or more <p> gives one line per <p>
         self.ed = ed                # @ed the page citeStructure names, or None for any
         self.columns = columns      # column milestones are page-level units
         self.col_ed = col_ed
@@ -256,6 +262,16 @@ def walk(el, path, rows, ctx):
                 rows.append((path + [n], text))
         return
     if not parts:
+        if ctx.split_paragraphs and path:
+            paras = [q for q in el.iter() if local(q) == 'p']
+            if len(paras) >= 2:
+                k = 0
+                for q in paras:
+                    text = clean(pieces(q, ctx))
+                    if text:
+                        k += 1
+                        rows.append((path + [str(k)], text))
+                return
         text = clean(pieces(el, ctx))
         if text and path:
             rows.append((path, text))
@@ -399,11 +415,12 @@ def raw_letters(el):
     return letters(drop_apparatus_brackets(unicodedata.normalize('NFC', ' '.join(raw_text(el, [])))))
 
 
-def convert(src, tag):
+def convert(src, tag, split_paragraphs=False):
     tree = etree.parse(src, etree.XMLParser(recover=True, huge_tree=True))
     root = tree.getroot()
     body = root.find('.//{*}body')
     mode, ctx = choose(root)
+    ctx.split_paragraphs = split_paragraphs
     if mode == 'leaves':
         rows = []
         walk(body, [], rows, ctx)
@@ -440,9 +457,11 @@ def main():
     ap.add_argument('--tag', required=True)
     ap.add_argument('--parts-dir')
     ap.add_argument('--min-parts', type=int, default=2)
+    ap.add_argument('--split-paragraphs', action='store_true',
+                    help='numbered-leaves rule: a leaf that holds two or more <p> gives one line per <p>')
     args = ap.parse_args()
 
-    mode, rows, lines, src_letters = convert(args.source, args.tag)
+    mode, rows, lines, src_letters = convert(args.source, args.tag, args.split_paragraphs)
     if not rows:
         sys.exit('no citable lines found')
     refs = [r for r, _ in lines]
