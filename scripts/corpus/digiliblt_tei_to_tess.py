@@ -17,6 +17,24 @@ prose and <lg><l> verse. The line rule:
   <foreign>, <num> and <hi> keep their text; <gap> gives nothing; <lb/>
   is a space; <head> (book titles) is dropped; <milestone> is ignored.
 
+Other editions have other layouts, so --mode picks a walker that reads the
+whole body instead of the book and paragraph types above (added 5 December 2026
+for the late prose authors; the default keeps the Martianus rule byte for byte):
+
+    --mode cap   the units are the divs that hold paragraphs; citation is the
+                 path of the n attributes (a div of type lib read as roman),
+                 a div of type pr is "pr"; prose joined, verse as above
+    --mode p     each <p> or verse line of a unit is one line, cited path.k
+    --mode par   lines run from one <milestone unit="par" n="N"/> to the next,
+                 cited N (verse lines N.v); --par-path puts the path before N
+    --mode lb    each <lb/> ends a line, cited path.k (verse set in a <p>)
+    --unit-labels A,B,..  labels for the unlabeled units, in order (else 1, 2 ..)
+    --skip-type T         leave out divs of type T (the index) from lines and check
+    --number-wrappers     a div with no n that only holds divs takes an ordinal too
+    --drop-identical-divs leave out a div whose text repeats an earlier sibling's
+A number the edition gives twice in a row (cap 5, cap 5) is read as the next
+number, and the converter prints a note for it, as for every div left out.
+
 Writes OUT_DIR/<stem>.tess and, unless --no-parts, OUT_DIR/<stem>.part.B.tess
 per book, the whole file kept beside the parts as Herodotus is filed. Prints
 the letter check (letters of the body outside <del> against letters of the
@@ -129,6 +147,231 @@ def convert(source, book_type, unit_type, tag):
     return lines, src_letters, out_letters
 
 
+PARAGRAPH = TEI + 'milestone'
+
+
+def tokens_of(el, out):
+    """Flatten an element into text strings, ('PAR', n) and ('LB',) markers, dropped elements left out."""
+    if el.text:
+        out.append(el.text)
+    for child in el:
+        if child.tag in DROP:
+            pass
+        elif child.tag == TEI + 'lb':
+            out.append(('LB',))
+        elif child.tag == PARAGRAPH:
+            if child.get('unit') == 'par':
+                out.append(('PAR', child.get('n')))
+        elif child.tag == TEI + 'gap':
+            pass
+        else:
+            tokens_of(child, out)
+        if child.tail:
+            out.append(child.tail)
+
+
+def clean(parts):
+    return re.sub(r'\s+', ' ', ''.join(x for x in parts if isinstance(x, str))).strip()
+
+
+BLOCKS = (TEI + 'p', TEI + 'salute', TEI + 'lg', TEI + 'l')
+
+
+def convert_generic(source, mode, skip_type, par_path, unit_labels, number_wrappers=False, drop_identical=False,
+                    notes=None):
+    notes = notes if notes is not None else []
+    dropped = set()
+
+    def is_copy(div, ordinals):
+        """True for a div whose text equals an earlier sibling's (a section the file holds twice)."""
+        if not drop_identical:
+            return False
+        key = text_of(div)
+        seen = ordinals.setdefault('seen', set())
+        if key and key in seen:
+            dropped.add(div)
+            notes.append(f'div {div.get("type")} {div.get("n")} repeats the text of an earlier div and is left out')
+            return True
+        seen.add(key)
+        return False
+    root = ET.parse(source).getroot()
+    body = root.find('.//' + TEI + 'body')
+    lines = []
+    labels = list(unit_labels)
+    state = {'par': None}
+
+    def label_of(div, ordinals):
+        t, n = div.get('type'), div.get('n')
+        if t == 'pr':
+            ordinals['pr'] = ordinals.get('pr', 0) + 1
+            return 'pr' if ordinals['pr'] == 1 else f"pr{ordinals['pr']}"
+        if n:
+            lab = arabic(n) if t == 'lib' else n
+            # a number the edition gives twice in a row is a slip: the second takes the next number
+            if lab.isdigit() and lab == ordinals.get('last'):
+                lab = str(int(lab) + 1)
+                notes.append(f'{t} number {n} given twice in a row, second read as {lab}')
+            if lab.isdigit():
+                ordinals['last'] = lab
+            return lab
+        return None
+
+    def emit_unit(div, path):
+        blocks = [c for c in div if c.tag in BLOCKS]
+        if mode == 'cap':
+            prose, verse = [], 0
+            for b in blocks:
+                if b.tag == TEI + 'lg' or b.tag == TEI + 'l':
+                    for ln in ([b] if b.tag == TEI + 'l' else b.iter(TEI + 'l')):
+                        t = text_of(ln)
+                        if t:
+                            verse += 1
+                            lines.append((path[0], '.'.join(path + [str(verse)]), t))
+                else:
+                    t = text_of(b)
+                    if t:
+                        prose.append(t)
+            if prose:
+                idx = len(lines)
+                while idx > 0 and lines[idx - 1][1].startswith('.'.join(path) + '.') and lines[idx - 1][1].count('.') == len(path):
+                    idx -= 1
+                lines.insert(idx, (path[0], '.'.join(path), ' '.join(prose)))
+        elif mode == 'p':
+            k = 0
+            for b in blocks:
+                for el in ([b] if b.tag != TEI + 'lg' else list(b.iter(TEI + 'l'))):
+                    t = text_of(el)
+                    if t:
+                        k += 1
+                        lines.append((path[0], '.'.join(path + [str(k)]), t))
+        elif mode == 'lb':
+            k = 0
+            toks = []
+            for b in blocks:
+                tokens_of(b, toks)
+            seg = []
+            for tk in toks + [('LB',)]:
+                if isinstance(tk, tuple):
+                    if tk[0] == 'LB':
+                        t = clean(seg)
+                        seg = []
+                        if t:
+                            k += 1
+                            lines.append((path[0], '.'.join(path + [str(k)]), t))
+                else:
+                    seg.append(tk)
+
+    def walk(div, path, ordinals):
+        if is_copy(div, ordinals):
+            return
+        subdivs = [c for c in div if c.tag == TEI + 'div' and not (skip_type and c.get('type') == skip_type)]
+        has_blocks = any(c.tag in BLOCKS for c in div)
+        lab = label_of(div, ordinals)
+        if lab is None and (has_blocks or number_wrappers):
+            ordinals['unit'] = ordinals.get('unit', 0) + 1
+            lab = labels.pop(0) if labels else str(ordinals['unit'])
+        here = path + [lab] if lab is not None else path
+        if has_blocks and mode != 'par':
+            emit_unit(div, here or ['1'])
+        sub_ord = {}
+        for sd in subdivs:
+            walk(sd, here, sub_ord)
+
+    def par_walk():
+        # lines run from one paragraph milestone to the next; verse lines follow their paragraph's prose
+        cur = {'n': None, 'prose': [], 'verse': [], 'path': []}
+        used = set()
+        last = {}
+
+        def flush():
+            if cur['n'] is None and not cur['prose'] and not cur['verse']:
+                return
+            num = str(cur['n'] if cur['n'] is not None else 0)
+            if (tuple(cur['path']), num) in used:
+                # a number the edition gives again: the paragraph is cited as a sub-number of the one before it
+                prev = last.get(tuple(cur['path']), num)
+                i = 1
+                while (tuple(cur['path']), f'{prev}.{i}') in used:
+                    i += 1
+                notes.append(f'paragraph number {".".join(cur["path"] + [num])} given twice, second cited {prev}.{i}')
+                num = f'{prev}.{i}'
+            else:
+                last[tuple(cur['path'])] = num
+            used.add((tuple(cur['path']), num))
+            base = '.'.join(cur['path'] + [num])
+            if cur['prose']:
+                lines.append((base.split('.')[0], base, clean(cur['prose'])))
+            for i, v in enumerate(cur['verse'], 1):
+                lines.append((base.split('.')[0], f'{base}.{i}', v))
+            cur.update(prose=[], verse=[])
+
+        def feed(el, path):
+            if el.tag in DROP or el.tag == TEI + 'gap':
+                return
+            if el.tag == TEI + 'div':
+                if skip_type and el.get('type') == skip_type:
+                    return
+                if is_copy(el, state.setdefault('ord', {})):
+                    return
+                lab = label_of(el, state['ord'])
+                np = path + [lab] if (par_path and lab is not None) else path
+                flush()
+                cur['n'] = None
+                for c in el:
+                    feed(c, np)
+                flush()
+                cur['n'] = None
+                return
+            if el.tag == TEI + 'l':
+                t = text_of(el)
+                if t:
+                    cur['verse'].append(t)
+                return
+            cur['path'] = path
+            toks = []
+            if el.tag in BLOCKS or el.tag == TEI + 'lg':
+                if el.tag == TEI + 'lg':
+                    for c in el:
+                        feed(c, path)
+                    return
+                tokens_of(el, toks)
+                for tk in toks:
+                    if isinstance(tk, tuple):
+                        if tk[0] == 'PAR':
+                            flush()
+                            cur['n'] = tk[1]
+                            cur['path'] = path
+                    else:
+                        cur['prose'].append(tk)
+                cur['prose'].append(' ')
+        for c in body:
+            feed(c, [])
+        flush()
+
+    if mode == 'par':
+        par_walk()
+    else:
+        sub_ord = {}
+        for d in body:
+            if d.tag == TEI + 'div' and not (skip_type and d.get('type') == skip_type):
+                walk(d, [], sub_ord)
+
+    def count(el):
+        if el in dropped or (el.tag == TEI + 'div' and skip_type and el.get('type') == skip_type):
+            return 0
+        if el.tag in DROP:
+            return 0
+        n = len(LETTERS.findall(el.text or ''))
+        for c in el:
+            n += count(c) + len(LETTERS.findall(c.tail or ''))
+        return n
+    empty = [c for _, c, t in lines if not LETTERS.search(t)]
+    if empty:
+        notes.append(f'{len(empty)} line(s) without a letter left out: {", ".join(empty[:5])}')
+        lines[:] = [x for x in lines if LETTERS.search(x[2])]
+    return lines, count(body), sum(len(LETTERS.findall(t)) for _, _, t in lines)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('source')
@@ -138,9 +381,23 @@ def main():
     ap.add_argument('--book-type', default='lib')
     ap.add_argument('--unit-type', default='cap')
     ap.add_argument('--no-parts', action='store_true')
+    ap.add_argument('--mode', choices=['cap', 'p', 'par', 'lb'])
+    ap.add_argument('--par-path', action='store_true')
+    ap.add_argument('--unit-labels', default='')
+    ap.add_argument('--skip-type', default=None)
+    ap.add_argument('--number-wrappers', action='store_true', help='unlabeled divs that only hold divs take an ordinal')
+    ap.add_argument('--drop-identical-divs', action='store_true', help='leave out a div repeating an earlier sibling')
     a = ap.parse_args()
 
-    lines, src_letters, out_letters = convert(a.source, a.book_type, a.unit_type, a.tag)
+    if a.mode:
+        notes = []
+        lines, src_letters, out_letters = convert_generic(
+            a.source, a.mode, a.skip_type, a.par_path, [x for x in a.unit_labels.split(',') if x],
+            a.number_wrappers, a.drop_identical_divs, notes)
+        for n in notes:
+            print('note:', n)
+    else:
+        lines, src_letters, out_letters = convert(a.source, a.book_type, a.unit_type, a.tag)
     cits = [c for _, c, _ in lines]
     dups = sorted({c for c in cits if cits.count(c) > 1})
     os.makedirs(a.out_dir, exist_ok=True)

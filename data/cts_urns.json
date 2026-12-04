@@ -10493,6 +10493,91 @@
    "urn": "urn:cts:latinLit:stoa0192a.stoa001",
    "source": "manual",
    "note": "Perseus catalog record urn:cts:latinLit:stoa0192a.stoa001 (De Nuptiis Philologiae Et Mercurii); the work is not in canonical-latinLit; text from digilibLT DLT000355"
+  },
+  "aelius_donatus.ars_maior.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000156"
+  },
+  "aelius_donatus.ars_minor.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000157"
+  },
+  "aelius_donatus.epistula_ad_munatium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000151"
+  },
+  "aelius_donatus.excerpta_de_comoedia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000150"
+  },
+  "aelius_donatus.praefatio_commenti_in_vergili_eclogas.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000153"
+  },
+  "aelius_donatus.vita_terentii.tess": {
+   "urn": "urn:cts:latinLit:stoa0110.stoa010",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0110.stoa010 (Vita Terenti, in Wessner's edition of the Terence commentary); digilibLT prints the life in Rostagni's edition; text from digilibLT DLT000154"
+  },
+  "aelius_donatus.vita_vergilii.tess": {
+   "urn": "urn:cts:latinLit:stoa0110a.stoa002",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0110a.stoa002 (Vergilii Vita Donatiana, in Vitae Vergilianae); the catalog files it under Tiberius Claudius Donatus, digilibLT under Aelius Donatus; text from digilibLT DLT000155"
+  },
+  "dares_phrygius.de_excidio_troiae.tess": {
+   "urn": "urn:cts:latinLit:stoa0107.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0107.stoa001 (De excidio Troiae historia); the work is not in canonical-latinLit; text from digilibLT DLT000115"
+  },
+  "dictys_cretensis.ephemeris_belli_troiani.tess": {
+   "urn": "urn:cts:latinLit:stoa0108a.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0108a.stoa001 (Ephemeridos belli troiani libri); the work is not in canonical-latinLit; text from digilibLT DLT000144"
+  },
+  "fulgentius.de_aetatibus_mundi.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa001 (De aetatibus mundi et hominis); text from digilibLT DLT000224"
+  },
+  "fulgentius.expositio_sermonum_antiquorum.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa002",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa002 (Expositio sermonum antiquorum); text from digilibLT DLT000225"
+  },
+  "fulgentius.expositio_virgilianae_continentiae.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa003",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa003 (Expositio Virgilianae); text from digilibLT DLT000226"
+  },
+  "fulgentius.mythologiae.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa004",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa004 (Mitologiae); text from digilibLT DLT000227"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.tess": {
+   "urn": "urn:cts:latinLit:stoa0213a.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0213a.stoa001 (De conpendiosa doctrina); text from digilibLT DLT000368"
+  },
+  "palladius.de_insitione.tess": {
+   "urn": "urn:cts:latinLit:stoa0218.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0218.stoa001 (De Insitione); text from digilibLT DLT000383"
+  },
+  "palladius.de_veterinaria_medicina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000384"
+  },
+  "terentianus_maurus.de_litteris_syllabis_metris.tess": {
+   "urn": "urn:cts:latinLit:phi1518.phi001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:phi1518.phi001 (De Litteris de Syllabis de Metris); the work is not in canonical-latinLit; text from digilibLT DLT000580"
   }
  }
 }

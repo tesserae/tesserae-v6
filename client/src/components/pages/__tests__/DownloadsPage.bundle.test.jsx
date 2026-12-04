@@ -71,7 +71,7 @@ describe('Downloads page, the public bundle', () => {
     }
     expect(container.querySelector('a[href*="texts_fa"]')).toBeNull();
     expect(screen.getByText(/Each text is under its own license,\s+listed in the manifest/)).toBeTruthy();
-    // The Latin archive lists 1,793 texts since 4 December 2026 (1,783 on 27 November 2026), about 64 MB.
+    // The Latin archive lists 1,829 texts since 5 December 2026 (1,793 on 4 December 2026), about 64 MB.
     expect(screen.getByText(/\(1,793 texts, about 64 MB\)/)).toBeTruthy();
   });
 });
