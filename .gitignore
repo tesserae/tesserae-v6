@@ -67,9 +67,29 @@ texts/*
 !texts/it/
 !texts/gmh/
 !texts/fro/
-# Languages still in development (Persian, Urdu, Arabic) stay ignored on
-# purpose: they are not to reach production, and an ignore rule is a poor
-# guard but a useful reminder. Add the directory above when one ships.
+# Persian and Urdu shipped on 2026-10-07 and entered the repository on
+# 2026-12-04 (until then the live site served copies git never held).
+!texts/fa/
+!texts/ur/
+# Eleven Iqbal collections from the Iqbal Demystified Dataset stay out of the
+# repository: the dataset has no license file, and the data release of
+# 2026-10-19 left them out for that reason. The live site serves them from
+# the server. Iqbal's Diwan (texts/fa/iqbal.diwan.tess) comes from the
+# Chronological Persian Poetry Dataset (CC BY-SA 4.0) and is tracked.
+texts/fa/iqbal.armaghan_e_hijaz_persian.tess
+texts/fa/iqbal.asrar_e_khudi.tess
+texts/fa/iqbal.javid_nama.tess
+texts/fa/iqbal.pas_cheh_bayad_kard.tess
+texts/fa/iqbal.payam_e_mashriq.tess
+texts/fa/iqbal.rumuz_e_bekhudi.tess
+texts/fa/iqbal.zabur_e_ajam.tess
+texts/ur/iqbal.armaghan_e_hijaz_urdu.tess
+texts/ur/iqbal.bal_e_jibril.tess
+texts/ur/iqbal.bang_e_dra.tess
+texts/ur/iqbal.zarb_e_kaleem.tess
+# Arabic is still in development and stays ignored on purpose: it is not to
+# reach production, and an ignore rule is a poor guard but a useful
+# reminder. Add the directory above when it ships.
 #
 # Scratch directories inside a language folder (a dated set of files pulled
 # out of the corpus, say) are not part of the corpus:
