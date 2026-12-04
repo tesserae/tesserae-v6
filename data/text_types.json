@@ -1,6 +1,6 @@
 {
  "_description": "The prose or poetry label of every text, one entry per .tess file. detect_text_type reads this table. \"source\" says where the first value came from: override, marker, line_length, default, or reviewed (a person set it). The name markers and median line length only propose a value for a new text (scripts/corpus/text_types.py fill).",
- "_last_updated": "2026-11-09",
+ "_last_updated": "2026-12-04",
  "ar": {
   "abid_ibn_al_abras.muallaqa.tess": {
    "source": "line_length",
@@ -3203,6 +3203,14 @@
    "text_type": "prose"
   },
   "archestratus_parodius.fragmenta.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
+  },
+  "archilochus.fragmenta.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
+  },
+  "archilochus.fragmenta_lyrica.tess": {
    "source": "reviewed",
    "text_type": "poetry"
   },
@@ -7629,6 +7637,10 @@
   "hippolytus.narratio_de_virgine_corinthiaca.tess": {
    "source": "reviewed",
    "text_type": "prose"
+  },
+  "hipponax.fragmenta.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
   },
   "hippostratus.fragmenta.tess": {
    "source": "reviewed",
@@ -14097,18 +14109,6 @@
   "zosimus.historia_nova.tess": {
    "source": "line_length",
    "text_type": "prose"
-  },
-  "archilochus.fragmenta.tess": {
-   "source": "reviewed",
-   "text_type": "poetry"
-  },
-  "archilochus.fragmenta_lyrica.tess": {
-   "source": "reviewed",
-   "text_type": "poetry"
-  },
-  "hipponax.fragmenta.tess": {
-   "source": "reviewed",
-   "text_type": "poetry"
   }
  },
  "he": {
@@ -18955,6 +18955,46 @@
   "martialis.de_spectaculis.tess": {
    "source": "line_length",
    "text_type": "poetry"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.1.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.2.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.3.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.4.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.5.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.6.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.7.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.8.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.9.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
   },
   "matthew_of_vendome.ars_versificatoria.tess": {
    "source": "line_length",

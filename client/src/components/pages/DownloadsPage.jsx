@@ -65,7 +65,7 @@ const DownloadsPage = () => {
   };
 
   const languages = [
-    { code: 'la', name: 'Latin', texts: '1,783', size: 'about 64 MB', embeddings: true },
+    { code: 'la', name: 'Latin', texts: '1,793', size: 'about 64 MB', embeddings: true },
     { code: 'grc', name: 'Greek', texts: '2,989', size: 'about 124 MB', embeddings: true },
     { code: 'en', name: 'English', texts: '164', size: 'about 6 MB', embeddings: false },
     { code: 'cop', name: 'Coptic', texts: '158, without the Sahidica New Testament', size: 'about 6 MB', embeddings: false },

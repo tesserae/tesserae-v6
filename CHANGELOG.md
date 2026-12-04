@@ -9,6 +9,8 @@ behind each, are in docs/DECISIONS.md.
 
 ## 2026-12-04
 
+- **Latin corpus: Martianus Capella, De nuptiis Philologiae et Mercurii, added** (`texts/la/martianus_capella.de_nuptiis_philologiae_et_mercurii.tess`, 1,888 lines, 79,066 tokens, with nine book part files), from the digilibLT TEI file DLT000355 (CC BY-NC-SA 3.0 IT) through the new `scripts/corpus/digiliblt_tei_to_tess.py` (one line per numbered paragraph of prose, one per verse line, cited book.paragraph and book.paragraph.line), with the credit row, description, author date, CTS URN, genre rows and text types; Help and Downloads say 1,899 Latin files and 1,793 in the archive. Answers text request 2 of 14 March 2026, whose submitted file had its quotation marks and Greek words mangled by an encoding fault. Stages C to E run on production after the merge.
+
 - **Greek corpus: Archilochus and Hipponax added** (`texts/grc/archilochus.fragmenta.tess`, 1,037 lines; `archilochus.fragmenta_lyrica.tess`, the Cologne epode, 58 lines; `hipponax.fragmenta.tess`, 626 lines), from the CLLG Freed Corpus files of the West (1971) and Page (1974) editions, converted with `scripts/corpus/cllg_tei_to_tess.py`, with credit rows, descriptions, author dates, CTS URNs and text types; Help and Downloads say 2,989 Greek files. Answers request issue #1380. The two Anthology epigrams in the TLG's third Archilochus file are already held in the Greek Anthology (6.133, 7.441) and are left out. Stages C to E run on production after the merge (docs/DATA_OPERATIONS.md).
 
 ## 2026-11-30

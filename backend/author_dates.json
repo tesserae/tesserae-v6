@@ -7314,6 +7314,12 @@
    "era": "Late Antique",
    "note": "4th century CE (anonymous works transmitted with Aurelius Victor)",
    "year": 380
+  },
+  "martianus_capella": {
+   "era": "Late Antique",
+   "note": "fl. c. 420 CE",
+   "year": 420,
+   "added": "request-2026-12-04"
   }
  },
  "ur": {
