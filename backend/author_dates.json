@@ -5653,6 +5653,132 @@
    "note": "fl. c. 540 BCE",
    "year": -540,
    "added": "request-2026-12-04"
+  },
+  "theognis_of_megara": {
+   "era": "Archaic",
+   "note": "fl. c. 6th cent. BCE",
+   "year": -550,
+   "added": "cllg-2026-12-04"
+  },
+  "moschus": {
+   "era": "Hellenistic",
+   "note": "fl. c. 150 BCE",
+   "year": -150,
+   "added": "cllg-2026-12-04"
+  },
+  "anacreon": {
+   "era": "Archaic",
+   "note": "fl. c. 530 BCE",
+   "year": -530,
+   "added": "cllg-2026-12-04"
+  },
+  "callinus": {
+   "era": "Archaic",
+   "note": "fl. c. 650 BCE",
+   "year": -650,
+   "added": "cllg-2026-12-04"
+  },
+  "mimnermus": {
+   "era": "Archaic",
+   "note": "fl. c. 630 BCE",
+   "year": -630,
+   "added": "cllg-2026-12-04"
+  },
+  "semonides": {
+   "era": "Archaic",
+   "note": "fl. c. 650 BCE",
+   "year": -650,
+   "added": "cllg-2026-12-04"
+  },
+  "simonides": {
+   "era": "Classical",
+   "note": "d. c. 468 BCE",
+   "year": -468,
+   "added": "cllg-2026-12-04"
+  },
+  "solon": {
+   "era": "Archaic",
+   "note": "fl. c. 594 BCE",
+   "year": -594,
+   "added": "cllg-2026-12-04"
+  },
+  "tyrtaeus": {
+   "era": "Archaic",
+   "note": "fl. c. 640 BCE",
+   "year": -640,
+   "added": "cllg-2026-12-04"
+  },
+  "xenophanes": {
+   "era": "Archaic",
+   "note": "fl. c. 530 BCE",
+   "year": -530,
+   "added": "cllg-2026-12-04"
+  },
+  "alcman": {
+   "era": "Archaic",
+   "note": "fl. c. 630 BCE",
+   "year": -630,
+   "added": "cllg-2026-12-04"
+  },
+  "stesichorus": {
+   "era": "Archaic",
+   "note": "fl. c. 560 BCE",
+   "year": -560,
+   "added": "cllg-2026-12-04"
+  },
+  "ibycus": {
+   "era": "Archaic",
+   "note": "fl. c. 540 BCE",
+   "year": -540,
+   "added": "cllg-2026-12-04"
+  },
+  "corinna": {
+   "era": "Classical",
+   "note": "fl. c. 500 BCE (date disputed)",
+   "year": -500,
+   "added": "cllg-2026-12-04"
+  },
+  "alcaeus_of_mytilene": {
+   "era": "Archaic",
+   "note": "fl. c. 600 BCE",
+   "year": -600,
+   "added": "cllg-2026-12-04"
+  },
+  "longinus": {
+   "era": "Early Imperial",
+   "note": "fl. c. 1st cent. CE",
+   "year": 50,
+   "added": "cllg-2026-12-04"
+  },
+  "herodas": {
+   "era": "Hellenistic",
+   "note": "fl. c. 270 BCE",
+   "year": -270,
+   "added": "cllg-2026-12-04"
+  },
+  "empedocles": {
+   "era": "Classical",
+   "note": "fl. c. 450 BCE",
+   "year": -450,
+   "added": "cllg-2026-12-04"
+  },
+  "parmenides": {
+   "era": "Classical",
+   "note": "fl. c. 480 BCE",
+   "year": -480,
+   "added": "cllg-2026-12-04"
+  },
+  "himerius": {
+   "era": "Late Antique",
+   "note": "fl. c. 360 CE",
+   "year": 360,
+   "added": "cllg-2026-12-04"
+  },
+  "musaeus": {
+   "era": "Late Antique",
+   "note": "fl. c. 5th to 6th cent. CE",
+   "year": 500,
+   "added": "cllg-2026-12-04"
   }
  },
  "he": {

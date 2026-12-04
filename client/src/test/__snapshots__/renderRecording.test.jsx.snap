@@ -2389,7 +2389,7 @@ exports[`App render recording > page /downloads 1`] = `
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Greek</span>
-<span class="text-sm text-gray-500 ml-2">(2,989 texts, about 124 MB)</span>
+<span class="text-sm text-gray-500 ml-2">(3,027 texts, about 124 MB)</span>
 </div>
 <div class="flex items-center gap-3">
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/texts_grc_manifest.tsv" target="_blank" rel="noopener noreferrer" class="text-sm text-red-600 hover:underline">List with licenses (Greek)</a>

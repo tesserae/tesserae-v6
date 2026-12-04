@@ -8346,6 +8346,192 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0233.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0233.tlg001"
+  },
+  "alcaeus_of_mytilene.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0383.tlg001.cllg-grc1.xml and tlg0383.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0383.tlg001"
+  },
+  "alcaeus_of_mytilene.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0383.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0383.tlg003"
+  },
+  "alcman.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0291.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0291.tlg001"
+  },
+  "alcman.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0291.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0291.tlg002"
+  },
+  "anacreon.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0237.tlg001"
+  },
+  "anacreon.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0237.tlg002"
+  },
+  "anacreon.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0237.tlg003"
+  },
+  "bacchylides.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0199.tlg011 and tlg0199.tlg013 to tlg0199.tlg022, ten collections in one file, so no single work URN",
+   "source": "none",
+   "urn": null
+  },
+  "callinus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0243.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0243.tlg001"
+  },
+  "corinna.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0294.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0294.tlg001"
+  },
+  "empedocles.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1342.tlg004.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg1342.tlg004"
+  },
+  "herodas.mimiambi.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0650.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0650.tlg001"
+  },
+  "himerius.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg2051.tlg002.cllg-grc1.xml and tlg2051.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg2051.tlg002"
+  },
+  "himerius.orationes.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2051.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg2051.tlg001"
+  },
+  "ibycus.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0293.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0293.tlg001"
+  },
+  "ibycus.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0293.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0293.tlg002"
+  },
+  "longinus.de_sublimitate.tess": {
+   "note": "Perseus catalog record urn:cts:greekLit:tlg0560.tlg001 (On the Sublime)",
+   "source": "manual",
+   "urn": "urn:cts:greekLit:tlg0560.tlg001"
+  },
+  "mimnermus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0255.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0255.tlg001"
+  },
+  "moschus.epitaphius_bionis.tess": {
+   "note": "Perseus catalog record urn:cts:greekLit:tlg0035.tlg003 (titled Epitaphius Bios there)",
+   "source": "manual",
+   "urn": "urn:cts:greekLit:tlg0035.tlg003"
+  },
+  "moschus.eros_drapeta.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg001"
+  },
+  "moschus.europa.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg002"
+  },
+  "moschus.fragmenta.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg005"
+  },
+  "moschus.megara.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg004"
+  },
+  "musaeus.hero_et_leander.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg4082.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg4082.tlg001"
+  },
+  "parmenides.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1562.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg1562.tlg002"
+  },
+  "pindar.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0033.tlg005.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0033.tlg005"
+  },
+  "semonides.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0260.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0260.tlg001"
+  },
+  "simonides.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0261.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0261.tlg001"
+  },
+  "simonides.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0261.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0261.tlg002"
+  },
+  "solon.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0263.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0263.tlg001"
+  },
+  "stesichorus.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0292.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0292.tlg001"
+  },
+  "stesichorus.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0292.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0292.tlg002"
+  },
+  "theognis_of_megara.elegiae.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0002.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0002.tlg001"
+  },
+  "theognis_of_megara.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0002.tlg002.cllg-grc1.xml and tlg0002.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0002.tlg002"
+  },
+  "tyrtaeus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0266.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0266.tlg001"
+  },
+  "xenophanes.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0267.tlg001"
+  },
+  "xenophanes.fragmenta_diels_kranz.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg006.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0267.tlg006"
+  },
+  "xenophanes.fragmenta_silli.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0267.tlg002"
   }
  },
  "la": {
