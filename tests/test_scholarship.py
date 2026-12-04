@@ -566,6 +566,45 @@ def test_books_for_a_generic_title_need_the_author_named(tmp_path, monkeypatch):
     assert all('Archilochus' in q for q in queries), queries
 
 
+def test_books_need_the_passage_number_beside_a_name(tmp_path, monkeypatch):
+    """Archilochus, Fragmenta 2.1 on 4 December 2026, after the author rule:
+    five books named Archilochus and carried a "2.1" from elsewhere (a
+    chapter heading, Horace's Odes 2.1, a cross-reference, fragments 176
+    and 13). The number must stand within forty characters after the
+    author's name, the title, the abbreviation or a fragment word, and fall
+    inside the passage. A citation of the whole fragment ("fr. 2 W.")
+    counts for its lines."""
+    from backend import scholarship as S
+    monkeypatch.setattr(S, 'GOOGLE_BOOKS_KEY', 'test-key')
+    monkeypatch.setattr(S, 'CACHE_DIR', str(tmp_path))
+    items = [
+        _google_books_item('iliad', 'The Iliad: A Commentary', 'A Commentator',
+                            '... Archilochus, frag. 2.2 West ἐν δορὶ κεκλιμένος) which goes beyond ...'),
+        _google_books_item('whole', 'Greek Lyric Poetry', 'A Lyricist',
+                            '... the soldier of fortune of Archilochus fr. 2 W., bread and wine on the spear ...'),
+        _google_books_item('space', 'Space in Archaic Greek Lyric', 'A Geographer',
+                            'City, Countryside and Sea. 2. THE CITY. 2.1. INTRODUCTION. Considerable attention has been paid to the ... Archilochus\' (P.Oxy.LXIX4708) and Ibycus\' Ode to Polycrates (fragment 282). My analyses will focus on the way ...'),
+        _google_books_item('horace', 'A Poet on a Volcano', 'A Biographer',
+                            '... Archilochus was actually the author of the line or, if he was, what he might have meant. In the first century CE ... 2.1) praising the intimidation of the Parthians ...'),
+        _google_books_item('essays', 'Essays on Ancient Greek Literature', 'An Essayist',
+                            '... Archilochus himself (τραχύς fr. 176.2). The exhortation to persist chimes with the messages of Archilochus frr. 128 and 131, and in a different way with the elegiac fr. 13. ...'),
+    ]
+    monkeypatch.setattr(S, '_get', lambda url, params: {'items': items})
+
+    a = S.passage_names('archilochus.fragmenta', '2.1', '2.2')
+    out = S.books(a)
+    assert {b['title'] for b in out['results']} == {'The Iliad: A Commentary', 'Greek Lyric Poetry'}
+
+
+def test_book_locus_rule_on_a_range_and_on_scripture():
+    from backend import scholarship as S
+    v = S.passage_names('vergil.aeneid', '1.1', '1.11')
+    assert S._book_cites_locus('see aen. 1.5-7 and the proem', v) is True
+    assert S._book_cites_locus('virgil, aeneid 1', v) is True
+    assert S._book_cites_locus('aeneid 2.1 opens the sack of troy', v) is False
+    assert S._book_cites_locus('virgil wrote in 19 bce. page 1.1 of the index', v) is False
+
+
 def test_generic_title_rule_leaves_an_ordinary_title_alone():
     """An unshared title (the Aeneid) is not held to the author rule."""
     from backend import scholarship as S
