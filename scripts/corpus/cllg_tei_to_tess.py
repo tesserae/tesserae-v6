@@ -45,8 +45,11 @@ word broken by a bracket ("δυ]σπραξίας") is whole again.
 
 With --split-paragraphs (rule 1 only) a prose leaf that holds two or more <p> is written as one line per <p>, cited
 <leaf path>.<k> with k counted from 1 within the leaf, instead of one line for the whole leaf. It is for editions whose
-citation structure stops at a long division (Himerius: one leaf per oration, 390 paragraphs in 60 orations). Without
-the option the output is unchanged.
+citation structure stops at a long division (Himerius: one leaf per oration, 390 paragraphs in 60 orations). The option
+also splits a prose unit (a <p>, or a leaf with no <p>) longer than 2,000 characters at sentence ends (a period, a Greek
+question mark, an ano teleia, followed by a space) into pieces of at most about 1,500 characters, never inside a
+sentence, each cited <unit citation>.<k> with k counted from 1. A unit of 2,000 characters or fewer stays whole.
+Without the option the output is unchanged.
 
 With --parts-dir it also writes <OUT stem>.part.<n>.tess for each top-level division when the edition has at least
 --min-parts of them and the lines run deeper than one level. The last output line is
@@ -241,6 +244,39 @@ def child_parts(el):
     return out
 
 
+SENTENCE_END = re.compile(r'(?<=[.;\u00b7\u0387])\s+')
+LONG_UNIT = 2000
+PIECE = 1500
+
+
+def split_long(text):
+    """Pieces of at most about PIECE characters, cut after a period, a Greek question mark or an ano teleia
+    followed by a space, never inside a sentence. A unit of LONG_UNIT characters or fewer stays whole. A sentence
+    longer than PIECE stays whole as its own piece."""
+    if len(text) <= LONG_UNIT:
+        return [text]
+    pieces_, cur = [], ''
+    for sent in SENTENCE_END.split(text):
+        if cur and len(cur) + 1 + len(sent) > PIECE:
+            pieces_.append(cur)
+            cur = sent
+        else:
+            cur = f'{cur} {sent}' if cur else sent
+    if cur:
+        pieces_.append(cur)
+    return pieces_
+
+
+def add_unit(rows, path, text, ctx):
+    """Write a prose unit: whole, or (--split-paragraphs) in sentence-bounded pieces cited path.k."""
+    parts_ = split_long(text) if ctx.split_paragraphs else [text]
+    if len(parts_) == 1:
+        rows.append((path, text))
+    else:
+        for k, piece in enumerate(parts_, 1):
+            rows.append((path + [str(k)], piece))
+
+
 def walk(el, path, rows, ctx):
     parts = child_parts(el)
     verse = [d for d in el.iter() if local(d) == 'l']
@@ -270,11 +306,11 @@ def walk(el, path, rows, ctx):
                     text = clean(pieces(q, ctx))
                     if text:
                         k += 1
-                        rows.append((path + [str(k)], text))
+                        add_unit(rows, path + [str(k)], text, ctx)
                 return
         text = clean(pieces(el, ctx))
         if text and path:
-            rows.append((path, text))
+            add_unit(rows, path, text, ctx)
         return
     lead = clean(pieces(el, ctx, stop_parts=True))
     if lead and path:
