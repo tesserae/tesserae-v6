@@ -33463,5 +33463,32 @@
     "print_source": "Fragmenta Historicorum Graecorum, vol. 3. K. Müller, ed. Paris: Didot, 1841-1870.",
     "added_by": "Tesserae Project",
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Archilochus",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0232/tlg001/tlg0232.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 1. M. L. West, ed. Oxford: Clarendon Press, 1971.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Archilochus",
+    "work": "Fragmenta Lyrica",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0232/tlg002/tlg0232.tlg002.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Supplementum lyricis Graecis. D. L. Page, ed. Oxford: Clarendon Press, 1974.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Hipponax",
+    "work": "Fragmenta",
+    "e_source": "CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0233/tlg001/tlg0233.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 1. M. L. West, ed. Oxford: Clarendon Press, 1971.",
+    "added_by": "Tesserae Project",
+    "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
   }
 ]
