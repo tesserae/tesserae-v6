@@ -1434,7 +1434,11 @@ def books(p, limit=8):
         return {'available': False, 'reason': 'Book search needs a Google Books API key (GOOGLE_BOOKS_KEY).', 'results': []}
     def run():
         out = []
-        for q in (f'"{p["abbrev"]} {p["lo"]}" {p["author"]}', f'"{p["title"]} {p["lo"]}"'):
+        # Both queries carry the author's name. Until 4 December 2026 the
+        # second was the bare title and locus, and for Archilochus, Fragmenta
+        # 2.2 it returned a 1730 Sallust (his historiarum fragmenta 2.2),
+        # Lyco's fragments and an index of Greek colour terms.
+        for q in (f'"{p["abbrev"]} {p["lo"]}" {p["author"]}', f'"{p["title"]} {p["lo"]}" {p["author"]}'):
             try:
                 d = _get_retry('https://www.googleapis.com/books/v1/volumes',
                          {'q': q, 'maxResults': limit, 'key': GOOGLE_BOOKS_KEY, 'printType': 'books'})
@@ -1459,8 +1463,42 @@ def books(p, limit=8):
     # ("Argonautica" 1.5, no distinction between Apollonius Rhodius and
     # Valerius Flaccus); this is the only check these results get.
     if out.get('results'):
-        out = dict(out, results=[b for b in out['results'] if _mentions_work(_book_text(b), p)])
+        out = dict(out, results=[b for b in out['results']
+                                 if _mentions_work(_book_text(b), p) and _names_author_if_generic(_book_text(b), p)])
     return out
+
+
+# Titles that many authors share, in the corpus and in the books Google
+# returns for them. The shared-title guard above handles two authors of one
+# title when the citation table recognises both; these titles belong to so
+# many authors (every fragment collection is "Fragmenta") that a book is
+# about this work only when it also names the author.
+GENERIC_TITLES = {
+    'fragmenta', 'fragmentum', 'fragments', 'fragmenta lyrica', 'testimonia',
+    'epistulae', 'epistolae', 'epistles', 'letters', 'carmina', 'odes', 'hymns', 'hymni',
+    'orationes', 'orations', 'historiae', 'epigrammata', 'epigrams', 'elegies', 'elegiae',
+    'satires', 'saturae', 'eclogues', 'eclogae', 'dialogi', 'commentarii', 'scholia', 'vitae',
+}
+_GENERIC_SHARED_BY = 3   # a title held by this many authors of the corpus counts as generic too
+
+
+def _title_is_generic(p):
+    title = (p.get('title') or '').strip().lower()
+    if not title:
+        return False
+    if title in GENERIC_TITLES:
+        return True
+    return len(_load_shared_titles().get(title) or {}) >= _GENERIC_SHARED_BY
+
+
+def _names_author_if_generic(text, p):
+    """True unless the work's title is generic (see GENERIC_TITLES) and
+    `text` never names the author. Scripture (no author) is never held to
+    this."""
+    if not p.get('author') or not _title_is_generic(p):
+        return True
+    rx = _signal_regex(_author_signal_names(p.get('work'), p.get('author')))
+    return bool(rx and rx.search(text))
 
 
 def _book_title(v):

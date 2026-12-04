@@ -536,6 +536,46 @@ def test_books_keeps_the_other_author_s_own_passage(shared_title_index, tmp_path
     titles = {bk['title'] for bk in out['results']}
     assert titles == {'Argonáuticas'}
 
+def test_books_for_a_generic_title_need_the_author_named(tmp_path, monkeypatch):
+    """Archilochus, Fragmenta 2.2 on 4 December 2026: the bare-title query
+    returned books whose "Fragmenta 2.2" belonged to Sallust (1730), to
+    Lyco and to an index of colour terms. A title that many authors share
+    keeps a book only when the book's title, author or snippet names the
+    author; the Iliad commentary, which does, stays."""
+    from backend import scholarship as S
+    monkeypatch.setattr(S, 'GOOGLE_BOOKS_KEY', 'test-key')
+    monkeypatch.setattr(S, 'CACHE_DIR', str(tmp_path))
+    items = [
+        _google_books_item('iliad', 'The Iliad: A Commentary: Volume 1, Books 1-4', 'A Commentator',
+                            '... Archilochus, frag. 2.2 West ἐν δορὶ κεκλιμένος) which goes beyond ...'),
+        _google_books_item('sallust', 'C. Sallustius Crispus cum veterum historicorum fragmentis', 'Gaius Sallustius Crispus',
+                            '... an infula Inde FRAGMENTA 2.2.93 Dubitavit acie pars. Idem, ...'),
+        _google_books_item('colour', 'Studies in Greek Colour Terminology: Charopos', 'P. G. Maxwell-Stuart',
+                            '... Fragmenta. 2.2 γλαυκῶπα Pronoia. 486 150 γλαυκώπις [Olive] ...'),
+    ]
+    queries = []
+
+    def fake_get(url, params):
+        queries.append(params['q'])
+        return {'items': items}
+    monkeypatch.setattr(S, '_get', fake_get)
+
+    a = S.passage_names('archilochus.fragmenta', '2.2')
+    out = S.books(a)
+    assert {b['title'] for b in out['results']} == {'The Iliad: A Commentary: Volume 1, Books 1-4'}
+    assert all('Archilochus' in q for q in queries), queries
+
+
+def test_generic_title_rule_leaves_an_ordinary_title_alone():
+    """An unshared title (the Aeneid) is not held to the author rule."""
+    from backend import scholarship as S
+    v = S.passage_names('vergil.aeneid', '1.1')
+    assert S._names_author_if_generic('a reading of aeneid 1.1 with no poet named', v) is True
+    a = S.passage_names('archilochus.fragmenta', '2.2')
+    assert S._names_author_if_generic('fragmenta 2.2 of someone else', a) is False
+    assert S._names_author_if_generic('archilochus fr. 2.2', a) is True
+
+
 def test_sources_route_adds_the_languages_field(tmp_path, monkeypatch):
     """/api/scholarship/sources' additive `languages` field: the Reader's
     Scholarship tab gates itself on this, derived from the commentaries
