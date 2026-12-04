@@ -35,6 +35,12 @@ for the late prose authors; the default keeps the Martianus rule byte for byte):
 A number the edition gives twice in a row (cap 5, cap 5) is read as the next
 number, and the converter prints a note for it, as for every div left out.
 
+In every --mode a unit longer than 2,000 characters is cut at sentence ends (a period, question mark or
+exclamation mark followed by a space) into pieces of about 1,500 characters at most, never inside a
+sentence, each cited <unit citation>.<k> with k from 1 (the verse lines of such a unit are numbered on from
+the last piece). A unit of 2,000 characters or fewer stays whole. The default path, which only the
+Martianus files use, does not cut, so its output is unchanged.
+
 Writes OUT_DIR/<stem>.tess and, unless --no-parts, OUT_DIR/<stem>.part.B.tess
 per book, the whole file kept beside the parts as Herodotus is filed. Prints
 the letter check (letters of the body outside <del> against letters of the
@@ -372,6 +378,46 @@ def convert_generic(source, mode, skip_type, par_path, unit_labels, number_wrapp
     return lines, count(body), sum(len(LETTERS.findall(t)) for _, _, t in lines)
 
 
+LONG_LINE = 2000
+PIECE = 1500
+SENTENCE_END = re.compile(r'(?<=[.?!]) ')
+
+
+def split_long_lines(lines, notes):
+    """Cut a unit over LONG_LINE characters at sentence ends into pieces of about PIECE characters.
+
+    A piece is cited <unit citation>.<k> with k from 1. A sentence is never cut, so a single sentence
+    over PIECE stays one piece. Verse lines that follow their unit's prose and are cited <unit>.<v> move up
+    by the number of pieces, so the citations of the unit stay unique and run on.
+    """
+    out = []
+    shift = None      # (unit citation, number of pieces) while its verse lines follow
+    for book, cit, text in lines:
+        if shift is not None:
+            unit, n = shift
+            head, _, tail = cit.rpartition('.')
+            if head == unit and tail.isdigit():
+                out.append((book, f'{unit}.{int(tail) + n}', text))
+                continue
+            shift = None
+        if len(text) <= LONG_LINE:
+            out.append((book, cit, text))
+            continue
+        pieces, cur = [], ''
+        for sent in SENTENCE_END.split(text):
+            if cur and len(cur) + 1 + len(sent) > PIECE:
+                pieces.append(cur)
+                cur = sent
+            else:
+                cur = f'{cur} {sent}' if cur else sent
+        pieces.append(cur)
+        for k, piece in enumerate(pieces, 1):
+            out.append((book, f'{cit}.{k}', piece))
+        shift = (cit, len(pieces))
+        notes.append(f'{cit} ({len(text)} characters) cut into {len(pieces)} pieces')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('source')
@@ -394,6 +440,8 @@ def main():
         lines, src_letters, out_letters = convert_generic(
             a.source, a.mode, a.skip_type, a.par_path, [x for x in a.unit_labels.split(',') if x],
             a.number_wrappers, a.drop_identical_divs, notes)
+        lines = split_long_lines(lines, notes)
+        print(f'{sum(1 for n in notes if n.endswith("pieces"))} units over {LONG_LINE} characters cut at sentence ends')
         for n in notes:
             print('note:', n)
     else:
