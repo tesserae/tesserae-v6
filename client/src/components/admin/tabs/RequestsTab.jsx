@@ -301,13 +301,15 @@ export default function RequestsTab({ authHeaders }) {
               server.
             </p>
             <p>
-              Download the files, put them on a branch of the public repository, and open a pull request,
-              as Stage B of the standard procedure in docs/DATA_OPERATIONS.md describes. After the pull
-              request merges, the procedure runs on the server (the lemma cache, the index, the word
-              frequencies, the line vectors, the passage windows and their descriptions, the names table,
-              the reuse table, the map and the downloads), and the text is live when the coverage check
-              passes, and the request is then marked completed. A request marked approved has its files
-              prepared and its pull request still open.
+              From there the project opens a pull request with the text and its records, as Stage B of
+              the standard procedure in docs/DATA_OPERATIONS.md describes, and the two files can also be
+              downloaded here. After the pull request merges, the procedure runs on the server (the
+              lemma cache, the index, the word frequencies, the line vectors, the passage windows and
+              their descriptions, the names table, the reuse table, the map and the downloads), and the
+              text is live when the coverage check passes, and the request is then marked completed. A
+              request marked approved has its files prepared and its pull request open or still to be
+              opened. Edits and removals go through pull requests too, so the repository keeps every
+              version of every text.
             </p>
             <p>
               Until 3 December 2026 this button wrote the file into the live texts folder and ran four of
