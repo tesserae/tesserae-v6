@@ -6238,8 +6238,8 @@
   },
   "fulgentius": {
    "era": "Late Antique",
-   "note": "d. 533 CE",
-   "year": 533
+   "note": "fl. c. 500 CE (Fabius Planciades Fulgentius, the mythographer)",
+   "year": 500
   },
   "gellius": {
    "era": "Later Imperial",
@@ -7434,6 +7434,42 @@
    "note": "fl. c. 420 CE",
    "year": 420,
    "added": "request-2026-12-04"
+  },
+  "dares_phrygius": {
+   "era": "Late Antique",
+   "note": "fl. c. 520 CE (Latin version, 6th century)",
+   "year": 520,
+   "added": "digiliblt-2026-12-04"
+  },
+  "dictys_cretensis": {
+   "era": "Late Antique",
+   "note": "Latin version of the 4th century CE",
+   "year": 350,
+   "added": "digiliblt-2026-12-04"
+  },
+  "aelius_donatus": {
+   "era": "Late Antique",
+   "note": "fl. c. 350 CE",
+   "year": 350,
+   "added": "digiliblt-2026-12-04"
+  },
+  "nonius_marcellus": {
+   "era": "Late Antique",
+   "note": "fl. early 4th century CE",
+   "year": 320,
+   "added": "digiliblt-2026-12-04"
+  },
+  "palladius": {
+   "era": "Late Antique",
+   "note": "5th century CE",
+   "year": 450,
+   "added": "digiliblt-2026-12-04"
+  },
+  "terentianus_maurus": {
+   "era": "Later Imperial",
+   "note": "late 2nd or 3rd century CE",
+   "year": 200,
+   "added": "digiliblt-2026-12-04"
   }
  },
  "ur": {

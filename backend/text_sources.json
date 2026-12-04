@@ -33814,5 +33814,158 @@
     "print_source": "Anthologia lyrica Graeca, fasc. 1, 3rd edn. E. Diehl, ed. Leipzig: Teubner, 1949.",
     "added_by": "Tesserae Project",
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Dares Phrygius",
+    "work": "De excidio Troiae historia",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000115",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000115/format/xml",
+    "print_source": "Daretis Phrygii De excidio Troiae historia, ed. F. Meister. Leipzig: Teubner, 1873 (stereotype edition 1991).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Dictys Cretensis",
+    "work": "Ephemeris belli Troiani",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000144",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000144/format/xml",
+    "print_source": "Dictys Cretensis, Ephemeridos belli Troiani libri a Lucio Septimio ex Graeco in Latinum sermonem translati; accedunt papyri Dictys Graeci in Aegypto inventae, ed. W. Eisenhut, 2nd ed. Leipzig: Teubner, 1973 (stereotype edition 1994). The digilibLT text corrects one misprint at 3.23.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Aelius Donatus",
+    "work": "Ars maior",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000156",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000156/format/xml",
+    "print_source": "L. Holtz, Donat et la tradition de l'enseignement grammatical: étude et édition critique. Paris, 1981, pp. 585-602 (= Keil, Grammatici Latini 4, pp. 367-402).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Aelius Donatus",
+    "work": "Ars minor",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000157",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000157/format/xml",
+    "print_source": "L. Holtz, Donat et la tradition de l'enseignement grammatical: étude et édition critique. Paris, 1981, pp. 585-602 (= Keil, Grammatici Latini 4, pp. 355-366).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Aelius Donatus",
+    "work": "Epistula ad Munatium",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000151",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000151/format/xml",
+    "print_source": "Vitae Vergilianae antiquae, ed. G. Brugnoli and F. Stok. Rome, 1997, pp. 15-16.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Aelius Donatus",
+    "work": "Excerpta de comoedia",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000150",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000150/format/xml",
+    "print_source": "Aeli Donati quod fertur commentum Terenti, accedunt Eugraphi commentum et Scholia Bembina, ed. P. Wessner, vol. 1. Leipzig: Teubner, 1902, pp. 22-31.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Aelius Donatus",
+    "work": "Praefatio commenti in Vergili Eclogas",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000153",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000153/format/xml",
+    "print_source": "Vitae Vergilianae antiquae, ed. G. Brugnoli and F. Stok. Rome, 1997, pp. 41-56.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Aelius Donatus",
+    "work": "Vita Terentii",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000154",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000154/format/xml",
+    "print_source": "Svetonio, De poetis e biografi minori, ed. A. Rostagni. Turin: Biblioteca di filologia classica, 1956, pp. 28-46.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Aelius Donatus",
+    "work": "Vita Vergilii",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000155",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000155/format/xml",
+    "print_source": "Vitae Vergilianae antiquae, ed. G. Brugnoli and F. Stok. Rome, 1997, pp. 17-41.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Fulgentius",
+    "work": "De aetatibus mundi et hominis",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000224",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000224/format/xml",
+    "print_source": "Fabii Planciadis Fulgentii V. C. Opera; accedunt Fabii Claudii Gordiani Fulgentii V. C. De aetatibus mundi et hominis et S. Fulgentii episcopi super Thebaiden, ed. R. Helm, with additions by J. Préaux. Stuttgart: Teubner, 1970 (reprint of the edition of 1898).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Fulgentius",
+    "work": "Expositio sermonum antiquorum",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000225",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000225/format/xml",
+    "print_source": "Fabii Planciadis Fulgentii V. C. Opera; accedunt Fabii Claudii Gordiani Fulgentii V. C. De aetatibus mundi et hominis et S. Fulgentii episcopi super Thebaiden, ed. R. Helm, with additions by J. Préaux. Stuttgart: Teubner, 1970 (reprint of the edition of 1898).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Fulgentius",
+    "work": "Expositio Virgilianae continentiae",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000226",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000226/format/xml",
+    "print_source": "Fabii Planciadis Fulgentii V. C. Opera; accedunt Fabii Claudii Gordiani Fulgentii V. C. De aetatibus mundi et hominis et S. Fulgentii episcopi super Thebaiden, ed. R. Helm, with additions by J. Préaux. Stuttgart: Teubner, 1970 (reprint of the edition of 1898).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Fulgentius",
+    "work": "Mythologiae",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000227",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000227/format/xml",
+    "print_source": "Fabii Planciadis Fulgentii V. C. Opera; accedunt Fabii Claudii Gordiani Fulgentii V. C. De aetatibus mundi et hominis et S. Fulgentii episcopi super Thebaiden, ed. R. Helm, with additions by J. Préaux. Stuttgart: Teubner, 1970 (reprint of the edition of 1898).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Nonius Marcellus",
+    "work": "De compendiosa doctrina",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000368",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000368/format/xml",
+    "print_source": "Books 1-3 and 5-20: Nonio Marcello, De conpendiosa doctrina, critical edition by P. Gatti, R. Mazzacane and E. Salvadori. Florence: SISMEL Edizioni del Galluzzo, 2014. Book 4: Nonii Marcelli De compendiosa doctrina libri XX, ed. W. M. Lindsay. Leipzig: Teubner, 1903 (the editions named in the digilibLT header).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Palladius",
+    "work": "De insitione",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000383",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000383/format/xml",
+    "print_source": "Palladii Rutilii Tauri Aemiliani viri inlustris Opus agriculturae, De veterinaria medicina, De insitione, ed. R. H. Rodgers. Leipzig: Teubner, 1975.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Palladius",
+    "work": "De veterinaria medicina",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000384",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000384/format/xml",
+    "print_source": "Palladii Rutilii Tauri Aemiliani viri inlustris Opus agriculturae, De veterinaria medicina, De insitione, ed. R. H. Rodgers. Leipzig: Teubner, 1975, pp. 243-291.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Terentianus Maurus",
+    "work": "De litteris, de syllabis, de metris",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000580",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000580/format/xml",
+    "print_source": "Terentiani Mauri De litteris, de syllabis, de metris, ed. C. Cignolo. Hildesheim, 2002, 2 vols. (Collectanea Grammatica Latina 2.1 and 2.2).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
   }
 ]

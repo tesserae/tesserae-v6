@@ -2418,8 +2418,10 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 <div className="border-l-4 border-gray-300 pl-4">
                   <h4 className="text-lg font-semibold text-gray-900">Latin</h4>
                   <p className="text-gray-600 text-sm mt-1">
-                    The best-developed corpus: about 770 works (1,899 files, counting books held separately). All eleven channels
-                    are available, and every file is grammatically parsed, so the syntax channels contribute for every pair. Latin has the most thoroughly evaluated results
+                    The best-developed corpus: about 790 works (1,935 files, counting books held separately). All eleven channels
+                    are available, and every file is grammatically parsed, so the syntax channels contribute for every pair. The corpus
+                    holds late antique prose from the digilibLT library, among them the grammars of Donatus, the Mythologiae of Fulgentius,
+                    Nonius Marcellus on Latin words, the Trojan War accounts of Dares and Dictys, Palladius and the verse treatise of Terentianus Maurus. Latin has the most thoroughly evaluated results
                     (751 of the 862 parallels in five published lists of Latin allusions, 87 percent, on the code of 13 November 2026;
                     see <button type="button" onClick={() => setActiveSection('how-well')} className="text-red-700 hover:underline">How well does it work?</button>).
                   </p>
@@ -3382,7 +3384,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
               <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
                 <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-700 mb-2">Latin: Full Coverage</h4>
                 <p className="text-sm text-gray-700">
-                  <strong>Every Latin file</strong> (1,899 files, about 1.0 million lines) has been parsed for syntactic
+                  <strong>Every Latin file</strong> (1,935 files, about 1.0 million lines) has been parsed for syntactic
                   dependencies using LatinPipe, a Latin dependency parser. Syntax matching works for any pair of
                   Latin texts. A work added since the parse contributes nothing to the syntax channels until it is parsed.
                 </p>
@@ -3714,7 +3716,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                   <h4 className="text-lg font-semibold text-gray-900">Which languages does syntax matching work for?</h4>
                   <p className="text-gray-600 text-sm mt-1">
                     Syntax matching needs both texts to have been parsed for grammar. Three languages are parsed.
-                    Coptic for every file (187 of 187), Latin for every file (1,899 of 1,899), and Greek for
+                    Coptic for every file (187 of 187), Latin for every file (1,935 of 1,935), and Greek for
                     every file (3,024 of 3,024, the files added in November 2026 included). One Latin line in the Natural History of Pliny
                     (32.61) is too long for the parser and has none. A work added after the latest parse is not
                     covered until the parses are updated. English, Hebrew, Persian and Urdu are not parsed. Where a

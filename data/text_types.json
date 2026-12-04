@@ -14436,6 +14436,34 @@
    "source": "marker",
    "text_type": "prose"
   },
+  "aelius_donatus.ars_maior.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "aelius_donatus.ars_minor.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "aelius_donatus.epistula_ad_munatium.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "aelius_donatus.excerpta_de_comoedia.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "aelius_donatus.praefatio_commenti_in_vergili_eclogas.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "aelius_donatus.vita_terentii.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "aelius_donatus.vita_vergilii.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
   "aethelwulf.carmen_de_abbatibus.tess": {
    "source": "line_length",
    "text_type": "poetry"
@@ -17344,6 +17372,10 @@
    "source": "marker",
    "text_type": "poetry"
   },
+  "dares_phrygius.de_excidio_troiae.tess": {
+   "source": "marker",
+   "text_type": "prose"
+  },
   "descartes.meditations.tess": {
    "source": "marker",
    "text_type": "prose"
@@ -17351,6 +17383,10 @@
   "dhuoda.rhythmy_ex_manuali_dhuodanae.tess": {
    "source": "line_length",
    "text_type": "poetry"
+  },
+  "dictys_cretensis.ephemeris_belli_troiani.tess": {
+   "source": "line_length",
+   "text_type": "prose"
   },
   "dicuil.versus.tess": {
    "source": "line_length",
@@ -17698,6 +17734,22 @@
   },
   "fulcher_of_chartres.historia_hierosolymitana.tess": {
    "source": "line_length",
+   "text_type": "prose"
+  },
+  "fulgentius.de_aetatibus_mundi.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "fulgentius.expositio_sermonum_antiquorum.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "fulgentius.expositio_virgilianae_continentiae.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "fulgentius.mythologiae.tess": {
+   "source": "reviewed",
    "text_type": "prose"
   },
   "gellius.attic_nights.part.1.tess": {
@@ -19208,6 +19260,86 @@
    "source": "line_length",
    "text_type": "prose"
   },
+  "nonius_marcellus.de_compendiosa_doctrina.part.1.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.10.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.11.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.12.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.13.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.14.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.15.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.17.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.18.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.19.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.2.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.20.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.3.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.4.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.5.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.6.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.7.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.8.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.part.9.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.tess": {
+   "source": "reviewed",
+   "text_type": "prose"
+  },
   "obsequens.liber_de_prodigiis.tess": {
    "source": "override",
    "text_type": "prose"
@@ -19423,6 +19555,14 @@
   "ovid.tristia.tess": {
    "source": "line_length",
    "text_type": "poetry"
+  },
+  "palladius.de_insitione.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
+  },
+  "palladius.de_veterinaria_medicina.tess": {
+   "source": "line_length",
+   "text_type": "prose"
   },
   "paschasius_radbertus.carmina.tess": {
    "source": "line_length",
@@ -21114,6 +21254,10 @@
   },
   "terence.phormio.tess": {
    "source": "line_length",
+   "text_type": "poetry"
+  },
+  "terentianus_maurus.de_litteris_syllabis_metris.tess": {
+   "source": "reviewed",
    "text_type": "poetry"
   },
   "tertullian.ad_martyres.tess": {
