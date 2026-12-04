@@ -33490,5 +33490,14 @@
     "print_source": "Iambi et elegi Graeci ante Alexandrum cantati, vol. 1. M. L. West, ed. Oxford: Clarendon Press, 1971.",
     "added_by": "Tesserae Project",
     "license": "Public domain (CC0 1.0) for the texts. The citation structure and metadata are under Creative Commons Attribution 4.0. Released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz)"
+  },
+  {
+    "author": "Martianus Capella",
+    "work": "De nuptiis Philologiae et Mercurii",
+    "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000355",
+    "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000355/format/xml",
+    "print_source": "Books 1, 3, 5, 8: J. Willis, Martianus Capella, Leipzig: Teubner, 1983. Book 2: L. Lenaz, Padua: Liviana, 1975. Books 4, 6: M. Ferré, Paris: Les Belles Lettres, 2007. Book 7: J.-Y. Guillaumin, Paris: Les Belles Lettres, 2003. Book 9: L. Cristante, Padua: Antenore, 1987 (the reference editions named in the digilibLT header).",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
   }
 ]

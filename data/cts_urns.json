@@ -10317,6 +10317,11 @@
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1056.phi001"
+  },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.tess": {
+   "urn": "urn:cts:latinLit:stoa0192a.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0192a.stoa001 (De Nuptiis Philologiae Et Mercurii); the work is not in canonical-latinLit; text from digilibLT DLT000355"
   }
  }
 }
