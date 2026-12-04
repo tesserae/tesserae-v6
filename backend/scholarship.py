@@ -1464,8 +1464,50 @@ def books(p, limit=8):
     # Valerius Flaccus); this is the only check these results get.
     if out.get('results'):
         out = dict(out, results=[b for b in out['results']
-                                 if _mentions_work(_book_text(b), p) and _names_author_if_generic(_book_text(b), p)])
+                                 if _mentions_work(_book_text(b), p) and _names_author_if_generic(_book_text(b), p)
+                                 and _book_cites_locus(_book_text(b), p)])
     return out
+
+
+def _coords_of(text_num):
+    return tuple(int(x) for x in re.split(r'[.:]', text_num) if x.isdigit())
+
+
+def _book_cites_locus(text, p):
+    """True when a number standing within forty characters after the author's
+    name, the work's title or abbreviation, or (for a fragment collection)
+    a fragment word, falls inside the passage's span. Google returns a
+    snippet around the words of the query, so a book that cites the passage
+    shows the number next to the name there. Until 4 December 2026 the
+    books of Archilochus, Fragmenta 2.1 were five that named Archilochus
+    and carried a "2.1" from elsewhere: a chapter number, Horace's Odes 2.1,
+    a cross-reference. A citation of the fragment alone ("fr. 5 W.") counts
+    for every line of that fragment, as a book-level citation does for the
+    Aeneid. Scripture passages carry no author and anchor on the book's
+    name."""
+    lo, hi = _coords_of(p.get('lo') or ''), _coords_of(p.get('hi') or p.get('lo') or '')
+    if not lo:
+        return True
+    anchors = set(_names(p)) | set(_stems(p)) | {a.lower() for a in _author_signal_names(p.get('work'), p.get('author')) if a}
+    if (p.get('title') or '').strip().lower() in FRAGMENT_TITLES:
+        anchors |= {'fr.', 'frr.', 'frag.', 'frags.', 'fragment', 'fragments', 'fragmenta'}
+    pats = sorted({_fuzzy_name_pattern(a.strip()) for a in anchors if a and len(a.strip()) > 1}, key=len, reverse=True)
+    if not pats:
+        return False
+    rx = re.compile(r'(?<![A-Za-z])(?:' + '|'.join(pats) + r')(?![A-Za-z])[^;]{0,40}?(?<![\d.:])(\d+(?:[.:]\d+)*)(?:\s*[-\u2013]\s*(\d+(?:[.:]\d+)*))?(?![\d])', re.I)
+    for m in rx.finditer(text):
+        cs = _coords_of(m.group(1))
+        ce = _coords_of(m.group(2)) if m.group(2) else cs
+        if len(ce) < len(cs):
+            ce = cs[:len(cs) - len(ce)] + ce
+        n = min(len(cs), len(lo))
+        if cs and cs[:n] <= hi[:n] and ce[:n] >= lo[:n]:
+            return True
+    return False
+
+
+FRAGMENT_TITLES = {'fragmenta', 'fragmentum', 'fragments', 'fragmenta lyrica', 'fragmenta supplementum',
+                   'fragmenta silli', 'fragmenta dubia', 'fragmenta sedis incertae'}
 
 
 # Titles that many authors share, in the corpus and in the books Google
