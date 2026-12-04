@@ -557,6 +557,8 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 wrong grouping or any other problem, to ask for a text that is missing, or to ask for a feature.
                 The address of the page you were on goes with your note. Contact details are optional and are never
                 published. The Requests made so far link inside the form opens the public list of earlier requests.
+                A text that the project accepts comes in by a pull request to the public repository and is
+                installed by the standard procedure, so the texts on the site are the texts in the repository.
               </p>
               <p className="text-gray-700 mb-4">
                 The site remembers the last page and address you were on, in your browser only and never on the
