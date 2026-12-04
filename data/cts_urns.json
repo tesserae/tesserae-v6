@@ -1,6 +1,6 @@
 {
  "_description": "The CTS URN (the citation form of Perseus, Scaife and the Open Greek and Latin repositories) of each Latin and Greek work file, keyed by the whole-work file name; part files resolve to their work. \"source\" says how the entry was found: catalog (author and title matched in the Perseus / Open Greek and Latin inventories), url (the work's Perseus hopper page or credit row names the URN and its title agrees), manual (confirmed by reading the work's page) or none (a person looked and no CTS URN exists, so urn is null). scripts/corpus/cts_urns.py fills and checks it.",
- "_last_updated": "2026-11-09",
+ "_last_updated": "2026-12-04",
  "grc": {
   "abydenus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0116.tlg002.cllg-grc1.xml",
@@ -8331,6 +8331,21 @@
   "zosimus.historia_nova.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4084.tlg001"
+  },
+  "archilochus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0232.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0232.tlg001"
+  },
+  "archilochus.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0232.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0232.tlg002"
+  },
+  "hipponax.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0233.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0233.tlg001"
   }
  },
  "la": {

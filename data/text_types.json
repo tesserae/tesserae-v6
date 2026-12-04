@@ -14097,6 +14097,18 @@
   "zosimus.historia_nova.tess": {
    "source": "line_length",
    "text_type": "prose"
+  },
+  "archilochus.fragmenta.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
+  },
+  "archilochus.fragmenta_lyrica.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
+  },
+  "hipponax.fragmenta.tess": {
+   "source": "reviewed",
+   "text_type": "poetry"
   }
  },
  "he": {

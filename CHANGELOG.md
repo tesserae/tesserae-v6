@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-04
+
+- **Greek corpus: Archilochus and Hipponax added** (`texts/grc/archilochus.fragmenta.tess`, 1,037 lines; `archilochus.fragmenta_lyrica.tess`, the Cologne epode, 58 lines; `hipponax.fragmenta.tess`, 626 lines), from the CLLG Freed Corpus files of the West (1971) and Page (1974) editions, converted with `scripts/corpus/cllg_tei_to_tess.py`, with credit rows, descriptions, author dates, CTS URNs and text types; Help and Downloads say 2,989 Greek files. Answers request issue #1380. The two Anthology epigrams in the TLG's third Archilochus file are already held in the Greek Anthology (6.133, 7.441) and are left out. Stages C to E run on production after the merge (docs/DATA_OPERATIONS.md).
+
 ## 2026-11-30
 
 - **People & Places: a restamp mode for the inscriptions and papyri table** (`scripts/build_entity_index.py --restamp-documents --store LIVE --out COPY [--documents-dir DIR]`). The store records the sizes of the two documents indexes when its `document_mentions` table was built, and `--check` has reported the table as "built against a different documents index" since the Greek index changed on 22 October and the Latin on 24 October. The new mode copies the store, checks that every document the table links (by language and document id) is still in the current index, and writes the current sizes on the copy; no row changes. It refuses with the count and examples when a linked document is gone, and refuses an output path under /var/www. The `--check` line now names the mode. Two tests. A rebuild was measured on a copy and set aside (docs/DATA_OPERATIONS.md, 2026-11-30).

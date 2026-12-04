@@ -2428,7 +2428,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 <div className="border-l-4 border-gray-300 pl-4">
                   <h4 className="text-lg font-semibold text-gray-900">Greek</h4>
                   <p className="text-gray-600 text-sm mt-1">
-                    A large corpus: about 1,950 works (2,986 files, counting books held separately). Vocabulary, sound, meaning, and
+                    A large corpus: about 1,950 works (2,989 files, counting books held separately). Vocabulary, sound, meaning, and
                     rare-word channels all work. Searches are accent-insensitive, so you can enter text with or without
                     diacritics. Every Greek file is grammatically parsed (about 1.8 million lines), so the
                     syntax channels contribute to every Greek pair.
@@ -3393,7 +3393,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
               <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
                 <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-700 mb-2">Greek: Full Coverage</h4>
                 <p className="text-sm text-gray-700">
-                  <strong>Every Greek file</strong> (2,986 files, about 1.8 million lines, since 9 November 2026) has been parsed, using Stanza with
+                  <strong>Every Greek file</strong> (2,989 files, about 1.8 million lines, since 9 November 2026) has been parsed, using Stanza with
                   the {' '}<code className="bg-gray-200 px-1 rounded">grc_proiel</code> model.
                   Syntax matching works for any pair of Greek texts. A work added after the latest parse contributes
                   nothing to the syntax channels until it is parsed.
@@ -3710,7 +3710,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                   <p className="text-gray-600 text-sm mt-1">
                     Syntax matching needs both texts to have been parsed for grammar. Three languages are parsed.
                     Coptic for every file (187 of 187), Latin for every file (1,889 of 1,889), and Greek for
-                    every file (2,986 of 2,986, the files added in November 2026 included). One Latin line in the Natural History of Pliny
+                    every file (2,989 of 2,989, the files added in November 2026 included). One Latin line in the Natural History of Pliny
                     (32.61) is too long for the parser and has none. A work added after the latest parse is not
                     covered until the parses are updated. English, Hebrew, Persian and Urdu are not parsed. Where a
                     text has no parse the syntax channel contributes nothing and the other channels run normally.
