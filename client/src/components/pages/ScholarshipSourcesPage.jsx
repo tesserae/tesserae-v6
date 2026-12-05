@@ -172,7 +172,7 @@ function Beyond({ indexes }) {
         and Brill series), and no reference work (Pauly-Wissowa, Der Neue Pauly, the Oxford Classical Dictionary). The
         commentaries held are public-domain editions, so the modern commentary on a passage is not here either. The
         Google Books search in the Reader finds books that mention a passage and shows the snippet the service
-        returns (only books whose snippet shows the passage's number next to the author's or the work's name), and the HathiTrust link finds page numbers in that library&rsquo;s scans. Neither gives the text.
+        returns (an article or a book counts only when its text shows the passage's number next to the author's or the work's name, and a shared title such as Fragmenta needs the author named too), and the HathiTrust link finds page numbers in that library&rsquo;s scans. Neither gives the text.
       </p>
       <p className="text-gray-700 mb-3">
         A search of the scholarship on a passage is complete only with the field&rsquo;s own tools. L&rsquo;Ann&eacute;e

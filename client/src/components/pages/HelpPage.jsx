@@ -3835,9 +3835,10 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
               <p className="text-gray-700 text-sm mb-3">
                 In Scholarship, five open services supply the online results for a passage. OpenAlex and Crossref are searched
                 by title and abstract. Semantic Scholar and CORE are searched in the full text of open-access papers. Google
-                Books finds a citation on a book page and shows the snippet Google shows; a book counts only when its snippet
-                shows the passage's number next to the author's or the work's name, and for a work whose title many authors
-                share (Fragmenta, Epistulae, Carmina) only when it names the author. When the search starts from a
+                Books finds a citation on a book page and shows the snippet Google shows. An article or a book counts only when its
+                text shows the passage's number next to the author's or the work's name, or next to a fragment word for a
+                collection of fragments, and for a work whose title many authors share (Fragmenta, Epistulae, Carmina) only
+                when it also names the author. When the search starts from a
                 question instead of a passage (the Books and articles found online list in Theme Search, in the One text and
                 Whole corpus scopes), the same five services are asked the question, and an item is kept only when its title or abstract
                 shares the question&rsquo;s words. Answers are kept for thirty days. The site&rsquo;s own
