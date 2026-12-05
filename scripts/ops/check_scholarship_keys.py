@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Check that the CORE and Semantic Scholar keys behind the Scholarship tab
-are still accepted. One tiny request to each; prints "core: OK" or
+"""Check that the CORE, Semantic Scholar and OpenAlex keys behind the
+Scholarship tab are still accepted. One tiny request to each. It prints "core: OK" or
 "core: HTTP <status>" per service and exits 1 if any key is refused.
 Key values are never printed.
 
@@ -73,6 +73,16 @@ def main(argv):
                     {'query': 'Aeneid', 'limit': 1}, {'x-api-key': s2})
     else:
         print('semantic_scholar: no key set')
+        ok = False
+    # OpenAlex (key added 2026-12-05): a request without the key shares a daily
+    # budget with every machine behind the site's network address and is refused
+    # with 429 once that is spent. The key has its own budget.
+    openalex = get('OPENALEX_API_KEY')
+    if openalex:
+        ok &= check('openalex', 'https://api.openalex.org/works', {'search': 'Aeneid', 'per-page': 1},
+                    {'Authorization': f'Bearer {openalex}'})
+    else:
+        print('openalex: no key set')
         ok = False
     return 0 if ok else 1
 

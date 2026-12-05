@@ -9,6 +9,7 @@ behind each, are in docs/DECISIONS.md.
 
 ## 2026-12-05
 
+- **Scholarship tab, OpenAlex key probe**: the weekly key check (`scripts/ops/check_scholarship_keys.py`, Monday 08:00) also sends one request to OpenAlex with `OPENALEX_API_KEY` and reports a refused or missing key. The key itself was requested and activated on 5 December and is set on the live site.
 - **Scholarship tab, OpenAlex key**: OpenAlex now counts a request without a key against a free daily budget shared by every machine behind the site's network address and, once it is spent, answers 429 until midnight UTC (found 5 December, when the Sappho 31 articles came back empty). The article search sends `OPENALEX_API_KEY` from the environment as a bearer token when it is set; without it the request goes as before. Test added.
 
 ## 2026-12-04
