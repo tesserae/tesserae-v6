@@ -655,6 +655,37 @@ def test_article_citation_match_covers_the_span_and_fragment_numbers():
     assert S._locus_match('fr. 176.2 of archilochus', a) is None
 
 
+def test_fragment_citations_by_siglum_and_by_a_title_naming_the_author():
+    """The citation styles the first range-aware rule missed, found by a
+    comparison of old and new rules over fourteen passages on 4 December
+    2026: "fr . 19.1-3 West" (Google's spaced period), "(19.1 W.," and
+    "19.1W." (an edition siglum after the number), "Archilochus 3.2-3,
+    5.1-2" (the second number in the window), and Masson's "Les fragments du
+    poète Hipponax ... 32.1" (a title naming the author). Section numbers
+    and dates still do not count."""
+    from backend import scholarship as S
+    a19 = S.passage_names('archilochus.fragmenta', '19.1', '19.4')
+    a5 = S.passage_names('archilochus.fragmenta', '5.1', '5.4')
+    a1 = S.passage_names('archilochus.fragmenta', '1.1', '3.5')
+    h = S.passage_names('hipponax.fragmenta', '32.1', '32.6')
+    yes = [('hellenistic collection ; a ; ... archilochus concerning the lydian tyrant gyges ( fr . 19.1-3 west ) .4', a19),
+           ('studies in dialects ; b ; ... ( 19.1 w. , from plut . , mor . 470bc )', a19),
+           ('the narrator ; c ; ... exploits of the ... 19.1w.).79 less', a19),
+           ('courage and cowardice ; d ; ... archilochus of paros . cleonymus ... ( 5.1\u20134 w ) 107 feasting', a5),
+           ('collecting fragments ; e ; ... archilochus 3.2-3 , 5.1-2 , 9 , 11w 13w aristarchus', a5),
+           ('les fragments du po\u00e8te hipponax ; olivier masson ; ... 32.1 est connu par tzetz\u00e8s', h)]
+    no = [('archilochus of paros ; h. d. rankin ; ... 1.1.401 ; the fundamental reference', a1),
+          ('homosexuality in greece and rome ; x ; ... 1.1 archilochus , fragment 25.1-5 west', a1),
+          ('greek epic fragments ; y ; ... archilochus , and callinus a little older ... 5.1 ( 760/759 ) : the poet', a5)]
+    for text, p in yes:
+        assert S._book_cites_locus(text, p) is True, text
+    for text, p in no:
+        assert S._book_cites_locus(text, p) is False, text
+    # the article match reads the sigla too
+    assert S._locus_match('the lydian tyrant gyges (19.1-3 west)', a19) is not None
+    assert S._locus_match('see 19.1 of the index', a19) is None
+
+
 def test_generic_title_rule_leaves_an_ordinary_title_alone():
     """An unshared title (the Aeneid) is not held to the author rule."""
     from backend import scholarship as S
