@@ -853,3 +853,29 @@ def test_find_reports_the_keyless_core_warning(monkeypatch):
 def test_page_sort_key_puts_numbers_first_by_value():
     from backend.scholarship import page_sort_key
     assert sorted([30, '12-13', 7, 'xv', 25], key=page_sort_key) == [7, 25, 30, '12-13', 'xv']
+
+
+def test_openalex_sends_the_key_only_when_one_is_set(monkeypatch, tmp_path):
+    seen = {}
+
+    class Reply:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {'results': []}
+
+    def fake_get(url, params=None, timeout=None, headers=None):
+        seen['headers'] = headers
+        return Reply()
+
+    monkeypatch.setattr(S.requests, 'get', fake_get)
+    monkeypatch.setattr(S, 'CACHE_DIR', str(tmp_path / 'a'))
+    monkeypatch.setenv('OPENALEX_API_KEY', 'k123')
+    assert S._openalex('Sappho Fragments 31') == []
+    assert seen['headers']['Authorization'] == 'Bearer k123'
+    assert seen['headers']['User-Agent'] == S.UA
+    monkeypatch.delenv('OPENALEX_API_KEY')
+    monkeypatch.setattr(S, 'CACHE_DIR', str(tmp_path / 'b'))
+    S._openalex('Sappho Fragments 31')
+    assert 'Authorization' not in seen['headers']

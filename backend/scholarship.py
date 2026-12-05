@@ -65,8 +65,11 @@ def _cached(key, fn):
     return value
 
 
-def _get(url, params):
-    r = requests.get(url, params=params, timeout=TIMEOUT, headers={'User-Agent': UA, 'Accept': 'application/json'})
+def _get(url, params, headers=None):
+    h = {'User-Agent': UA, 'Accept': 'application/json'}
+    if headers:
+        h.update(headers)
+    r = requests.get(url, params=params, timeout=TIMEOUT, headers=h)
     r.raise_for_status()
     return r.json()
 
@@ -132,9 +135,20 @@ def _queries(a, b=None):
 
 # ------------------------------------------------------------- services
 
+def _openalex_headers():
+    """OpenAlex (since late 2026) counts a request without a key against a
+    free daily budget shared by every machine behind our network address, and
+    once that is spent (as it was on 5 December 2026) answers 429 until
+    midnight UTC. A free key, OPENALEX_API_KEY in the environment, has its own
+    budget and is sent as a bearer token."""
+    key = os.environ.get('OPENALEX_API_KEY')
+    return {'Authorization': 'Bearer ' + key} if key else None
+
+
 def _openalex(query):
     def run():
-        d = _get('https://api.openalex.org/works', {'search': query, 'per-page': 15, 'mailto': CONTACT})
+        d = _get('https://api.openalex.org/works', {'search': query, 'per-page': 15, 'mailto': CONTACT},
+                 headers=_openalex_headers())
         out = []
         for w in d.get('results', []):
             inv = w.get('abstract_inverted_index') or {}

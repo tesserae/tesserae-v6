@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-05
+
+- **Scholarship tab, OpenAlex key**: OpenAlex now counts a request without a key against a free daily budget shared by every machine behind the site's network address and, once it is spent, answers 429 until midnight UTC (found 5 December, when the Sappho 31 articles came back empty). The article search sends `OPENALEX_API_KEY` from the environment as a bearer token when it is set; without it the request goes as before. Test added.
+
 ## 2026-12-04
 
 - **Scholarship tab, fragment citations as scholars write them**: a comparison of old against new rules over fourteen passages showed the range-aware match of #1389 missing "fr . 19.1-3 West" (Google's spaced period), "(19.1 W.," and "19.1W." (an edition siglum after the number), the second number in a window ("Archilochus 3.2-3, 5.1-2"), and a fragment number in the snippet of a book whose title or author field names the author (Masson's edition of Hipponax). The match now closes spaced abbreviations, reads every number in the window, accepts a number inside the passage followed by an edition siglum for a fragment collection, and accepts a fragment number alone when the book's title or author field names the author; section numbers, dates and three-part numbers still do not count. Over the fourteen passages the books kept for Archilochus 5, 19 and 128 and Hipponax 32 went from 0, 1, 6 and 0 under #1389 to 4, 4, 5 and 3, with every Sallust, Josephus and Horace false hit still out.
