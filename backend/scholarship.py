@@ -265,13 +265,24 @@ def _is_review_aggregator(item):
     return venue in REVIEW_AGGREGATOR_VENUES
 
 
+FRAGMENT_TITLES = {'fragmenta', 'fragmentum', 'fragments', 'fragmenta lyrica', 'fragmenta supplementum',
+                   'fragmenta silli', 'fragmenta dubia', 'fragmenta sedis incertae'}
+
+
 def _locus_anchor_names(p):
     """Names that may anchor a citation's locus: the title, its abbreviation,
     and its parenthetical alternatives -- not the bare author name alone.
     "Aristophanes ... 1" next to a stray page or footnote number is not a
     citation of a passage; "Ach. 1" or "Acharnians 1" is."""
     author = (p.get('author') or '').strip().lower()
-    return {n for n in _names(p) if n != author}
+    names = {n for n in _names(p) if n != author}
+    # A fragment collection is cited "fr. 2 W." far more often than
+    # "Fragmenta 2"; the fragment words anchor a locus for such a work, and
+    # the shared-title rule (_names_author_if_generic) still requires the
+    # author's name in the same text.
+    if (p.get('title') or '').strip().lower() in FRAGMENT_TITLES:
+        names |= {'fr.', 'frr.', 'frag.', 'frags.', 'fragment', 'fragments'}
+    return names
 
 # --------------------------------------------- titles shared by more than
 # one author ("Argonautica": Apollonius Rhodius and Valerius Flaccus;
@@ -484,9 +495,13 @@ def _mentions_work(text, p):
 
 
 def _locus_match(text, p):
-    """The citation as written, e.g. "Aeneid 1.1-156", or None. The locus counts
-    only next to the work's name: "Aen. 1.1", "Aeneid 1.1", "Vergil 1.1". A
-    bare "1.1" in an abstract about anything at all is not a citation (a carbon
+    """The citation as written, e.g. "Aeneid 1.1-156", or None. A number
+    counts only within forty characters after the work's name ("Aen. 1.1",
+    "Aeneid 1.1", for a fragment collection also "fr. 5"), never crossing a
+    period or a semicolon, and only when it falls inside the passage's span:
+    "Aeneid (1990) 1.1" cites 1.1 (the year is passed over), "fr. 176.2"
+    does not cite fragment 2, "Fragmenta 1.1-146" covers fragment 1. A bare
+    "1.1" in an abstract about anything at all is not a citation (a carbon
     budget and a sinus study came back for Lucan 1.1). When the title is one
     shared by more than one author, a citation abbreviation unique to this
     author ("A.R.") is accepted outright; a match on the bare, ambiguous
@@ -495,17 +510,38 @@ def _locus_match(text, p):
     Apollonius Rhodius's or Valerius Flaccus's; "Valerius Flaccus'
     Argonautica 1.5-21" is not a citation of the other one's passage just
     because it names the same title)."""
-    lo = re.escape(p['lo']).replace(r'\:', '[.:]').replace(r'\.', '[.:]')
+    lo_c, hi_c = _coords_of(p.get('lo') or ''), _coords_of(p.get('hi') or p.get('lo') or '')
+    if not lo_c:
+        return None
+    num = re.compile(r'(?<![\d.:])(\d+(?:[.:]\d+)*)(?:\s*[-\u2013]\s*(\d+(?:[.:]\d+)*))?(?![\d])')
+
+    def hit_in(window):
+        for m in num.finditer(window):
+            cs = _coords_of(m.group(1))
+            ce = _coords_of(m.group(2)) if m.group(2) else cs
+            if len(ce) < len(cs):
+                ce = cs[:len(cs) - len(ce)] + ce
+            if _locus_overlaps(cs, ce, lo_c, hi_c):
+                return m
+        return None
+
     guard = _shared_title_guard(p)
+    anchors = []
     if guard and guard['disambiguating']:
-        m = re.search(guard['disambiguating'].pattern + r'[^.;]{0,40}?\b' + lo + r'\b(?:[-\u2013]\d+(?:[.:]\d+)*)?',
-                       text, re.I)
-        if m:
-            return m.group(0)
+        anchors.append((guard['disambiguating'].pattern, False))
     for n in sorted(_locus_anchor_names(p), key=len, reverse=True):
-        for m in re.finditer(re.escape(n) + r'[^.;]{0,40}?\b' + lo + r'\b(?:[-\u2013]\d+(?:[.:]\d+)*)?', text, re.I):
-            if _signal_ok(text, m.start(), m.end(), guard):
-                return m.group(0)
+        anchors.append((re.escape(n), True))
+    for pat, needs_signal in anchors:
+        # The window after the name runs up to forty characters and never
+        # crosses a semicolon or a period, except a period inside a number.
+        for a in re.finditer(pat + r'(?:[^.;]|(?<=\d)\.(?=\d)){0,40}', text, re.I):
+            m = hit_in(text[a.start():a.end()])
+            if not m:
+                continue
+            end = a.start() + m.end()
+            if needs_signal and not _signal_ok(text, a.start(), end, guard):
+                continue
+            return text[a.start():end]
     return None
 
 
@@ -695,8 +731,15 @@ def _score(item, a, b):
     """(band, score), or (None, 0) for an item that never names the work."""
     if _is_review_aggregator(item):
         return None, 0
-    text = f'{item.get("title", "")} {item.get("abstract", "")}'.lower()
+    text = f'{item.get("title", "")} ; {item.get("abstract", "")}'.lower()
     ma, mb = _mentions_work(text, a), (_mentions_work(text, b) if b else False)
+    # A shared title names this work only with its author: reviews of
+    # Sallust's historiarum fragmenta 1.1-146 came back for Archilochus,
+    # Fragmenta 1.1 (4 December 2026).
+    if ma and not _names_author_if_generic(text, a):
+        ma = False
+    if mb and not _names_author_if_generic(text, b):
+        mb = False
     if not ma and not mb:
         return None, 0
     ca, cb = _cites_locus(text, a), (_cites_locus(text, b) if b else False)
@@ -1032,7 +1075,9 @@ def fulltext(a, quote=None, limit=12):
                 key = (it.get('doi') or it.get('title', '').lower()[:80])
                 if not key or key in seen:
                     continue
-                text = f"{it.get('title', '')} {it.get('snippet', '')} {it.get('abstract', '')}".lower()
+                text = f"{it.get('title', '')} ; {it.get('snippet', '')} ; {it.get('abstract', '')}".lower()
+                if not _names_author_if_generic(text, a):
+                    continue
                 if not it.get('cites'):
                     it['cites'], it['cites_note'] = _cites_and_note(text, a)
                 cited = bool(it.get('cites'))
@@ -1506,8 +1551,6 @@ def _book_cites_locus(text, p):
     return False
 
 
-FRAGMENT_TITLES = {'fragmenta', 'fragmentum', 'fragments', 'fragmenta lyrica', 'fragmenta supplementum',
-                   'fragmenta silli', 'fragmenta dubia', 'fragmenta sedis incertae'}
 
 
 # Titles that many authors share, in the corpus and in the books Google
@@ -1551,7 +1594,9 @@ def _book_title(v):
 
 
 def _book_text(b):
-    return ' '.join(x for x in (b.get('title'), ' '.join(b.get('authors') or []), b.get('snippet')) if x).lower()
+    # Joined with semicolons, which the citation window never crosses, so a
+    # book's title and author cannot lend a number in the snippet their name.
+    return ' ; '.join(x for x in (b.get('title'), ' '.join(b.get('authors') or []), b.get('snippet')) if x).lower()
 
 
 # ------------------------------------------------------------ commentary

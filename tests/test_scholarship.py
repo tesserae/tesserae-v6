@@ -605,6 +605,56 @@ def test_book_locus_rule_on_a_range_and_on_scripture():
     assert S._book_cites_locus('virgil wrote in 19 bce. page 1.1 of the index', v) is False
 
 
+def test_articles_and_fulltext_for_a_generic_title_need_the_author(tmp_path, monkeypatch):
+    """Archilochus, Fragmenta 1.1 to 3.5 on 4 December 2026: four reviews of
+    an edition of Sallust's historiarum fragmenta, cited "Fragmenta 1.1-146",
+    came through the article and full-text channels. A shared title names
+    the work only with its author, in articles as in books."""
+    from backend import scholarship as S
+    a = S.passage_names('archilochus.fragmenta', '1.1', '3.5')
+    sallust = {'title': 'Recensione a C. Sallusti Crispi Historiae, I, Fragmenta 1.1-146, a cura di A. La Penna',
+               'abstract': 'Es reseña de la edición de las Historiae I: fragmenta 1.1-146, Berlin 2015.'}
+    archil = {'title': 'Archilochus and the soldier poet', 'abstract': 'The opening of Archilochus fr. 1 W names Enyalios.'}  # cited by the fragment word, as scholars write it
+    assert S._score(sallust, a, None) == (None, 0)
+    band, score = S._score(archil, a, None)
+    assert band == 3 and score > 0
+    # the full-text channel applies the same rule
+    monkeypatch.setattr(S, 'S2_API_KEY', '')
+    monkeypatch.setattr(S, 'CORE_API_KEY', 'test-key')
+    items = [dict(sallust, snippet='fragmenta 1.1-146', doi='10.1/sallust', has_text=True),
+             dict(archil, snippet='Archilochus fr. 1 W: εἰμὶ δ᾽ ἐγὼ θεράπων', doi='10.1/archil', has_text=True)]
+    monkeypatch.setattr(S, '_core_fulltext', lambda phrase, must, p: [dict(i) for i in items])
+    out = S.fulltext(a)
+    assert [r['doi'] for r in out['results']] == ['10.1/archil']
+
+
+def test_book_title_and_author_do_not_lend_a_number_their_name(tmp_path, monkeypatch):
+    """"Archilochus of Paros" followed by "1.1.401" in the snippet is not a
+    citation of fragment 1.1: the fields are joined with semicolons, which
+    the citation window never crosses."""
+    from backend import scholarship as S
+    a = S.passage_names('archilochus.fragmenta', '1.1', '3.5')
+    b = {'title': 'Archilochus of Paros', 'authors': ['A Scholar'], 'snippet': '... 1.1.401 ; the fundamental reference to H is Aristotle ...'}
+    assert S._book_cites_locus(S._book_text(b), a) is False
+
+
+def test_article_citation_match_covers_the_span_and_fragment_numbers():
+    """The article citation match reads any number within forty characters
+    after the work's name and keeps it when it falls inside the passage:
+    "Aeneid (1990) 1.5-7" cites the proem (the year is passed over),
+    "Aeneid 1.50" and "Aeneid 2.1" do not, and for a fragment collection
+    "fr. 2" cites every line of fragment 2 while "fr. 176.2" cites none of it."""
+    from backend import scholarship as S
+    v = S.passage_names('vergil.aeneid', '1.1', '1.11')
+    assert S._locus_match('see aeneid (1990) 1.5-7 on the proem', v) == 'aeneid (1990) 1.5-7'
+    assert S._locus_match('aeneid 1.50 is later', v) is None
+    assert S._locus_match('aeneid 2.1 opens the sack of troy', v) is None
+    a = S.passage_names('archilochus.fragmenta', '1.1', '3.5')
+    assert S._locus_match('archilochus, frag. 2.2 west', a) == 'frag. 2.2'
+    assert S._locus_match('the shield poem (archilochus fr. 5)', a) is None
+    assert S._locus_match('fr. 176.2 of archilochus', a) is None
+
+
 def test_generic_title_rule_leaves_an_ordinary_title_alone():
     """An unshared title (the Aeneid) is not held to the author rule."""
     from backend import scholarship as S
