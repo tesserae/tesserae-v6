@@ -494,7 +494,7 @@ def _mentions_work(text, p):
     return False
 
 
-def _locus_match(text, p):
+def _locus_match(text, p, extra_anchors=(), title_names_author=False):
     """The citation as written, e.g. "Aeneid 1.1-156", or None. A number
     counts only within forty characters after the work's name ("Aen. 1.1",
     "Aeneid 1.1", for a fragment collection also "fr. 5"), never crossing a
@@ -509,7 +509,18 @@ def _locus_match(text, p):
     nearby, and not a competing author of the same title (the Argonautica is
     Apollonius Rhodius's or Valerius Flaccus's; "Valerius Flaccus'
     Argonautica 1.5-21" is not a citation of the other one's passage just
-    because it names the same title)."""
+    because it names the same title).
+
+    `extra_anchors` adds names (a book's author names, for a snippet) to the
+    work's own. For a fragment collection two more readings apply, because
+    scholars cite "19.1-3 West", "(5.1-4 W)" or "19.1W." far more often
+    than "Fragmenta 19": a number inside the span followed by an edition
+    siglum counts on its own, and when `title_names_author` is true (a
+    book whose title names the author, "Les fragments du poète Hipponax")
+    any fragment number inside the span counts. Google's snippets put a
+    space before an abbreviation's period ("fr . 19.1"), which is closed
+    before matching."""
+    text = _close_spaced_abbreviations(text)
     lo_c, hi_c = _coords_of(p.get('lo') or ''), _coords_of(p.get('hi') or p.get('lo') or '')
     if not lo_c:
         return None
@@ -529,7 +540,7 @@ def _locus_match(text, p):
     anchors = []
     if guard and guard['disambiguating']:
         anchors.append((guard['disambiguating'].pattern, False))
-    for n in sorted(_locus_anchor_names(p), key=len, reverse=True):
+    for n in sorted(_locus_anchor_names(p) | {a.lower() for a in extra_anchors if a}, key=len, reverse=True):
         anchors.append((re.escape(n), True))
     for pat, needs_signal in anchors:
         # The window after the name runs up to forty characters and never
@@ -542,7 +553,30 @@ def _locus_match(text, p):
             if needs_signal and not _signal_ok(text, a.start(), end, guard):
                 continue
             return text[a.start():end]
+    if (p.get('title') or '').strip().lower() in FRAGMENT_TITLES:
+        for m in num.finditer(text):
+            cs = _coords_of(m.group(1))
+            if len(cs) > 2:
+                continue
+            ce = _coords_of(m.group(2)) if m.group(2) else cs
+            if len(ce) < len(cs):
+                ce = cs[:len(cs) - len(ce)] + ce
+            if not _locus_overlaps(cs, ce, lo_c, hi_c):
+                continue
+            tail = text[m.end():m.end() + 16]
+            if EDITION_SIGLUM.match(tail) or title_names_author:
+                return text[m.start():m.end() + (EDITION_SIGLUM.match(tail).end() if EDITION_SIGLUM.match(tail) else 0)]
     return None
+
+
+# The editors' sigla a fragment number is cited with: "19.1-3 West",
+# "(5.1-4 W)", "19.1W.", "fr. 31 V.", "PMG 286".
+EDITION_SIGLUM = re.compile(r'\s*\)?\s*(?:w(?:est)?\.?|d(?:iehl)?\.?|l\.?-?p\.?|lobel-page|v(?:oigt)?\.?|pmg|slg|ieg|page|gentili|degani|lasserre|bergk|snell|maehler|s\.?-?m\.?|k\.?-?a\.?|kock|radt|nauck|jacoby|fgrh|dk|diels|d\.?-?k\.?|edmonds|campbell|gerber|tarditi|masson|young|cunningham|russell)(?![a-z])', re.I)
+
+
+def _close_spaced_abbreviations(text):
+    """"fr . 19.1" and "frag . 2.2", as Google's snippets print them, become "fr. 19.1"."""
+    return re.sub(r'\b([a-z]{1,5}) \.', r'\1.', text)
 
 
 def _cites_locus(text, p):
@@ -1519,38 +1553,27 @@ def _coords_of(text_num):
 
 
 def _book_cites_locus(text, p):
-    """True when a number standing within forty characters after the author's
-    name, the work's title or abbreviation, or (for a fragment collection)
-    a fragment word, falls inside the passage's span. Google returns a
-    snippet around the words of the query, so a book that cites the passage
-    shows the number next to the name there. Until 4 December 2026 the
-    books of Archilochus, Fragmenta 2.1 were five that named Archilochus
-    and carried a "2.1" from elsewhere: a chapter number, Horace's Odes 2.1,
-    a cross-reference. A citation of the fragment alone ("fr. 5 W.") counts
-    for every line of that fragment, as a book-level citation does for the
-    Aeneid. Scripture passages carry no author and anchor on the book's
-    name."""
-    lo, hi = _coords_of(p.get('lo') or ''), _coords_of(p.get('hi') or p.get('lo') or '')
-    if not lo:
+    """True when the book's title, author or snippet cites the passage by
+    _locus_match's rules, with the author's names as anchors as well (the
+    article rules anchor on the work's name only): Google returns a snippet
+    around the words of the query, so a book that cites the passage shows
+    the number next to a name there. Until 4 December 2026 the books of
+    Archilochus, Fragmenta 2.1 were five that named Archilochus and carried
+    a "2.1" from elsewhere. The fields come joined with " ; " (see
+    _book_text), and a title that names the author lets a fragment number
+    in the snippet count on its own."""
+    if not _coords_of(p.get('lo') or ''):
         return True
-    anchors = set(_names(p)) | set(_stems(p)) | {a.lower() for a in _author_signal_names(p.get('work'), p.get('author')) if a}
-    if (p.get('title') or '').strip().lower() in FRAGMENT_TITLES:
-        anchors |= {'fr.', 'frr.', 'frag.', 'frags.', 'fragment', 'fragments', 'fragmenta'}
-    pats = sorted({_fuzzy_name_pattern(a.strip()) for a in anchors if a and len(a.strip()) > 1}, key=len, reverse=True)
-    if not pats:
-        return False
-    rx = re.compile(r'(?<![A-Za-z])(?:' + '|'.join(pats) + r')(?![A-Za-z])[^;]{0,40}?(?<![\d.:])(\d+(?:[.:]\d+)*)(?:\s*[-\u2013]\s*(\d+(?:[.:]\d+)*))?(?![\d])', re.I)
-    for m in rx.finditer(text):
-        cs = _coords_of(m.group(1))
-        ce = _coords_of(m.group(2)) if m.group(2) else cs
-        if len(ce) < len(cs):
-            ce = cs[:len(cs) - len(ce)] + ce
-        n = min(len(cs), len(lo))
-        if cs and cs[:n] <= hi[:n] and ce[:n] >= lo[:n]:
-            return True
-    return False
-
-
+    names = {a for a in _author_signal_names(p.get('work'), p.get('author')) if a}
+    if p.get('author'):
+        names.add(p['author'])
+    # The title and the author fields (the first two of _book_text's three)
+    # naming the author: Masson's "Les fragments du poète Hipponax", or
+    # "Fragments" by "Hipponax, Olivier Masson".
+    head = ' ; '.join(text.split(' ; ')[:2])
+    rx = _signal_regex(names)
+    title_names_author = bool(rx and rx.search(head))
+    return _locus_match(text, p, extra_anchors=names | _stems(p), title_names_author=title_names_author) is not None
 
 
 # Titles that many authors share, in the corpus and in the books Google
