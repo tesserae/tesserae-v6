@@ -57,7 +57,7 @@ def _install(monkeypatch, scores):
     monkeypatch.setattr(pi, '_score_all', lambda q: np.array(scores, dtype=np.float64))
     monkeypatch.setattr(pi, '_lexical_boost', lambda q, s: 0)
     monkeypatch.setattr(pi, 'held_languages', lambda: set())
-    monkeypatch.setattr(pi, '_dating', lambda w, l: {})
+    monkeypatch.setattr(pi, '_dating', lambda w, lang: {})
     monkeypatch.setattr(pi, '_naming', lambda w: {})
 
 
