@@ -784,7 +784,7 @@ def _ensure_loaded():
             _prose_works, _shadowed = _compute_prose_sets()
             if _prose_works:
                 logger.info('[PASSAGES] %d works have prose-scale windows; '
-                            '%d of their fine windows are left out of ranking',
+                            '%d of their fine and coarse windows are left out of ranking',
                             len(_prose_works), len(_shadowed))
             logger.info('[PASSAGES] index ready: %d windows, %d works, dim %d',
                         len(_ids), len(_by_work), _emb.shape[1])
@@ -891,17 +891,23 @@ _SCORE_THREADS = min(16, max(2, (os.cpu_count() or 4) - 2))
 
 
 def _compute_prose_sets():
-    """(works with prose-scale windows, row indices of those works' fine windows),
-    from the per-row arrays."""
+    """(works with prose-scale windows, row indices of those works' fine and
+    coarse windows), from the per-row arrays.
+
+    The coarse (30-section) windows joined the shadow on 3 December 2026 (N.C.'s
+    decision after the test within Valerius Maximus): one such window covered a
+    whole chapter, so it answered a chapter's question by containing it, and the
+    prose windows cover the same text in chapter-sized pieces.
+    """
     import numpy as np
     if _scale_ix is None or not len(_scale_ix):
         return set(), set()
     prose = [ix for ix, s in enumerate(_scale_names) if s == 'prose']
-    fine = [ix for ix, s in enumerate(_scale_names) if s == 'fine']
+    covered = [ix for ix, s in enumerate(_scale_names) if s in ('fine', 'coarse')]
     prose_work_ix = np.unique(_work_ix[np.isin(_scale_ix, prose)])
     works = {_work_names[w] for w in prose_work_ix.tolist() if _work_names[w]}
     keep = [w for w in prose_work_ix.tolist() if _work_names[w]]
-    shadowed = set(np.flatnonzero(np.isin(_scale_ix, fine)
+    shadowed = set(np.flatnonzero(np.isin(_scale_ix, covered)
                                   & np.isin(_work_ix, keep)).tolist())
     return works, shadowed
 
@@ -1219,9 +1225,13 @@ def _rank(scores, limit, exclude_work=None, languages=None, scale=None,
         if dedup and r.get('scale') == 'prose':
             # Prose windows are pieces of one chapter, so they share a
             # reference and do not overlap: only the same piece twice is a
-            # duplicate.
+            # duplicate. The key is the reference AS WRITTEN, not its numbers:
+            # Valerius Maximus files his Roman and foreign examples as 4.7.1
+            # and 4.7(ext).1, which have the same numbers, and keying on the
+            # numbers dropped one of every such pair (142 of the work's 639
+            # prose windows) from every list (found 2 December 2026).
             spans = seen.setdefault((work, 'prose'), [])
-            key = (_ref_coords(r.get('ref_start')), r.get('sub'))
+            key = (str(r.get('ref_start') or ''), str(r.get('ref_end') or ''), r.get('sub'))
             if key in spans:
                 continue
             spans.append(key)
@@ -2341,9 +2351,26 @@ def resolve_restriction(author=None, works=None, languages=None):
 # always shown, and 'strong' sits above the highest top-1 lift any absent or
 # nonsense subject produced (0.0546), the convention HEAD_STRONG uses.
 # Figures and scripts: within_work_refit_2026-10-12/ in the backup folder.
+#
+# RE-MEASURED 2026-12-06 on the search of 3 December (coarse windows of prose
+# works out of the ranking, the gateway model as the reading step; the band is
+# still read from the similarity scores before either). The same 140 queries
+# over the same eleven works, on the index of 6 December: the rule above is
+# right on 118 of 140 (0.843; 0.786 when the moderate thresholds are fitted on
+# ten works and tried on the eleventh), one untreated subject above the strong
+# threshold (0.0616 in Thucydides), so STRONG moves to 0.062 by the same
+# convention. A refit on the mean lift of the top ten, fitted on 3 December
+# to the 56 development chapters of Valerius Maximus (all subjects the work
+# treats), would mark 16 of the 86 untreated subjects strong and fall to 0.693
+# on the 140, so it was not adopted; of 140,200 rules of this family none
+# told treated from untreated subjects and ranked the Valerius chapters by
+# their count of right results in the first ten at the same time (the count
+# follows no signal of the score distribution there: rank correlation 0.34
+# with the top-1 lift, 0.44 with the head lift). Figures and scripts:
+# research/theme_search/single_work_2026-12-02/stageB6/ (private folder).
 WITHIN_TOP1_WEAK = 0.048        # top-1 lift over the work's median
 WITHIN_COHERENCE_WEAK = 0.925   # or the top twenty hang together this closely
-WITHIN_TOP1_STRONG = 0.055      # above every absent and nonsense subject measured
+WITHIN_TOP1_STRONG = 0.062      # above every absent and nonsense subject measured (0.0616, 2026-12-06)
 # A passage is marked strong when it stands this many standard deviations above
 # the work's median score AND the search is not rated low. On the 293 judged
 # passages (gated on the band) z >= 3.0 marks 63, of which 90.5% are grade 1 or 2
@@ -2353,7 +2380,7 @@ WITHIN_TOP1_STRONG = 0.055      # above every absent and nonsense subject measur
 # 5th percentile of precision at 0.76 for z >= 3.0, so it is provisional too.
 # The raw score cannot do this (best precision 0.80 at recall 0.09).
 WITHIN_STRONG_Z = 3.0
-WITHIN_FITTED = 'within-work 2026-10-12'
+WITHIN_FITTED = 'within-work 2026-10-12, re-measured 2026-12-06'
 
 
 def within_work_signals(scores, rows):

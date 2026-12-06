@@ -7,6 +7,11 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-06
+
+- **Theme Search within one work: three changes to the ranking**. (1) The duplicate filter on prose windows keys on the whole reference (start, end and sub-reference). The old key, the start alone, dropped 6,252 windows in 135 works across the index (Athenaeus 1,384, Thucydides 1,112, Plato's Republic 391, Suetonius 278) on both the restricted and the unrestricted route, and 1,040 true duplicates are still dropped. (2) In a prose work that has chapter-sized windows, its 30-section windows leave the ranking. (3) For a search inside one work, the university gateway's language model reads the first hundred passages and scores each against the question, and the list is ordered by that score with similarity deciding ties. When the gateway does not answer the list stays in similarity order and the response says so. On 33 held-out chapters of Valerius Maximus used as questions, first-ten results from the chapter asked about rose from 56 to 82 of 330, and sections found within the first ten from 110 to 157 of 330. On the 18 type-scenes of Arend inside the Iliad, from 51 to 64 of 188 within ten, and inside the Odyssey from 51 to 71 of 201. Measurement in `docs/DECISIONS.md`. Help: updated.
+- **Theme Search within one work: the confidence band re-measured**. The 140 questions of the October fit over eleven works, run again with the new ranking, agree with the band on 118, so the band keeps its rule. The strong level now begins at a top-passage lift of 0.062, above the highest lift any untreated subject reached (0.0616), where it began at 0.055. A refit on the mean lift of the top ten, proposed on 3 December from Valerius Maximus alone, would have marked 16 of the 86 untreated subjects strong and was not adopted. Help: updated.
+
 ## 2026-12-05
 
 - **Scholarship tab, OpenAlex key probe**: the weekly key check (`scripts/ops/check_scholarship_keys.py`, Monday 08:00) also sends one request to OpenAlex with `OPENALEX_API_KEY` and reports a refused or missing key. The key itself was requested and activated on 5 December and is set on the live site.

@@ -1611,7 +1611,13 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 description written for each passage and the closest passages come back.
               </p>
               <p className="text-gray-700 mb-4">
-                The list is ordered by score, the best match first. Each card gives the
+                The list is ordered by score, the best match first. For a search inside one work,
+                the hundred closest passages are read by the university&rsquo;s language model,
+                which scores each of them against your words, and the list is ordered by that
+                score with the similarity score deciding ties. When that service does not answer,
+                the list stays in similarity order and the response says that no reading step ran.
+                In a prose work that has chapter-sized windows, only those windows are ranked.
+                Each card gives the
                 reference, the description, the first lines of the passage and a link that opens
                 it in the Reader. Above the list, the strip called Where in the work lays the
                 books of the work left to right and puts one mark at each passage found. A taller,
@@ -1694,6 +1700,11 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 Sappho&rsquo;s fragments to the Shahnameh, with 55 subjects the works treat and 86
                 they do not: it agrees with that set on 84 percent, and no single measure did
                 better across works of such different lengths, so read it as a first estimate.
+                In December 2026, after the reading step was added to searches inside one work,
+                the same 140 questions were run again and the band agreed with the set on 118 of
+                them, so it was kept with one change. A search is now called strong only above the
+                highest score any subject the works lack had reached. The band is read from the
+                similarity scores before the reading step, so the reading step does not move it.
                 Of the passages marked strong in the first measurement, 90 percent were at least
                 partly about the subject, and the marks caught 42 percent of the passages judged
                 directly about it.
