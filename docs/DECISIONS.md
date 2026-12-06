@@ -15,6 +15,113 @@ Two decisions of 4 December 2026, after the batch that added Archilochus, Hippon
 The Persian and Urdu texts (33 and 24 files) had been served since 2026-10-07 from the production server alone, ignored by git under a rule written while the languages were in development. The owner decided that they enter the public repository like every shipped language, so that the repository is the single source of the corpus and a pull reproduces the live texts. The eleven Iqbal collections from the Iqbal Demystified Dataset stay out until their license is settled, on the same ground as their exclusion from the data release of 2026-10-19 (no license file on the source repository), and keep being served from the server. The one Iqbal text with a declared license, the Diwan from the Chronological Persian Poetry Dataset (CC BY-SA 4.0), is tracked. Arabic stays ignored because it has not shipped.
 
 
+## 2026-12-06: the band inside one work keeps its October rule after re-measurement on the new ranking, with the strong level moved to 0.062
+- Scope: the confidence band of a Theme Search restricted to one work (the
+  One text scope). The band is read from the work's similarity scores before
+  the lexical boost and before the reading step. Of the three changes in the
+  entry below, only the removal of the coarse windows reaches it, through the
+  score distribution of a prose work.
+- The question. The within-work test for the Theme Search article (the entry
+  below) showed the October band out of step with the results on Valerius
+  Maximus: of the 56 development chapters used as questions, the band called
+  41 low, 6 moderate and 9 strong, with mean counts of right results in the
+  first ten of 3.24, 4.50 and 3.67, so the strong band did no better than the
+  moderate one. A refit on 3 December on those 56 chapters alone, reading
+  the mean lift of the top ten passages over the work's median (low below
+  0.0270, strong from 0.0361), gave bands of 12, 35 and 9 chapters with mean
+  counts 1.58, 3.69 and 5.00.
+- Measurement, 6 December. The 140 questions of the October fit (54 subjects
+  the works treat, 55 they do not and 31 nonsense strings, over Browning's
+  Sonnets, Sappho, Catullus, Hafez, the Aeneid, the Odyssey, Ovid's
+  Metamorphoses, the Annals, Thucydides, Livy and the Shahnameh) were run
+  again with the new ranking code on the index of 6 December. A rule is
+  right when a treated subject is not low and an untreated one is low.
+
+  | Rule | Right of 140 | Untreated subjects marked strong |
+  |---|---|---|
+  | October rule (top-passage lift 0.048, coherence 0.925, strong 0.055) | 118 | 1 (0.0616, Thucydides) |
+  | October rule with strong at 0.062 | 118 | 0 |
+  | Refit of 3 December on the head lift | 97 | 16 |
+
+  With the moderate thresholds fitted on ten works and tried on the eleventh,
+  the October rule is right on 110 of 140 (115 in October). A sweep of
+  140,200 rules of the same family (top-passage lift or head lift, two
+  thresholds, with or without a coherence term) found none that marked no
+  untreated subject strong and also ranked the Valerius bands by their mean
+  count with at least five chapters in each. The best rule with one untreated
+  subject strong and rising bands of eight was right on 102 of 140. In
+  Valerius the count of right results follows no signal of the score
+  distribution (rank correlation 0.34 with the top-passage lift, 0.44 with
+  the head lift, and chapter 7.1 has the third highest lift and no right result).
+- Decision. The October rule stays. The strong level begins at 0.062, above
+  the highest lift any untreated subject reached, which is the convention the
+  October threshold followed (0.0546 then). Of the 54 treated subjects, 13
+  are now strong where 20 were, and of the 56 Valerius chapters 3 where 9 were.
+  The band says whether the work treats the subject, and it does not say how
+  many of the first ten results are right. The graded sheets measure that.
+- Data: `research/theme_search/single_work_2026-12-02/stageB6/` (private
+  folder): `measure_eleven_works.py`, `eleven_works_signals_2026-12-06.json`,
+  `sweep_fast.py`, `b6_fit_2026-12-06.json`, and the October set in the backup
+  folder `within_work_refit_2026-10-12/figures2.json`.
+
+## 2026-12-06: Theme Search inside one work ranks with the gateway model as a reading step, drops the coarse windows of prose works, and keys its duplicate filter on the whole reference
+- Scope: a Theme Search restricted to one work (the One text scope and the
+  connector's restricted search). The duplicate-filter change also reaches
+  the unrestricted route, where the same filter runs.
+- The problem. For the Theme Search article the 89 chapters of Valerius
+  Maximus were used as questions ("examples of ..." from the chapter
+  headings of Kempf's edition) against the work itself, 56 for development
+  and 33 held out, split with seed 20261202 on 2 December. With the
+  production code and the 63 coarse (30-section) windows out of both
+  rankings, the first ten results held 176 right results of 890 over all 89
+  chapters, and sections of the chapter asked about fell within the first
+  10, 25 and 50 results 323, 486 and 574 times of 1,021. Reading the lists
+  showed three causes. First, the duplicate filter keyed prose windows on the
+  start reference alone, so windows that share a start and end at different
+  sections were dropped (6,252 windows in 135 works over the whole index,
+  5,581 of them Greek in 98 works and 671 Latin in 37, among them Athenaeus
+  1,384, Thucydides 1,112, Plato's Republic 391, Suetonius 278 and Valerius
+  95, while 1,040 true duplicates are still dropped). Second, the coarse
+  windows of a prose work crowded out its chapter-sized windows. Third, the
+  shipped reading model, trained to tell a passage about a subject from one
+  that is not, could not tell a scene from its reverse inside one work
+  (arming from stripping, restraint from severity).
+- Measurement, 2 and 3 December, on the 56 development chapters (560
+  first-ten places, 691 sections). Right results in the first ten were 120
+  with the production ranking, 180 with the gateway model reading the
+  filtered lists and 193 with all three changes. Chapters with at least one
+  right result went from 43 to 48 of 56, and sections within the first 10,
+  25 and 50 results from 213, 339 and 403 to 328, 436 and 475 of 691. The
+  flat ranking is unchanged (127, 224, 340 and 431). Two guards held with
+  the three changes together. The Juhnke benchmark (392 rows) gave the same
+  figures as the coarse-window change alone (144, 192 and 229 within 10, 25
+  and 50 in the flat ranking, and 147, 171 and 188 in the page list), and
+  the sixteen-query benchmark kept 51 and 103 yes of 160. A fine-tuned small model as the
+  reading step (B2(b)) was measured and declined by the owner on 3 December.
+- Held-out test, 3 December, opened once (commit 551c2f2b, rebased as the
+  pull request of 6 December). In Valerius, 33 chapters and 330 sections, right
+  results in the first ten were 82 against 56 (61 in similarity order, 3.4
+  by chance), chapters with a right result 26 of 33 against 24, and sections
+  within 10, 25 and 50 results 157, 193 and 210 against 110, 147 and 171
+  (chance 5, 13 and 26). Twenty chapters improved, ten were level and three
+  fell (2.8, 7.3 and 9.2). The 18 type-scenes of Arend inside the Iliad
+  (188 instances) stood within 10, 25 and 50 results 64, 90 and 104 times
+  against 51, 83 and 100, and inside the Odyssey (201 instances) 71, 96 and
+  113 times against 51, 84 and 104. The gateway scored every passage in
+  every search. A one-work search took
+  5.5 seconds at the median and 6.7 at most for Valerius, 9.0 and 11.1 for
+  the Homeric poems.
+- Decision (the owner, 3 December 2026, deployed 6 December). The three changes
+  ship for searches inside one work. The gateway reading step runs only
+  there, and when the gateway does not answer the list keeps its similarity
+  order and the response says the reading step did not run. The score floor
+  of the duplicate filter still sets the length of a one-work list (29 of 56
+  development questions returned fewer than 100 passages), left for a later
+  round with the three chapters that fell.
+- Data: `research/theme_search/single_work_2026-12-02/` (private folder):
+  `README.md`, `stageB5/`, `valerius_B5/`, `arend_C/`,
+  `REPORT_2026-12-02_stageB.md` and `REPORT_2026-12-03_stageB5.md`.
+
 ## 2026-11-27: every dataset the project made is CC BY-NC 4.0
 
 The Downloads page said since 30 August that the project's own datasets are released under CC BY 4.0, and the data-release decisions of 19 October gave CC BY 4.0 for the text descriptions and the citation indexes, while the About and Terms pages have said CC BY-NC 4.0 since the licensing decision of 24 October. The owner decided on 27 November 2026 that the project's own datasets, the benchmark sets, gold standards, translation alignments, passage and text descriptions and citation indexes among them, carry CC BY-NC 4.0, noncommercial use with attribution. The Downloads page now says so in its benchmark section and in the notes on the text descriptions and the citation indexes; the 19 October lines above for those two files are superseded. Datasets built from sources with their own terms (the Urdu index, the People & Places and Events stores, the coins, the museum objects, the synonym dictionaries) keep the licenses those sources require, as listed on 19 October. The monthly Help check of 26 November found the disagreement.
