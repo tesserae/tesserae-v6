@@ -13,6 +13,7 @@ from collections import defaultdict
 from sqlalchemy import text
 
 from backend.db_utils import get_db_cursor
+from backend import request_bundle
 from backend.request_params import int_param
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -31,7 +32,7 @@ from backend.lemma_cache import (
     rebuild_lemma_cache, get_cache_stats as get_lemma_cache_stats,
     clear_lemma_cache
 )
-from backend.frequency_cache import recalculate_language_frequencies, clear_frequency_cache, get_frequency_cache_stats
+from backend.frequency_cache import clear_frequency_cache, get_frequency_cache_stats
 from backend.cache import clear_cache as clear_search_cache, get_cache_stats as get_search_cache_stats
 from backend.feature_extractor import feature_extractor
 from backend.bigram_frequency import (
@@ -905,304 +906,72 @@ def update_request(request_id):
         return jsonify({'error': str(e)}), 500
 
 
+@admin_bp.route('/requests/<int:request_id>/prepare', methods=['POST'])
 @admin_bp.route('/requests/<int:request_id>/approve', methods=['POST'])
-def approve_and_add_text(request_id):
-    """
-    Approve a request and add the text to corpus (admin only).
-    
-    This function performs ALL necessary updates when adding a new text:
-    1. Saves .tess file to texts/{language}/
-    2. Updates database request status
-    3. Recalculates corpus frequencies (for stoplists)
-    4. Indexes in inverted index (for lemma search)
-    5. Computes semantic embeddings
-    6. Updates corpus_status.json counts
-    7. Adds entry to text_provenance.json
-    8. Checks if author is new (needs author_dates entry)
+def prepare_text_request(request_id):
+    """Approve a text request and prepare the files for its pull request (admin only).
+
+    Until 3 December 2026 this route (at .../approve) wrote the .tess file into
+    the live texts folder and ran four of the twenty-eight steps of
+    docs/DATA_OPERATIONS.md ("Adding a text: the standard procedure"), so the
+    live site held texts the repository did not, four records changed outside
+    any commit, and most stores were never filled. It now writes nothing to the
+    server. It builds the .tess file and the record entries from the request
+    (backend/request_bundle.py), marks the request approved, and returns the
+    files for the pull request that Stage B of the procedure describes. The text
+    reaches the site when that pull request is merged and the procedure runs on
+    the server. The old address is kept so that a page loaded before this change
+    cannot write anything either.
     """
     if not check_admin_auth():
         return jsonify({'error': 'Unauthorized'}), 401
-    
-    data = request.get_json() or {}
-    final_content = data.get('content', '')
-    overwrite_existing = bool(data.get('overwrite', False))
-    
+
+    data = request.get_json(silent=True) or {}
+    content_override = data.get('content') or ''
+    columns = ['author', 'work', 'language', 'content', 'official_author', 'official_work',
+               'approved_filename', 'author_era', 'author_year', 'e_source', 'e_source_url',
+               'print_source', 'added_by', 'text_date', 'notes']
     try:
-        with get_db_cursor() as cur:
-            cur.execute('''
-                SELECT author, work, language, content, 
-                       official_author, official_work, approved_filename,
-                       author_era, author_year, e_source, e_source_url, print_source, added_by
+        with get_db_cursor(commit=False) as cur:
+            cur.execute(f"""
+                SELECT {', '.join(columns)}
                 FROM text_requests WHERE id = %s
-            ''', (request_id,))
+            """, (request_id,))  # nosec B608 -- column names are a fixed list
             row = cur.fetchone()
-            if not row:
-                return jsonify({'error': 'Request not found'}), 404
-            
-            orig_author, orig_work, language, db_content, official_author, official_work, approved_filename, \
-                db_era, db_year, db_e_source, db_e_source_url, db_print_source, db_added_by = row
-            language = _normalize_language_code(language)
-            
-            author = official_author or orig_author
-            work = official_work or orig_work
-            
-            if approved_filename and approved_filename.endswith('.tess'):
-                filename = approved_filename
-                text_id = approved_filename[:-5]
-            else:
-                safe_author = ''.join(c if c.isalnum() or c in '._-' else '_' for c in author.lower())
-                safe_work = ''.join(c if c.isalnum() or c in '._-' else '_' for c in work.lower())
-                filename = f"{safe_author}.{safe_work}.tess"
-                text_id = f"{safe_author}.{safe_work}"
-            
-            safe_author = ''.join(c if c.isalnum() or c in '._-' else '_' for c in author.lower())
-            safe_work = ''.join(c if c.isalnum() or c in '._-' else '_' for c in work.lower())
-            
-            lang_dir = os.path.join(_texts_dir, language)
-            os.makedirs(lang_dir, exist_ok=True)
-            filepath = os.path.join(lang_dir, filename)
-            
-            if os.path.exists(filepath) and not overwrite_existing:
-                return jsonify({'error': f'Text "{author} - {work}" already exists in corpus'}), 409
-            
-            content_to_use = final_content if final_content else db_content
-            if not content_to_use:
-                return jsonify({'error': 'No text content provided'}), 400
-            
-            lines = content_to_use.strip().split('\n')
-            formatted_lines = []
-            for i, line in enumerate(lines, 1):
-                line = line.strip()
-                if not line:
-                    continue
-                if line.startswith('<') and '>' in line:
-                    formatted_lines.append(line)
-                else:
-                    tag = f"<{safe_author}.{safe_work}.{i}>"
-                    formatted_lines.append(f"{tag} {line}")
-            
-            with open(filepath, 'w', encoding='utf-8') as f:
-                f.write('\n'.join(formatted_lines))
-        
-        # Step 3: Recalculate corpus frequencies (including bigram index)
-        recalculate_language_frequencies(language, _text_processor)
-        
-        # Also update bigram frequencies if cache exists
-        from backend.bigram_frequency import is_bigram_cache_available, calculate_bigram_frequencies
-        if is_bigram_cache_available(language):
-            calculate_bigram_frequencies(language, _text_processor)
-        
-        # Step 3b: Regenerate rare words cache (depends on fresh frequency data)
-        from backend.blueprints.hapax import regenerate_rare_words_cache
+        if not row:
+            return jsonify({'error': 'Request not found'}), 404
+        fields = dict(zip(columns, row))
+        fields['language'] = _normalize_language_code(fields.get('language'))
+        content = content_override if content_override.strip() else (fields.get('content') or '')
         try:
-            regenerate_rare_words_cache(language)
-        except Exception as e:
-            logger.warning(f"Could not regenerate rare words cache: {e}")
-        
-        # Step 4: Index in inverted index
-        from backend.inverted_index import index_single_text
-        index_result = index_single_text(filepath, language, _text_processor)
-        
-        # Step 5: Compute embeddings for the new text (for semantic search)
-        embeddings_computed = False
-        try:
-            from sentence_transformers import SentenceTransformer
-            from backend.precompute_embeddings import compute_embeddings_for_text
-            from backend import semantic_similarity
-            model = SentenceTransformer(semantic_similarity.model_name_for(language))
-            success, n_lines = compute_embeddings_for_text(filepath, language, model, force=True)
-            embeddings_computed = success
-            if language == 'en':
-                # English also gets its cross-language set (SPhilBERTa).
-                cross_model = SentenceTransformer(semantic_similarity.cross_model_name_for('en'))
-                ok_cross, _ = compute_embeddings_for_text(filepath, 'en', cross_model, force=True, space='cross')
-                embeddings_computed = success and ok_cross
-        except Exception as e:
-            print(f"Warning: Could not compute embeddings for {filename}: {e}")
-        
-        # Step 6: Clear search results cache for this language
-        from backend.cache import clear_cache_for_language
-        cache_cleared = clear_cache_for_language(language)
-        
-        # Step 7: Update corpus_status.json counts
-        _update_corpus_status(language)
-        
-        # Step 7: Add to text_provenance.json
-        _update_text_provenance(text_id, author, work, language)
-        
-        # Step 8: Save author era/year to author_dates.json if provided
-        author_key = normalize_author_date_key(safe_author)
-        is_new_author = not (_author_dates and 
-                            language in _author_dates and 
-                            author_key in _author_dates[language])
-        
-        era = db_era or ''
-        year = db_year
-        if era or year is not None:
-            if language not in _author_dates:
-                _author_dates[language] = {}
-            _author_dates[language][author_key] = {
-                'year': int(year) if year is not None else None,
-                'era': era or 'Unknown',
-                'note': ''
-            }
-            try:
-                with open(_author_dates_path, 'w') as f:
-                    json.dump(_author_dates, f, indent=2)
-            except Exception as e:
-                logger.warning(f"Could not save author dates: {e}")
-        
-        # Step 9: Add to text_sources.json for the Sources page
-        _add_to_text_sources(author, work, db_e_source, db_e_source_url, db_print_source, db_added_by)
+            bundle = request_bundle.build(fields, content)
+        except ValueError as e:
+            return jsonify({'error': str(e)}), 400
 
-        # Final step: mark approved only after pipeline completes successfully
-        with get_db_cursor() as cur:
-            cur.execute('''
-                UPDATE text_requests
-                SET status = 'approved', reviewed_at = %s, reviewed_by = %s, language = %s
-                WHERE id = %s
-            ''', (datetime.now(), get_admin_username(), language, request_id))
-        
-        log_admin_action('approve_request', 'text_request', request_id, {
-            'filename': filename,
-            'author': author,
-            'work': work,
-            'language': language,
-            'lines': len(formatted_lines)
-        })
-        
-        return jsonify({
-            'success': True,
-            'filename': filename,
-            'lines': len(formatted_lines),
-            'indexed': index_result.get('status') == 'indexed' if index_result else False,
-            'embeddings_computed': embeddings_computed,
-            'is_new_author': is_new_author,
-            'author_key': author_key if is_new_author else None,
-            'message': f"Text added successfully. {'Note: Author dates not set - please add via Admin > Author Dates.' if is_new_author else ''}"
-        })
-    except Exception as e:
-        logger.error(f"Failed to approve text request: {e}")
-        return jsonify({'error': str(e)}), 500
-
-
-def _update_corpus_status(language):
-    """Update corpus_status.json with new text count for the given language."""
-    try:
-        backend_dir = os.path.dirname(os.path.dirname(__file__))
-        status_path = os.path.join(backend_dir, 'corpus_status.json')
-        
-        if not os.path.exists(status_path):
-            logger.warning("corpus_status.json not found, skipping update")
-            return
-        
-        with open(status_path, 'r') as f:
-            status = json.load(f)
-        
-        # Count actual .tess files
-        tess_count = 0
+        exists = False
         if _texts_dir:
-            lang_dir = os.path.join(_texts_dir, language)
-            if os.path.exists(lang_dir):
-                tess_count = len([f for f in safe_listdir(lang_dir) if f.endswith('.tess')])
-        
-        if 'summary' not in status:
-            status['summary'] = {}
-        if 'total_texts' not in status['summary']:
-            status['summary']['total_texts'] = {}
-        status['summary']['total_texts'][language] = tess_count
-        status['_last_updated'] = datetime.now().strftime('%Y-%m-%d')
-        
-        with open(status_path, 'w') as f:
-            json.dump(status, f, indent=2)
-        
-        logger.info(f"Updated corpus_status.json: {language} = {tess_count} texts")
+            exists = os.path.exists(os.path.join(_texts_dir, fields['language'], bundle['filename']))
+        bundle['exists_in_corpus'] = exists
+
+        now = datetime.now()
+        with get_db_cursor() as cur:
+            cur.execute("""
+                UPDATE text_requests
+                SET status = 'approved', reviewed_at = %s, reviewed_by = %s, language = %s, admin_updated_at = %s
+                WHERE id = %s
+            """, (now, get_admin_username(), fields['language'], now, request_id))
+
+        log_admin_action('prepare_request', 'text_request', request_id, {
+            'filename': bundle['filename'],
+            'author': bundle['author'],
+            'work': bundle['work'],
+            'language': fields['language'],
+            'lines': bundle['lines'],
+        })
+        return jsonify({'success': True, **bundle})
     except Exception as e:
-        logger.error(f"Failed to update corpus_status.json: {e}")
-
-
-def _update_text_provenance(text_id, author, title, language):
-    """Add a new text entry to text_provenance.json."""
-    try:
-        backend_dir = os.path.dirname(os.path.dirname(__file__))
-        prov_path = os.path.join(backend_dir, 'text_provenance.json')
-        
-        if not os.path.exists(prov_path):
-            logger.warning("text_provenance.json not found, skipping update")
-            return
-        
-        with open(prov_path, 'r') as f:
-            provenance = json.load(f)
-        
-        # Ensure required dicts exist
-        if 'texts' not in provenance:
-            provenance['texts'] = {}
-        if 'sources' not in provenance:
-            provenance['sources'] = {}
-        
-        # Add user_submission source if not present
-        if 'user_submission' not in provenance['sources']:
-            provenance['sources']['user_submission'] = {
-                "name": "User Submission",
-                "url": "",
-                "description": "Texts submitted by users and approved by administrators"
-            }
-        
-        provenance['texts'][text_id] = {
-            "source": "user_submission",
-            "original_id": None,
-            "author": author,
-            "title": title,
-            "date_added": datetime.now().isoformat(),
-            "language": language
-        }
-        
-        with open(prov_path, 'w') as f:
-            json.dump(provenance, f, indent=2)
-        
-        logger.info(f"Added {text_id} to text_provenance.json")
-    except Exception as e:
-        logger.error(f"Failed to update text_provenance.json: {e}")
-
-
-def _add_to_text_sources(author, work, e_source, e_source_url, print_source, added_by):
-    """Upsert a source entry in backend/text_sources.json for the Sources page."""
-    if not any([e_source, print_source, added_by]):
-        return
-    try:
-        sources = _load_sources()
-
-        normalized_author = (author or '').strip().lower()
-        normalized_work = (work or '').strip().lower()
-        replacement = {
-            'author': author or '',
-            'work': work or '',
-            'e_source': e_source or '',
-            'e_source_url': e_source_url or '',
-            'print_source': print_source or '',
-            'added_by': added_by or ''
-        }
-
-        deduped_sources = []
-        matched_existing = False
-        for existing in sources:
-            existing_author = (existing.get('author') or '').strip().lower()
-            existing_work = (existing.get('work') or '').strip().lower()
-            if existing_author == normalized_author and existing_work == normalized_work:
-                if not matched_existing:
-                    deduped_sources.append(replacement)
-                    matched_existing = True
-                continue
-            deduped_sources.append(existing)
-
-        if not matched_existing:
-            deduped_sources.append(replacement)
-
-        _save_sources(deduped_sources)
-
-        logger.info(f"Upserted {author} - {work} in text_sources.json")
-    except Exception as e:
-        logger.error(f"Failed to update text_sources.json: {e}")
+        logger.error(f"Failed to prepare text request: {e}")
+        return jsonify({'error': str(e)}), 500
 
 
 def _get_sources_path():

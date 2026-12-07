@@ -195,13 +195,15 @@ describe('RequestsTab — full request loaded on demand', () => {
     expect(JSON.parse(put[1].body).content).toBe('arma virumque cano 1');
   });
 
-  it('approves with the loaded content', async () => {
+  it('approves with the loaded content, asks for the files, and writes nothing itself', async () => {
     renderTab();
     await screen.findByText('Aeneid');
     await userEvent.click(reviewButton('Aeneid'));
-    await userEvent.click(await screen.findByRole('button', { name: 'Approve & Add to Corpus' }));
-    const approve = global.fetch.mock.calls.find(([url]) => url.endsWith('/approve'));
-    expect(JSON.parse(approve[1].body)).toEqual({ content: 'arma virumque cano 1', overwrite: false });
+    await userEvent.click(await screen.findByRole('button', { name: 'Approve & prepare files' }));
+    const prepare = global.fetch.mock.calls.find(([url]) => url.endsWith('/prepare'));
+    expect(JSON.parse(prepare[1].body)).toEqual({ content: 'arma virumque cano 1' });
+    expect(global.fetch.mock.calls.some(([url]) => url.endsWith('/approve'))).toBe(false);
+    await screen.findByText('Files prepared for the pull request');
   });
 
   it('alerts and opens nothing when the request cannot be loaded', async () => {
