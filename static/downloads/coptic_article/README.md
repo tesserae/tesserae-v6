@@ -52,6 +52,10 @@ at https://github.com/tesserae/tesserae-v6.
   threshold as the Coptic benchmark (`scripts/run_greek_validation.py`
   keeps only those rows): 0, 4, 15 and 16 of 124 within the top 50, 100,
   500 and 1,000 (`logs/greek_baseline_log.jsonl`).
+- `tsk_hebrews_psalms_gold_v2_references_69.csv`,
+  `tsk_hebrews_psalms_gold_v2_pairs_101.csv` - version 2 of the development
+  benchmark, added 2026-12-14; see the section "Development benchmark,
+  version 2" below.
 
 ### outputs/
 - `hebrews_psalms_ranked_10000.jsonl` - Sahidic Hebrews x Sahidic Psalms,
@@ -250,6 +254,56 @@ profile, and the deployed profile does not derive from it.
   diagnostics of every pair; produced the two baseline rerun files of
   2026-11-24. Usage: `python scripts/baseline_rerun_diag.py CHECKOUT LANGUAGE
   SOURCE_ID TARGET_ID GOLD_CSV OUT_JSON`.
+
+## Development benchmark, version 2 (corrected, 13 December 2026)
+
+Files: `gold/tsk_hebrews_psalms_gold_v2_references_69.csv` and
+`gold/tsk_hebrews_psalms_gold_v2_pairs_101.csv`.
+
+Version 2 corrects the construction of the Hebrews-Psalms development
+benchmark. Version 1 (`gold/tsk_hebrews_psalms_gold_124.csv`) is unchanged
+and remains the file on which the article reports. Both versions come from
+the same 69 cross-references in the OpenBible.info dataset (New Testament
+verse in Hebrews, target in Psalms, 20 votes or more).
+
+What changed:
+
+- Unit. Version 2 keeps each cross-reference as one item. Version 1 expanded
+  every reference to a verse range into separate pairs, so its 124 pairs
+  stand for 69 references, and 74 of the pairs come from 19 range
+  references.
+- Psalm 113. The reference from Hebrews 13:6 to Hebrew Psalm 115:9-11 is LXX
+  Psalm 113:17-19. Version 1 mapped it to all 26 verses of LXX Psalm 113.
+- Verse numbers. The dataset numbers psalm verses as English Bibles do. The
+  Sahidic Psalter numbers them as the Hebrew text does, counting a psalm's
+  title as verse 1 (as verses 1 and 2 in LXX Psalm 53). Version 2 adds that
+  shift, which applies to 24 of the 69 references, and the column
+  `verse_shift_applied` is nonzero in 25 rows because it also carries the
+  eight-verse shift of the Psalm 113 reference. Version 1 carried the
+  English verse numbers over unshifted, so those references pointed one
+  verse early.
+
+The shift was checked against the Sahidic text in Tesserae for all 40 psalms
+that the references touch: in each, the number of verses exceeds the English
+count by exactly the shift applied, and where a shift applies verse 1 is a
+title.
+
+Columns of the references file: `reference_id`, `nt_book`, `nt_chap`,
+`nt_verse`, `tsk_psalm_ref_english_numbering` (the reference as the dataset
+gives it), `lxx_psalm`, `lxx_first_verse`, `lxx_last_verse`,
+`verse_shift_applied`, `votes`, the Tesserae references of the Hebrews verse
+and of the first and last psalm verse, and
+`contains_verified_verbatim_quotation` (yes for the 19 references whose
+range includes a pair of the 29-pair verified verbatim set).
+
+The pairs file lists the same references verse by verse (101 pairs), with
+`reference_id` tying each pair to its reference, for scoring by pair.
+
+Scoring. We recommend scoring by reference: a reference counts as found at
+the best rank of any of its verse pairs. The benchmark remains a mixture.
+Nineteen references contain a verbatim quotation. The other 50 are allusive
+or topical cross-references, many of which share no wording with the Hebrews
+verse.
 
 ## Licensing
 The Coptic corpus is not uniformly licensed. Of the 180 indexed texts,

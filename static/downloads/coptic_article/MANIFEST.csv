@@ -4,6 +4,8 @@ gold/hebrews_psalms_verbatim_29.csv,2201,ae7916d1f212311f
 gold/romans_isaiah_gold_22.csv,1294,d106400b6e1340a3
 gold/tsk_hebrews_psalms_all_votes_lxx.csv,175459,c815a0e50e8b294a
 gold/tsk_hebrews_psalms_gold_124.csv,7732,3c25f603875b1360
+gold/tsk_hebrews_psalms_gold_v2_pairs_101.csv,6473,f14f9a5f65eb34aa
+gold/tsk_hebrews_psalms_gold_v2_references_69.csv,7287,51b415c395bf37ca
 gold/tsk_hebrews_psalms_strict_11.csv,743,277425e78714e88f
 logs/full10_log.jsonl,574,6bebaf999a0c7133
 logs/greek_baseline_log.jsonl,526,840b8190700f0c65
