@@ -454,7 +454,7 @@ const DownloadsPage = () => {
           <li>
             <a href="/static/downloads/coptic_article/coptic_v6_data_release_2026-09-04.zip"
                className="text-red-600 hover:underline font-medium" download>
-              Complete release (zip, about 575 KB)
+              Complete release (zip, 632,866 bytes)
             </a>
             {' '}&mdash; all files below in one archive, with MANIFEST.csv checksums.
           </li>
@@ -472,6 +472,14 @@ const DownloadsPage = () => {
             <a href="/static/downloads/coptic_article/gold/tsk_hebrews_psalms_gold_124.csv"
                className="text-red-600 hover:underline">Development benchmark: Hebrews&ndash;Psalms cross-references (124 pairs)</a>
             {' '}&mdash; derived from the OpenBible.info dataset, vote-filtered, LXX-numbered.
+          </li>
+          <li>
+            Development benchmark, version 2: Hebrews&ndash;Psalms cross-references by reference
+            (<a href="/static/downloads/coptic_article/gold/tsk_hebrews_psalms_gold_v2_references_69.csv"
+                className="text-red-600 hover:underline">69 references</a>,{' '}
+            <a href="/static/downloads/coptic_article/gold/tsk_hebrews_psalms_gold_v2_pairs_101.csv"
+               className="text-red-600 hover:underline">101 verse pairs</a>), with the Psalm 113 range
+            and the psalm verse numbering corrected. Version 1, above, is the file the article reports on.
           </li>
           <li>
             <a href="/static/downloads/coptic_article/outputs/romans_isaiah_ranked_10000.jsonl"

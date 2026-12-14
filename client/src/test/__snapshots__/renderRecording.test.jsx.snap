@@ -2627,13 +2627,14 @@ exports[`App render recording > page /downloads 1`] = `
 <p class="text-sm text-gray-600 mb-4">Complete evaluation data for the article “Multi-Channel Fusion Search for Coptic Text Reuse” by Neil Coffee and Walter Scheirer: gold-standard benchmarks, ranked search outputs, weight-optimization logs, and the scripts that reproduce them. Because the Sahidica New Testament is licensed for academic use only, its line text is replaced with verse references throughout; every result is reproducible with the freely obtainable Sahidica text. See the README for the full inventory and licensing.</p>
 <ul class="space-y-2 text-sm">
 <li>
-<a href="/static/downloads/coptic_article/coptic_v6_data_release_DATE.zip" class="text-red-600 hover:underline font-medium" download="">Complete release (zip, about 575 KB)</a> — all files below in one archive, with MANIFEST.csv checksums.</li>
+<a href="/static/downloads/coptic_article/coptic_v6_data_release_DATE.zip" class="text-red-600 hover:underline font-medium" download="">Complete release (zip, 632,866 bytes)</a> — all files below in one archive, with MANIFEST.csv checksums.</li>
 <li>
 <a href="/static/downloads/coptic_article/README.md" class="text-red-600 hover:underline">README</a> — inventory, methods, licensing, and the run-to-run variation note.</li>
 <li>
 <a href="/static/downloads/coptic_article/gold/romans_isaiah_gold_22.csv" class="text-red-600 hover:underline">Held-out benchmark: Romans–Isaiah citations (22 pairs)</a> — the explicit formula-marked citations, fixed before any output was seen.</li>
 <li>
 <a href="/static/downloads/coptic_article/gold/tsk_hebrews_psalms_gold_124.csv" class="text-red-600 hover:underline">Development benchmark: Hebrews–Psalms cross-references (124 pairs)</a> — derived from the OpenBible.info dataset, vote-filtered, LXX-numbered.</li>
+<li>Development benchmark, version 2: Hebrews–Psalms cross-references by reference (<a href="/static/downloads/coptic_article/gold/tsk_hebrews_psalms_gold_v2_references_69.csv" class="text-red-600 hover:underline">69 references</a>, <a href="/static/downloads/coptic_article/gold/tsk_hebrews_psalms_gold_v2_pairs_101.csv" class="text-red-600 hover:underline">101 verse pairs</a>), with the Psalm 113 range and the psalm verse numbering corrected. Version 1, above, is the file the article reports on.</li>
 <li>
 <a href="/static/downloads/coptic_article/outputs/romans_isaiah_ranked_10000.jsonl" class="text-red-600 hover:underline">Ranked output: Romans × Isaiah (top 10,000)</a> — the single held-out run the article reports; reproduces its Table 4 exactly.</li>
 <li>
