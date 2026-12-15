@@ -474,11 +474,11 @@ Stage B. The pull request that adds the text
     also a stale answer from Tessa.
 
 Stage C. Search stores on production, after the pull request merges
-11. Lemma cache: `scripts/batch_lemma_cache.py <lang>`. Not for Coptic: that
-    script's analyser never reads the Coptic Scriptorium sub-word annotation
-    and wrote 163 undivided caches on 2026-10-28 (repaired 2026-12-15, entry
-    below); a Coptic cache is built by the web app at the text's first request,
-    or by hand through `TextProcessor.process_file`, and the script now skips `cop`.
+11. Lemma cache: `scripts/batch_lemma_cache.py <lang>`. For Coptic the script
+    hands each file to the web app's own `TextProcessor.process_file`, which
+    divides bound groups by the Coptic Scriptorium sub-word annotation in line
+    and phrase units alike (its own tokenizer wrote 163 undivided caches on
+    2026-10-28; entries of 2026-12-15 below).
 12. Search index: copy `data/inverted_index/<lang>_index.db`, add with
     `scripts/corpus/add_texts_to_index.py`, swap the copy in, then
     `scripts/review/line_search_postings_vs_lines_check.py` for Latin and Greek.

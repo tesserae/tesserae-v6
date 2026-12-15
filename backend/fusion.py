@@ -3007,6 +3007,12 @@ def apply_context_confirmation(merged, language='la', source_id=None, target_id=
         from backend import context_channel
         if not context_channel.context_available():
             return merged
+        # The web workers load the passage index at start, so this is a no-op
+        # on the live site. A direct run (an evaluation script, a check in the
+        # development checkout) reaches here with the index files present but
+        # not loaded, and until 2026-12-15 then confirmed nothing, so its
+        # lists differed from the live site's by this step.
+        context_channel.ensure_loaded()
     except Exception:
         return merged
 

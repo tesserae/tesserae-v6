@@ -80,18 +80,13 @@ def test_a_file_of_empty_units_is_recognised():
     assert not blc.all_units_empty([])
 
 
-def test_coptic_is_skipped_with_a_notice(tp, tmp_path, monkeypatch, capsys):
-    """2026-12-15: this analyser never reads the Coptic Scriptorium sub-word
-    annotation, so the Coptic caches it wrote on 2026-10-28 held one token
-    per written word. The web app builds Coptic caches itself; here the
-    language is skipped and the reason printed."""
-    cop_dir = tmp_path / 'texts' / 'cop'
-    cop_dir.mkdir(parents=True)
-    tess(cop_dir, 'coptic_skip_test.tess', ['ⲁⲛⲟⲕ ⲡⲉ ⲡⲛⲟⲩⲧⲉ'])
-    monkeypatch.setattr(blc, 'TEXTS_DIR', str(tmp_path / 'texts'))
-    written = []
-    monkeypatch.setattr(blc, 'save_cached_units', lambda *a, **k: written.append(a) or True)
-    blc.rebuild_language(tp, 'cop')
-    out = capsys.readouterr().out
-    assert 'COP: skipped' in out and '2026-12-15' in out
-    assert written == []
+def test_coptic_goes_through_the_web_apps_processor(tp, tmp_path):
+    """2026-12-15: the script's own tokenizer never read the Coptic Scriptorium
+    sub-word annotation, so the Coptic caches it wrote on 2026-10-28 held one
+    token per written word. Coptic now goes to TextProcessor.process_file, the
+    web app's own analyser, and the units are the same objects it returns."""
+    from backend.text_processor import TextProcessor
+    path = tess(tmp_path, 'coptic_shared_test.tess', ['ⲁⲛⲟⲕ ⲡⲉ ⲡⲛⲟⲩⲧⲉ', 'ϩⲛ ⲧⲉϩⲟⲩⲉⲓⲧⲉ.'])
+    web = TextProcessor()
+    for unit_type in ('line', 'phrase'):
+        assert tp.process_file(path, 'cop', unit_type) == web.process_file(path, 'cop', unit_type)

@@ -384,6 +384,37 @@ class TextProcessor:
             'pos_tags': ['UNK'] * len(tokens),
         }
 
+    def _phrase_analysis(self, combined_text, line_refs, line_texts, language, cop_basename):
+        """Tokens and lemmas for one phrase unit (a run of lines).
+
+        Every language but Coptic analyses the joined text as before. Coptic
+        joins the lines' sub-word units from the SCRIPTORIUM cache, line by
+        line, so a phrase unit divides bound groups exactly as the line units
+        do; a line with no cache entry falls back to runtime tokenization.
+        Until 2026-12-15 the phrase branch sent the joined Coptic text through
+        the bound-group tokenizer, so every Coptic phrase unit held one
+        undivided token per written word.
+        """
+        if cop_basename is None:
+            return self._tokenize_and_lemmatize(combined_text, language)
+        original_tokens, tokens, lemmas, pos_tags, variant_lemmas = [], [], [], [], []
+        for ref, text in zip(line_refs, line_texts):
+            cached = self._coptic_subword_unit_or_none(cop_basename, ref, text)
+            if cached is not None:
+                original_tokens.extend(cached['original_tokens'])
+                tokens.extend(cached['tokens'])
+                lemmas.extend(cached['lemmas'])
+                pos_tags.extend(cached['pos_tags'])
+                variant_lemmas.extend([[] for _ in cached['tokens']])
+            else:
+                o, tk, lm, pt, vl, _hb = self._tokenize_and_lemmatize(text, language)
+                original_tokens.extend(o)
+                tokens.extend(tk)
+                lemmas.extend(lm)
+                pos_tags.extend(pt)
+                variant_lemmas.extend(vl)
+        return original_tokens, tokens, lemmas, pos_tags, variant_lemmas, []
+
     def process_file(self, filepath, language='la', unit_type='line'):
         """Process a .tess file and return list of text units
 
@@ -393,6 +424,18 @@ class TextProcessor:
             unit_type: 'line' for poetic lines, 'phrase' for sentences/phrases
         """
         units = []
+
+        # Coptic pulls sub-word tokens/lemmas from the SCRIPTORIUM CoNLL-U
+        # cache (cache/lemmas/cop/<basename>.json) so that bound groups are
+        # split into morphemes, in line mode and, since 2026-12-15, in phrase
+        # mode too (a phrase unit is the lines' sub-word units joined). Falls
+        # back per line to runtime bound-group tokenization when no cache
+        # entry is available.
+        cop_basename = None
+        if language == 'cop':
+            cop_basename = os.path.basename(filepath)
+            if cop_basename.endswith('.tess'):
+                cop_basename = cop_basename[:-5]
 
         if unit_type == 'phrase':
             # Accumulate consecutive lines into sentence units.
@@ -421,7 +464,8 @@ class TextProcessor:
                         combined_ref = buf_refs[0]
                     else:
                         combined_ref = f"{buf_refs[0]}-{buf_refs[-1]}"
-                    original_tokens, tokens, lemmas, pos_tags, variant_lemmas, hemistich_breaks = self._tokenize_and_lemmatize(combined_text, language)
+                    original_tokens, tokens, lemmas, pos_tags, variant_lemmas, hemistich_breaks = self._phrase_analysis(
+                        combined_text, buf_refs, buf_texts, language, cop_basename)
                     units.append({
                         'ref': combined_ref,
                         'text': combined_text,
@@ -443,7 +487,8 @@ class TextProcessor:
                     combined_ref = buf_refs[0]
                 else:
                     combined_ref = f"{buf_refs[0]}-{buf_refs[-1]}"
-                original_tokens, tokens, lemmas, pos_tags, variant_lemmas, hemistich_breaks = self._tokenize_and_lemmatize(combined_text, language)
+                original_tokens, tokens, lemmas, pos_tags, variant_lemmas, hemistich_breaks = self._phrase_analysis(
+                    combined_text, buf_refs, buf_texts, language, cop_basename)
                 units.append({
                     'ref': combined_ref,
                     'text': combined_text,
@@ -457,16 +502,6 @@ class TextProcessor:
                 })
 
             return units
-
-        # Coptic line-mode pulls sub-word tokens/lemmas from the SCRIPTORIUM
-        # CoNLL-U cache (cache/lemmas/cop/<basename>.json) so that bound groups
-        # are split into morphemes. Falls back per-line to runtime
-        # bound-group tokenization when no cache entry is available.
-        cop_basename = None
-        if language == 'cop':
-            cop_basename = os.path.basename(filepath)
-            if cop_basename.endswith('.tess'):
-                cop_basename = cop_basename[:-5]
 
         with fspaths.open_text(filepath, 'r', encoding='utf-8') as f:
             for line in f:
