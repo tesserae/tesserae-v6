@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-15
+
+- **Lemma cache scripts skip Coptic**. `scripts/batch_lemma_cache.py` and `scripts/corpus/stage_lemma_cache.py` print a notice and build nothing for `cop`: their analyser tokenizes Coptic bound groups whole and never reads the Coptic Scriptorium sub-word annotation, so the 163 Coptic caches the batch script wrote on 2026-10-28 held one undivided token per written word, and the live Coptic search lost most quotation and lemma matches for those texts until the repair of 2026-12-15 (docs/DATA_OPERATIONS.md, entry of that date). Step 11 of the adding-texts procedure says so. A test covers the skip.
+
 ## 2026-12-14
 
 - **Downloads page: version 2 of the Coptic development benchmark listed, zip size corrected**. Under "Coptic Text-Reuse Study" a new entry follows the 124-pair entry, linking `gold/tsk_hebrews_psalms_gold_v2_references_69.csv` (69 references) and `gold/tsk_hebrews_psalms_gold_v2_pairs_101.csv` (101 verse pairs). The complete-release link said about 575 KB; the zip as served is 632,866 bytes, and the line now says so. Nothing else on the page changed. The rendered page Tessa reads and the render-recording snapshot updated with it.
