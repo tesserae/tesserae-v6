@@ -26,6 +26,12 @@ import batch_lemma_cache as B     # noqa: E402
 
 def main():
     lang, cache_root, files = sys.argv[1], sys.argv[2], sys.argv[3:]
+    if lang == 'cop':
+        # Same analyser as batch_lemma_cache.py, same fault: it never reads the
+        # Coptic Scriptorium sub-word annotation (2026-10-28, repaired 2026-12-15).
+        print(B.COPTIC_SKIP_NOTICE)
+        print(f'skipped {len(files)} Coptic file(s); nothing written')
+        return
     LC.CACHE_DIR = os.path.abspath(cache_root)
     os.makedirs(os.path.join(LC.CACHE_DIR, lang), exist_ok=True)
     # The web app registers the plugin languages (Coptic, Hebrew, Persian, Urdu, Arabic) when it starts;

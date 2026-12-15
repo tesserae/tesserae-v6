@@ -350,7 +350,22 @@ class FastTextProcessor:
         return units
 
 
+COPTIC_SKIP_NOTICE = (
+    "  COP: skipped. This script's analyser tokenizes Coptic bound groups whole and never\n"
+    "  reads the Coptic Scriptorium sub-word annotation (cache/lemmas/cop/<text>.json), so the\n"
+    "  caches it wrote on 2026-10-28 held one undivided token per written word and the live\n"
+    "  search lost the quotation and lemma matches of 163 texts until 2026-12-15 (journal entry\n"
+    "  of 2026-12-15; docs/DATA_OPERATIONS.md, entry '2026-12-15 Coptic unit caches'). The web\n"
+    "  app builds a divided Coptic cache itself at a text's first request through\n"
+    "  TextProcessor.process_file; until this analyser does the same, Coptic is not built here."
+)
+
+
 def rebuild_language(tp, language, force=False):
+    if language == 'cop':
+        print(COPTIC_SKIP_NOTICE)
+        sys.stdout.flush()
+        return
     lang_dir = os.path.join(TEXTS_DIR, language)
     if not os.path.exists(lang_dir):
         print(f"  No texts directory for {language}")
