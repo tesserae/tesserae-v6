@@ -9,6 +9,8 @@ behind each, are in docs/DECISIONS.md.
 
 ## 2026-12-15
 
+- **One analyser for Coptic, divided phrase units, and the context step in direct runs**. (1) `scripts/batch_lemma_cache.py` and `scripts/corpus/stage_lemma_cache.py` hand Coptic files to the web app's `TextProcessor.process_file` instead of their own tokenizer, so a cache built by script is identical to one the web app writes (checked on three texts); the Coptic skip of the morning's entry is gone. (2) The phrase branch of `TextProcessor.process_file` divides Coptic by the Coptic Scriptorium sub-word annotation, line by line, as the line branch does; until now every Coptic phrase unit held one token per written word. Other languages' phrase units are unchanged (test). (3) The passage-context step of fusion loads the passage index when its files are present and not yet loaded; the web workers load it at start, so the live site is unchanged, and a direct run of the pipeline now confirms the same pairs the live site does. Tests for all three.
+
 - **Lemma cache scripts skip Coptic**. `scripts/batch_lemma_cache.py` and `scripts/corpus/stage_lemma_cache.py` print a notice and build nothing for `cop`: their analyser tokenizes Coptic bound groups whole and never reads the Coptic Scriptorium sub-word annotation, so the 163 Coptic caches the batch script wrote on 2026-10-28 held one undivided token per written word, and the live Coptic search lost most quotation and lemma matches for those texts until the repair of 2026-12-15 (docs/DATA_OPERATIONS.md, entry of that date). Step 11 of the adding-texts procedure says so. A test covers the skip.
 
 ## 2026-12-14

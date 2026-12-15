@@ -52,6 +52,9 @@ def register_plugin_languages():
 
 
 BUILT_IN_LANGUAGES = ('la', 'grc', 'en')
+# Languages this script hands to the web app's TextProcessor.process_file
+# unchanged, because their analysis lives only there.
+SHARED_ANALYSER_LANGUAGES = ('cop',)
 
 
 def all_units_empty(units):
@@ -104,6 +107,16 @@ class FastTextProcessor:
             print(f"  NLTK English not available: {e}")
 
         self.lemma_cache = {}
+        # The web app's own processor, for the languages whose analysis lives
+        # only there (Coptic: the Scriptorium sub-word annotation). Its models
+        # load lazily, so holding one costs nothing until it is used.
+        self._shared = None
+
+    def shared_processor(self):
+        if self._shared is None:
+            from backend.text_processor import TextProcessor
+            self._shared = TextProcessor()
+        return self._shared
 
     def tokenize_latin(self, text):
         original_text = re.sub(r'[^a-zA-Z\s]', '', text)
@@ -265,6 +278,14 @@ class FastTextProcessor:
 
     def process_file(self, filepath, language, unit_type):
         """Process a .tess file, returns list of unit dicts (no POS tagging)."""
+        if language in SHARED_ANALYSER_LANGUAGES:
+            # One analyser, no second copy of the logic: Coptic is divided by
+            # the Coptic Scriptorium sub-word annotation inside
+            # TextProcessor.process_file, which this script's own tokenizer
+            # never read. The 163 Coptic caches built here on 2026-10-28 held
+            # one undivided token per written word for that reason
+            # (docs/DATA_OPERATIONS.md, entry of 2026-12-15).
+            return self.shared_processor().process_file(filepath, language, unit_type)
         # Choose the analyser. A plugin language uses its own handler, as the
         # web app does; anything else that is not built in is refused, not
         # quietly treated as Latin (issue #495).
@@ -350,22 +371,7 @@ class FastTextProcessor:
         return units
 
 
-COPTIC_SKIP_NOTICE = (
-    "  COP: skipped. This script's analyser tokenizes Coptic bound groups whole and never\n"
-    "  reads the Coptic Scriptorium sub-word annotation (cache/lemmas/cop/<text>.json), so the\n"
-    "  caches it wrote on 2026-10-28 held one undivided token per written word and the live\n"
-    "  search lost the quotation and lemma matches of 163 texts until 2026-12-15 (journal entry\n"
-    "  of 2026-12-15; docs/DATA_OPERATIONS.md, entry '2026-12-15 Coptic unit caches'). The web\n"
-    "  app builds a divided Coptic cache itself at a text's first request through\n"
-    "  TextProcessor.process_file; until this analyser does the same, Coptic is not built here."
-)
-
-
 def rebuild_language(tp, language, force=False):
-    if language == 'cop':
-        print(COPTIC_SKIP_NOTICE)
-        sys.stdout.flush()
-        return
     lang_dir = os.path.join(TEXTS_DIR, language)
     if not os.path.exists(lang_dir):
         print(f"  No texts directory for {language}")

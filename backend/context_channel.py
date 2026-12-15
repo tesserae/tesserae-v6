@@ -222,3 +222,18 @@ def _pair_baseline(src_work, tgt_work):
 def context_available():
     """True when the scene index backing this channel is loadable."""
     return passage_index.is_available()
+
+
+def ensure_loaded():
+    """Load the passage index if its files are present and it is not loaded yet.
+
+    The web workers do this at start. A direct run of the fusion pipeline (an
+    evaluation script, a check in the development checkout) found the index
+    present and unloaded, so window lookups and the pair baseline returned
+    nothing and no pair was confirmed; the live site confirmed pairs in the
+    same comparison. Since 2026-12-15 the context step calls this first.
+    """
+    if not passage_index.is_available():
+        return False
+    passage_index._ensure_loaded()
+    return bool(passage_index._state.get('ok'))

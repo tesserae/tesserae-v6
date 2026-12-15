@@ -9,7 +9,8 @@ production tree is written and the caches can be copied in at install time.
     stage_lemma_cache.py LANG CACHE_ROOT FILE.tess [FILE.tess ...]
 
 Writes CACHE_ROOT/LANG/<hashed name>.json, the same names and contents
-batch_lemma_cache.py writes (same FastTextProcessor, same save function).
+batch_lemma_cache.py writes (same FastTextProcessor, same save function; for
+Coptic both hand the file to the web app's TextProcessor.process_file).
 """
 import os
 import sys
@@ -26,12 +27,6 @@ import batch_lemma_cache as B     # noqa: E402
 
 def main():
     lang, cache_root, files = sys.argv[1], sys.argv[2], sys.argv[3:]
-    if lang == 'cop':
-        # Same analyser as batch_lemma_cache.py, same fault: it never reads the
-        # Coptic Scriptorium sub-word annotation (2026-10-28, repaired 2026-12-15).
-        print(B.COPTIC_SKIP_NOTICE)
-        print(f'skipped {len(files)} Coptic file(s); nothing written')
-        return
     LC.CACHE_DIR = os.path.abspath(cache_root)
     os.makedirs(os.path.join(LC.CACHE_DIR, lang), exist_ok=True)
     # The web app registers the plugin languages (Coptic, Hebrew, Persian, Urdu, Arabic) when it starts;
