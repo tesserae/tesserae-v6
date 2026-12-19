@@ -330,7 +330,7 @@ export default function ResearchPage({ setPageType }) {
         <section>
           <h3 className="text-lg font-semibold text-gray-900 mb-3">V3 Blog Archive</h3>
           <p className="text-gray-700 text-sm">
-            Scholarly posts from the legacy Tesserae V3 website (2019–2021) have been preserved.{' '}
+            The complete blog of the Tesserae V3 website, 75 posts and 5 pages from 2012 to 2021, is preserved here.{' '}
             <button
               onClick={() => setPageType('blog-archive')}
               className="text-amber-600 hover:underline font-medium"
