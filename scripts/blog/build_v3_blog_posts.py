@@ -73,6 +73,9 @@ def item(kind, p):
             src = 'https://tesserae.caset.buffalo.edu' + src
         # The posts embed their images with http addresses; the site answers on https only.
         src = src.replace('http://tesserae.caset.buffalo.edu/', 'https://tesserae.caset.buffalo.edu/')
+        # Images under the blog's uploads folder are read from the preserved copy at /v3-blog/,
+        # so the archive keeps its images after the WordPress installation is switched off.
+        src = src.replace('https://tesserae.caset.buffalo.edu/blog/', '/v3-blog/')
         if src not in images:
             images.append(src)
     return {
