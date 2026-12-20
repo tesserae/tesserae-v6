@@ -913,7 +913,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </div>
 <div class="space-y-4">
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-research-at-tesserae-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-research-at-tesserae-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Research</h4>
 <span class="text-xs text-gray-500 font-medium">Page of the blog · Chris Forstall — October 18, 2012</span>
@@ -925,7 +925,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-events-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-events-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Events</h4>
 <span class="text-xs text-gray-500 font-medium">Page of the blog · Chris Forstall — May 31, 2013</span>
@@ -937,7 +937,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-about-tesserae-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-about-tesserae-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">About</h4>
 <span class="text-xs text-gray-500 font-medium">Page of the blog · Chris Forstall — May 31, 2013</span>
@@ -949,7 +949,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-people-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-people-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">People</h4>
 <span class="text-xs text-gray-500 font-medium">Page of the blog · Chris Forstall — May 31, 2013</span>
@@ -961,7 +961,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-methodology-workshop-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-methodology-workshop-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Methodology Workshop</h4>
 <span class="text-xs text-gray-500 font-medium">Page of the blog · ncoffee — November 7, 2013</span>
@@ -973,7 +973,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-collected-benchmark-sets-updated-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-collected-benchmark-sets-updated-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Collected Benchmark Sets (Updated)</h4>
 <span class="text-xs text-gray-500 font-medium">Joseph Miller — May 13, 2021</span>
@@ -985,7 +985,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-parsing-tokens-in-version-5-for-english-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-parsing-tokens-in-version-5-for-english-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Parsing Tokens in Version 5 for English</h4>
 <span class="text-xs text-gray-500 font-medium">Nozomu Okuda — April 30, 2021</span>
@@ -997,7 +997,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-tesserae-version-5-local-installation-instructions-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-tesserae-version-5-local-installation-instructions-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Tesserae Version 5 Local Installation Instructions</h4>
 <span class="text-xs text-gray-500 font-medium">Nozomu Okuda — February 13, 2021</span>
@@ -1009,7 +1009,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-sound-features-in-tesserae-version-5-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-sound-features-in-tesserae-version-5-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Sound Features in Tesserae Version 5</h4>
 <span class="text-xs text-gray-500 font-medium">Laura Hambridge — January 22, 2021</span>
@@ -1021,7 +1021,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-estimating-the-size-of-the-corpus-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-estimating-the-size-of-the-corpus-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Estimating the Size of the Corpus</h4>
 <span class="text-xs text-gray-500 font-medium">Joseph Miller — December 11, 2020</span>
@@ -1033,7 +1033,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-tesserae-text-date-project-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-tesserae-text-date-project-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Tesserae Text Date Project</h4>
 <span class="text-xs text-gray-500 font-medium">Tessa Little — May 23, 2020</span>
@@ -1045,7 +1045,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-intertextuality-in-flavian-epic-poetry-contemporary-approaches-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-intertextuality-in-flavian-epic-poetry-contemporary-approaches-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Intertextuality in Flavian Epic Poetry Contemporary Approaches</h4>
 <span class="text-xs text-gray-500 font-medium">Tessa Little — February 20, 2020</span>
@@ -1057,7 +1057,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-on-the-feasibility-of-automated-detection-of-allusive-text-reuse-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-on-the-feasibility-of-automated-detection-of-allusive-text-reuse-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">On the Feasibility of Automated Detection of Allusive Text Reuse</h4>
 <span class="text-xs text-gray-500 font-medium">Tessa Little — February 14, 2020</span>
@@ -1069,7 +1069,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-measuring-literary-influence-at-scale-with-tesseraes-multitext-capability-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-measuring-literary-influence-at-scale-with-tesseraes-multitext-capability-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Measuring Literary Influence at Scale with Tesserae’s Multitext Capability</h4>
 <span class="text-xs text-gray-500 font-medium">Tessa Little — October 1, 2019</span>
@@ -1081,7 +1081,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-new-publication-on-intertextuality-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-new-publication-on-intertextuality-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">New Publication on Intertextuality</h4>
 <span class="text-xs text-gray-500 font-medium">Tessa Little — October 1, 2019</span>
@@ -1093,7 +1093,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-how-to-calculate-the-relative-influence-of-an-author-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-how-to-calculate-the-relative-influence-of-an-author-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">How to Calculate the Relative Influence of an Author</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — August 3, 2017</span>
@@ -1105,7 +1105,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-late-antique-texts-available-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-late-antique-texts-available-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Late Antique Texts Available</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — April 3, 2017</span>
@@ -1117,7 +1117,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-co-occurrence-patterns-in-latin-authors-using-pmi-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-co-occurrence-patterns-in-latin-authors-using-pmi-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Measuring the Distinctiveness of Phrases in Latin Epic</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — March 28, 2017</span>
@@ -1129,7 +1129,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-greek-multitext-searching-available-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-greek-multitext-searching-available-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Greek Multitext Searching Available</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — March 4, 2017</span>
@@ -1141,7 +1141,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-appendix-to-measuring-the-presence-of-roman-rhetoric-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-appendix-to-measuring-the-presence-of-roman-rhetoric-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Appendix to “Measuring the Presence of Roman Rhetoric: An Intertextual Analysis of Augustine’s De Doctrina Christiana IV”</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — December 20, 2016</span>
@@ -1153,7 +1153,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-expanding-tesserae-into-late-antiquity-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-expanding-tesserae-into-late-antiquity-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Expanding Tesserae into Late Antiquity</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — May 6, 2016</span>
@@ -1165,7 +1165,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-lactantius-now-available-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-lactantius-now-available-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Lactantius Now Available</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — April 18, 2016</span>
@@ -1177,7 +1177,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-1078-2-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-1078-2-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Echoes of Cicero</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — March 9, 2016</span>
@@ -1189,7 +1189,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-vulgate-available-on-tesserae-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-vulgate-available-on-tesserae-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Vulgate available on Tesserae</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — February 22, 2016</span>
@@ -1201,7 +1201,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-collected-benchmark-sets-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-collected-benchmark-sets-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Collected Benchmark Sets</h4>
 <span class="text-xs text-gray-500 font-medium">Caitlin Diddams — October 27, 2015</span>
@@ -1213,7 +1213,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-version-3-1-capturing-more-parallels-and-sorting-them-better-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-version-3-1-capturing-more-parallels-and-sorting-them-better-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Lemma + Semantic Matching: Capture More Parallels</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — October 7, 2015</span>
@@ -1225,7 +1225,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-a-greek-to-latin-dictionary-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-a-greek-to-latin-dictionary-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">A Greek to Latin Dictionary</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — October 7, 2015</span>
@@ -1237,7 +1237,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-stylometrie-et-genre-ii-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-stylometrie-et-genre-ii-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Stylométrie et genre, II</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — June 16, 2015</span>
@@ -1249,7 +1249,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-tesserae-validation-rappel-et-precision-ach-11-396-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-tesserae-validation-rappel-et-precision-ach-11-396-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Tesserae: validation, rappel et précision, Ach. 1,1-396</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — May 7, 2015</span>
@@ -1261,7 +1261,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-stylometrie-et-genre-i-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-stylometrie-et-genre-i-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Stylométrie et genre, I</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — May 1, 2015</span>
@@ -1273,7 +1273,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-achilleide-deuxieme-semaine-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-achilleide-deuxieme-semaine-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Achilléide, deuxième semaine</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — April 6, 2015</span>
@@ -1285,7 +1285,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-augustine-vs-the-rhetoricians-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-augustine-vs-the-rhetoricians-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Augustine vs. The Rhetoricians</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — April 1, 2015</span>
@@ -1297,7 +1297,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-resume-premiere-semaine-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-resume-premiere-semaine-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Résumé: première semaine</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — March 17, 2015</span>
@@ -1309,7 +1309,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-achilleid-course-at-the-university-of-geneva-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-achilleid-course-at-the-university-of-geneva-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Achilleid course at the University of Geneva</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — March 16, 2015</span>
@@ -1321,7 +1321,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-750-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-750-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Presentation at eRome Workshop in the Netherlands</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — March 4, 2015</span>
@@ -1333,7 +1333,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-knauers-list-of-parallels-between-aeneid-book-1-and-the-iliad-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-knauers-list-of-parallels-between-aeneid-book-1-and-the-iliad-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Knauer’s list of parallels between Aeneid (Book 1) and the Iliad</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — July 3, 2014</span>
@@ -1345,7 +1345,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-r-workshop-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-r-workshop-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">R Workshop</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — April 12, 2014</span>
@@ -1357,7 +1357,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-authors-and-text-dates-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-authors-and-text-dates-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Author and Text Dates</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — February 28, 2014</span>
@@ -1369,7 +1369,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-intertextualite-et-humanites-numeriques-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-intertextualite-et-humanites-numeriques-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Intertextualité et Humanités Numériques</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 24, 2014</span>
@@ -1381,7 +1381,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-michael-dewar-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-michael-dewar-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Michael Dewar</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 24, 2014</span>
@@ -1393,7 +1393,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-damien-nelis-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-damien-nelis-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Damien Nelis</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 21, 2014</span>
@@ -1405,7 +1405,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-etraces-etrap-by-marco-buchler-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-etraces-etrap-by-marco-buchler-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">eTRACES / eTRAP by Marco Büchler</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 17, 2014</span>
@@ -1417,7 +1417,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-intertextuality-beyond-words-by-david-bamman-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-intertextuality-beyond-words-by-david-bamman-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Intertextuality Beyond Words by David Bamman</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 17, 2014</span>
@@ -1429,7 +1429,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-lavinia-galli-milic-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-lavinia-galli-milic-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Lavinia Galli Milic</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 16, 2014</span>
@@ -1441,7 +1441,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-chiara-battistella-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-chiara-battistella-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Chiara Battistella</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 16, 2014</span>
@@ -1453,7 +1453,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-intertextualite-et-humanites-numeriques-workshop-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-intertextualite-et-humanites-numeriques-workshop-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Intertextualité et humanités numériques workshop</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1465,7 +1465,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-christopher-forstall-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-christopher-forstall-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Christopher Forstall</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1477,7 +1477,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-monica-berti-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-monica-berti-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Monica Berti</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1489,7 +1489,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-stephen-wheeler-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-stephen-wheeler-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Stephen Wheeler</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1501,7 +1501,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-paolo-mastandrea-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-paolo-mastandrea-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Paolo Mastandrea</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1513,7 +1513,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-neil-bernstein-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-neil-bernstein-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Neil Bernstein</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1525,7 +1525,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-response-of-gregory-hutchinson-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-response-of-gregory-hutchinson-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Gregory Hutchinson</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1537,7 +1537,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-intertextual-infrastructure-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-intertextual-infrastructure-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Response of Neil Coffee</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2014</span>
@@ -1549,7 +1549,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-musisque-deoque-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-musisque-deoque-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Musisque Deoque</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — January 22, 2014</span>
@@ -1561,7 +1561,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-the-lepzig-open-fragmentary-texts-series-lofts-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-the-lepzig-open-fragmentary-texts-series-lofts-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">The Lepzig Open Fragmentary Texts Series (LOFTS)</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — January 17, 2014</span>
@@ -1573,7 +1573,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-the-tesserae-project-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-the-tesserae-project-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">The Tesserae Project</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — January 16, 2014</span>
@@ -1585,7 +1585,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-digital-classics-association-panel-at-2014-apa-aia-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-digital-classics-association-panel-at-2014-apa-aia-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Digital Classics Association Panel at 2014 APA / AIA</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — January 13, 2014</span>
@@ -1597,7 +1597,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-discovering-intertextuality-with-sequence-alignment-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-discovering-intertextuality-with-sequence-alignment-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Discovering Intertextuality with Sequence Alignment</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — December 8, 2013</span>
@@ -1609,7 +1609,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-tesserae-work-part-of-digital-humanities-course-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-tesserae-work-part-of-digital-humanities-course-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Tesserae Work Used in Lausanne Digital Humanities Course</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — November 21, 2013</span>
@@ -1621,7 +1621,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-intertextual-methodolgy-workshop-introduction-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-intertextual-methodolgy-workshop-introduction-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Intertextual Methodology Workshop – Introduction</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — November 9, 2013</span>
@@ -1633,7 +1633,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-apa-blog-series-on-digital-classics-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-apa-blog-series-on-digital-classics-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">APA Blog Series on Digital Classics</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — November 3, 2013</span>
@@ -1645,7 +1645,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-how-the-text-alignment-method-works-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-how-the-text-alignment-method-works-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">How the text-alignment method works</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — October 21, 2013</span>
@@ -1657,7 +1657,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-latin-greek-search-competing-methods-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-latin-greek-search-competing-methods-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Latin-Greek search: competing methods</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — October 18, 2013</span>
@@ -1669,7 +1669,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-data-for-claudian-lucan-study-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-data-for-claudian-lucan-study-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Data for Claudian – Lucan Study</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — July 24, 2013</span>
@@ -1681,7 +1681,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-tesserae-at-digital-humanities-2013-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-tesserae-at-digital-humanities-2013-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Tesserae at Digital Humanities 2013</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — July 18, 2013</span>
@@ -1693,7 +1693,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-all-perseus-latin-added-plus-some-greek-and-english-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-all-perseus-latin-added-plus-some-greek-and-english-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">All Perseus Latin Added, plus some Greek and English</h4>
 <span class="text-xs text-gray-500 font-medium">James Gawley — June 19, 2013</span>
@@ -1705,7 +1705,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-benchmark-data-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-benchmark-data-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Benchmark Data</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — June 19, 2013</span>
@@ -1717,7 +1717,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-slight-score-change-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-slight-score-change-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Slight Score Change</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — June 14, 2013</span>
@@ -1729,7 +1729,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-transtextuality-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-transtextuality-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Intersignification</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — May 14, 2013</span>
@@ -1741,7 +1741,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-synsets-vs-similarities-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-synsets-vs-similarities-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Synsets vs. Similarities</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — April 23, 2013</span>
@@ -1753,7 +1753,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-mapping-the-diversity-of-perseus-texts-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-mapping-the-diversity-of-perseus-texts-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Mapping the diversity of Perseus texts</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — March 22, 2013</span>
@@ -1765,7 +1765,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-ranking-results-the-scoring-system-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-ranking-results-the-scoring-system-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Ranking Results: The Scoring System</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — February 15, 2013</span>
@@ -1777,7 +1777,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-university-at-buffalo-reporter-article-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-university-at-buffalo-reporter-article-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">University at Buffalo Reporter Article</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — January 28, 2013</span>
@@ -1789,7 +1789,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-tesserae-at-dhcs-2012-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-tesserae-at-dhcs-2012-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Tesserae at DHCS 2012</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — December 3, 2012</span>
@@ -1801,7 +1801,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-porte-parole-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-porte-parole-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Porte-Parole</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — November 15, 2012</span>
@@ -1813,7 +1813,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-adding-new-texts-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-adding-new-texts-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Adding New Texts</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — November 14, 2012</span>
@@ -1825,7 +1825,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-reading-thebaid-2-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-reading-thebaid-2-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Reading Thebaid 2</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — November 5, 2012</span>
@@ -1837,7 +1837,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-on-the-shores-of-lake-geneva-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-on-the-shores-of-lake-geneva-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">On the shores of Lake Geneva</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — October 19, 2012</span>
@@ -1849,7 +1849,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-visualizing-sound-patterns-in-homer-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-visualizing-sound-patterns-in-homer-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Visualizing Sound Patterns in Homer</h4>
 <span class="text-xs text-gray-500 font-medium">Chris Forstall — October 16, 2012</span>
@@ -1861,7 +1861,7 @@ exports[`App render recording > page /blog-archive 1`] = `
 </button>
 </div>
 <div class="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-red-200 transition-colors">
-<button aria-expanded="false" aria-controls="panel-https---tesserae-caset-buffalo-edu-blog-unde-quoque-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+<button aria-expanded="false" aria-controls="panel--v3-blog-unde-quoque-" class="w-full px-5 py-4 flex items-center justify-between bg-gray-50 hover:bg-red-50 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
 <div class="pr-4">
 <h4 class="text-base font-medium text-gray-900 mb-1">Unde Quoque</h4>
 <span class="text-xs text-gray-500 font-medium">ncoffee — October 13, 2012</span>

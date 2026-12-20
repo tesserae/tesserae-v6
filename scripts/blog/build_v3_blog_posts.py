@@ -81,7 +81,9 @@ def item(kind, p):
         'author': AUTHOR_NAMES.get(p.get('author'), 'Tesserae Project Team'),
         'date': f'{date.strftime("%B")} {date.day}, {date.year}',
         'date_iso': date.strftime('%Y-%m-%d'),
-        'url': p['link'],
+        # The item's address in the preserved copy of the blog, served at /v3-blog/
+        # (a link inside dist/ to blog_static/blog, remade by scripts/keep_old_bundles.sh restore).
+        'url': '/v3-blog/' + p['link'].split('/blog/', 1)[1] if '/blog/' in p['link'] else p['link'],
         'content': to_text(content),
         'images': images,
     }

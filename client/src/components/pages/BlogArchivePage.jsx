@@ -87,7 +87,7 @@ export default function BlogArchivePage({ setPageType }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center text-xs text-red-600 hover:text-red-800 font-medium mb-4"
                     >
-                      Original address on the V3 blog
+                      Original page on the V3 blog
                       <svg className="w-3 h-3 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>

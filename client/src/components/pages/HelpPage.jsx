@@ -573,7 +573,8 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 and articles behind the site, is under More as well, since 17 November 2026. Before that it was reached only from the
                 About page. Its blog archive holds the complete blog of the Version 3 site, 75 posts and 5 pages from October 2012 to
                 May 2021, taken from the blog itself on 19 December 2026 (before that date it held 61 posts and 4 pages transcribed from
-                Wayback Machine captures). The <a href="/about" className="text-red-600 hover:underline">About</a> page itself moved under More on
+                Wayback Machine captures). The pages of the blog itself are preserved as a static copy at /v3-blog/, and each
+                archive item links to its original page there. The <a href="/about" className="text-red-600 hover:underline">About</a> page itself moved under More on
                 25 November 2026, when String Search took its place in the row.
               </p>
               <p className="text-gray-700 mb-4">
