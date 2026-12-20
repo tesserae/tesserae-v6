@@ -155,6 +155,8 @@ const mainTabs = [
   // page or at /research. Under More since 2026-11-17 (owner, on a phone:
   // "I can't find the research page"). The About card stays.
   { code: 'research', label: 'Research', more: true },
+  // Dated posts by the project (the owner, 2026-12-20), under More beside Research.
+  { code: 'news', label: 'News', more: true },
   // The connector for Claude and ChatGPT: an entry under More that opens the
   // Help section "Use with your AI" (the owner, 2026-11-25: the old standing
   // banner was distracting, but with it gone nothing pointed to the option).

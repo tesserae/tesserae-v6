@@ -4140,6 +4140,302 @@ exports[`App render recording > page /line-search 1`] = `
 </div>"
 `;
 
+exports[`App render recording > page /news > address after load 1`] = `"/news"`;
+
+exports[`App render recording > page /news 1`] = `
+"<div class="min-h-screen bg-gray-100">
+<header class="bg-gradient-to-r from-red-800 via-red-700 to-orange-600 shadow-lg">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex justify-between items-center">
+<button class="flex items-center gap-2 sm:gap-4 cursor-pointer hover:opacity-90 transition-opacity">
+<img src="/tesserae-icon.jpg" alt="Tesserae" class="h-10 w-10 sm:h-14 sm:w-14 rounded-full">
+<div class="text-left">
+<h1 class="tesserae-title text-2xl sm:text-4xl font-semibold text-white tracking-wide">TESSERAE</h1>
+<p class="text-orange-100 text-xs sm:text-sm mt-0.5 hidden sm:block">Literary and Historical Discovery</p>
+</div>
+</button>
+<div class="flex items-center gap-2">
+<button type="button" class="hidden sm:inline-flex items-center px-3 py-1.5 border border-white/70 text-white rounded text-sm hover:bg-white/10">Start here</button>
+<button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/70 text-white rounded text-sm hover:bg-white/10">
+<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" class="shrink-0">
+<path d="M11 2.5l2.5 2.5L6 12.5H3.5V10L11 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+</path>
+</svg>Suggest a change</button>
+<button class="px-4 py-2 bg-white text-red-700 rounded font-medium hover:bg-orange-50 text-sm">Sign In</button>
+</div>
+</div>
+</header>
+<nav class="bg-gray-50 border-b sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-3 sm:px-6">
+<div class="flex flex-row items-center">
+<div class="flex items-center gap-2 py-1 sm:py-0 sm:mr-3 sm:pr-3 sm:border-r sm:border-gray-200">
+<div role="group" aria-label="View" class="flex">
+<button type="button" aria-pressed="true" class="px-2 sm:px-3 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-red-700 text-red-700 font-semibold">Literature</button>
+<button type="button" aria-pressed="false" class="px-2 sm:px-3 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">History</button>
+</div>
+<div class="relative">
+<button type="button" aria-expanded="false" aria-haspopup="dialog" title="Choose which bodies of material the site shows: literature, inscriptions, papyri, coins, objects, scholarship" class="px-2 py-0.5 text-xs text-gray-500 hover:text-red-700 border border-gray-300 rounded bg-white whitespace-nowrap">Collections</button>
+</div>
+</div>
+<div data-more="false" class="scroll-hint relative flex overflow-x-auto scrollbar-hide flex-1 min-w-0">
+<div aria-hidden="true" class="absolute left-0 top-0 flex invisible pointer-events-none whitespace-nowrap">
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Intertext Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Read</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Theme Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">String Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">People, Places &amp; Things<span> ▾</span>
+</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Browse Corpus</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Help &amp; Support</span>
+<span data-more-probe="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">More ▾</span>
+</div>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Intertext Search</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Read</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Theme Search</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">String Search</button>
+<div class="relative">
+<button type="button" aria-haspopup="menu" aria-expanded="false" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">People, Places &amp; Things <span aria-hidden="true">▾</span>
+</button>
+</div>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Browse Corpus</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Help &amp; Support</button>
+<div class="relative">
+<button type="button" aria-haspopup="menu" aria-expanded="false" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-red-700 text-red-700 font-semibold">More <span aria-hidden="true">▾</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+<div class="bg-white rounded-lg shadow p-4 sm:p-8">
+<h2 class="text-2xl font-semibold text-gray-900 mb-2">News</h2>
+<p class="text-gray-600 text-sm mb-6">Dated posts by the Tesserae project about the site, its texts and its research, newest first. Each post has its own address.</p>
+<div class="space-y-6">
+<article class="border-b border-gray-100 pb-6 last:border-b-0">
+<h3 class="text-lg font-semibold text-gray-900 mb-1">
+<a href="/news/version-3-blog-on-the-research-page" class="hover:text-red-700">The Version 3 blog is readable again on the Research page</a>
+</h3>
+<p class="text-xs text-gray-500 mb-3">20 December 2026 · The Tesserae Project</p>
+<div class="text-sm">
+<p class="text-gray-700 leading-relaxed mb-4">From October 2012 to May 2021 the Tesserae Version 3 website carried a blog, where members of the project wrote about new texts, new versions of the search, workshops, and the research behind the tool. The Research page of this site now holds all 75 of its posts and its 5 pages, with the text and images taken from the blog itself on 19 December 2026. Until that date the archive on the Research page held 61 posts and 4 pages transcribed from Wayback Machine captures, and 14 posts were missing. The archive opens from the Research page, under the heading V3 Blog Archive, and each post lists its author, its date, and its address on the old blog.</p>
+</div>
+</article>
+<article class="border-b border-gray-100 pb-6 last:border-b-0">
+<h3 class="text-lg font-semibold text-gray-900 mb-1">
+<a href="/news/README" class="hover:text-red-700">README</a>
+</h3>
+<p class="text-xs text-gray-500 mb-3">
+</p>
+<div class="text-sm">
+<h3 class="text-lg font-semibold text-gray-900 mt-6 mb-2">News posts</h3>
+<p class="text-gray-700 leading-relaxed mb-4">Each file in this folder is one post on the News page of the live site (https://tesserae.caset.buffalo.edu/news). The page lists the posts newest first, and each post has its own address, /news/&lt;slug&gt;, where the slug is the file name without its leading date and without .md.</p>
+<p class="text-gray-700 leading-relaxed mb-4">File name: <code class="text-xs bg-gray-100 px-1 rounded">YYYY-MM-DD-short-slug.md</code>.</p>
+<p class="text-gray-700 leading-relaxed mb-4">The file starts with three lines of metadata between <code class="text-xs bg-gray-100 px-1 rounded">---</code> markers, then the body in Markdown:</p>
+<p class="text-gray-700 leading-relaxed mb-4">\`\`\` --- title: The title of the post date: DATE author: The Tesserae Project ---</p>
+<p class="text-gray-700 leading-relaxed mb-4">The first paragraph.</p>
+<h3 class="text-lg font-semibold text-gray-900 mt-6 mb-2">A heading inside the post</h3>
+<ul class="list-disc pl-6 mb-4 text-gray-700 leading-relaxed space-y-1">
+<li>a list item</li>
+<li>another, with a <a href="https://example.org" class="text-red-600 hover:text-red-800 underline" target="_blank" rel="noopener noreferrer">link</a> and <strong>bold</strong> words</li>
+</ul>
+<p class="text-gray-700 leading-relaxed mb-4">\`\`\`</p>
+<p class="text-gray-700 leading-relaxed mb-4">Supported Markdown: paragraphs separated by blank lines, headings (<code class="text-xs bg-gray-100 px-1 rounded">##</code> and <code class="text-xs bg-gray-100 px-1 rounded">###</code>), bulleted lists (<code class="text-xs bg-gray-100 px-1 rounded">- </code>), numbered lists (<code class="text-xs bg-gray-100 px-1 rounded">1. </code>), links, bold, italic and inline code. Raw HTML is shown as text, never rendered. A new post appears on the site at the next front-end build and deploy.</p>
+</div>
+</article>
+</div>
+</div>
+</main>
+<footer class="bg-gray-100 border-t mt-8 py-4">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-sm text-gray-500">
+<p>Tesserae V6</p>
+<p class="mt-1">Use Tesserae from Claude or ChatGPT: see <button type="button" class="text-red-700 hover:underline">Use with your AI</button>
+</p>
+</div>
+</footer>
+</div>"
+`;
+
+exports[`App render recording > page /news/no-such-post > address after load 1`] = `"/news/no-such-post"`;
+
+exports[`App render recording > page /news/no-such-post 1`] = `
+"<div class="min-h-screen bg-gray-100">
+<header class="bg-gradient-to-r from-red-800 via-red-700 to-orange-600 shadow-lg">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex justify-between items-center">
+<button class="flex items-center gap-2 sm:gap-4 cursor-pointer hover:opacity-90 transition-opacity">
+<img src="/tesserae-icon.jpg" alt="Tesserae" class="h-10 w-10 sm:h-14 sm:w-14 rounded-full">
+<div class="text-left">
+<h1 class="tesserae-title text-2xl sm:text-4xl font-semibold text-white tracking-wide">TESSERAE</h1>
+<p class="text-orange-100 text-xs sm:text-sm mt-0.5 hidden sm:block">Literary and Historical Discovery</p>
+</div>
+</button>
+<div class="flex items-center gap-2">
+<button type="button" class="hidden sm:inline-flex items-center px-3 py-1.5 border border-white/70 text-white rounded text-sm hover:bg-white/10">Start here</button>
+<button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/70 text-white rounded text-sm hover:bg-white/10">
+<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" class="shrink-0">
+<path d="M11 2.5l2.5 2.5L6 12.5H3.5V10L11 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+</path>
+</svg>Suggest a change</button>
+<button class="px-4 py-2 bg-white text-red-700 rounded font-medium hover:bg-orange-50 text-sm">Sign In</button>
+</div>
+</div>
+</header>
+<nav class="bg-gray-50 border-b sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-3 sm:px-6">
+<div class="flex flex-row items-center">
+<div class="flex items-center gap-2 py-1 sm:py-0 sm:mr-3 sm:pr-3 sm:border-r sm:border-gray-200">
+<div role="group" aria-label="View" class="flex">
+<button type="button" aria-pressed="true" class="px-2 sm:px-3 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-red-700 text-red-700 font-semibold">Literature</button>
+<button type="button" aria-pressed="false" class="px-2 sm:px-3 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">History</button>
+</div>
+<div class="relative">
+<button type="button" aria-expanded="false" aria-haspopup="dialog" title="Choose which bodies of material the site shows: literature, inscriptions, papyri, coins, objects, scholarship" class="px-2 py-0.5 text-xs text-gray-500 hover:text-red-700 border border-gray-300 rounded bg-white whitespace-nowrap">Collections</button>
+</div>
+</div>
+<div data-more="false" class="scroll-hint relative flex overflow-x-auto scrollbar-hide flex-1 min-w-0">
+<div aria-hidden="true" class="absolute left-0 top-0 flex invisible pointer-events-none whitespace-nowrap">
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Intertext Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Read</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Theme Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">String Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">People, Places &amp; Things<span> ▾</span>
+</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Browse Corpus</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Help &amp; Support</span>
+<span data-more-probe="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">More ▾</span>
+</div>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Intertext Search</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Read</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Theme Search</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">String Search</button>
+<div class="relative">
+<button type="button" aria-haspopup="menu" aria-expanded="false" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">People, Places &amp; Things <span aria-hidden="true">▾</span>
+</button>
+</div>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Browse Corpus</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Help &amp; Support</button>
+<div class="relative">
+<button type="button" aria-haspopup="menu" aria-expanded="false" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-red-700 text-red-700 font-semibold">More <span aria-hidden="true">▾</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+<div class="bg-white rounded-lg shadow p-4 sm:p-8">
+<a href="/news" class="text-sm text-red-600 hover:text-red-800 mb-4 inline-flex items-center gap-1">
+<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+</path>
+</svg>All news</a>
+<div>
+<h2 class="text-2xl font-semibold text-gray-900 mb-2">No such post</h2>
+<p class="text-gray-700">There is no news post at this address. The list of posts is at <a href="/news" class="text-red-600 hover:underline">/news</a>.</p>
+</div>
+</div>
+</main>
+<footer class="bg-gray-100 border-t mt-8 py-4">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-sm text-gray-500">
+<p>Tesserae V6</p>
+<p class="mt-1">Use Tesserae from Claude or ChatGPT: see <button type="button" class="text-red-700 hover:underline">Use with your AI</button>
+</p>
+</div>
+</footer>
+</div>"
+`;
+
+exports[`App render recording > page /news/version-3-blog-on-the-research-page > address after load 1`] = `"/news/version-3-blog-on-the-research-page"`;
+
+exports[`App render recording > page /news/version-3-blog-on-the-research-page 1`] = `
+"<div class="min-h-screen bg-gray-100">
+<header class="bg-gradient-to-r from-red-800 via-red-700 to-orange-600 shadow-lg">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex justify-between items-center">
+<button class="flex items-center gap-2 sm:gap-4 cursor-pointer hover:opacity-90 transition-opacity">
+<img src="/tesserae-icon.jpg" alt="Tesserae" class="h-10 w-10 sm:h-14 sm:w-14 rounded-full">
+<div class="text-left">
+<h1 class="tesserae-title text-2xl sm:text-4xl font-semibold text-white tracking-wide">TESSERAE</h1>
+<p class="text-orange-100 text-xs sm:text-sm mt-0.5 hidden sm:block">Literary and Historical Discovery</p>
+</div>
+</button>
+<div class="flex items-center gap-2">
+<button type="button" class="hidden sm:inline-flex items-center px-3 py-1.5 border border-white/70 text-white rounded text-sm hover:bg-white/10">Start here</button>
+<button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/70 text-white rounded text-sm hover:bg-white/10">
+<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" class="shrink-0">
+<path d="M11 2.5l2.5 2.5L6 12.5H3.5V10L11 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+</path>
+</svg>Suggest a change</button>
+<button class="px-4 py-2 bg-white text-red-700 rounded font-medium hover:bg-orange-50 text-sm">Sign In</button>
+</div>
+</div>
+</header>
+<nav class="bg-gray-50 border-b sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-3 sm:px-6">
+<div class="flex flex-row items-center">
+<div class="flex items-center gap-2 py-1 sm:py-0 sm:mr-3 sm:pr-3 sm:border-r sm:border-gray-200">
+<div role="group" aria-label="View" class="flex">
+<button type="button" aria-pressed="true" class="px-2 sm:px-3 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-red-700 text-red-700 font-semibold">Literature</button>
+<button type="button" aria-pressed="false" class="px-2 sm:px-3 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">History</button>
+</div>
+<div class="relative">
+<button type="button" aria-expanded="false" aria-haspopup="dialog" title="Choose which bodies of material the site shows: literature, inscriptions, papyri, coins, objects, scholarship" class="px-2 py-0.5 text-xs text-gray-500 hover:text-red-700 border border-gray-300 rounded bg-white whitespace-nowrap">Collections</button>
+</div>
+</div>
+<div data-more="false" class="scroll-hint relative flex overflow-x-auto scrollbar-hide flex-1 min-w-0">
+<div aria-hidden="true" class="absolute left-0 top-0 flex invisible pointer-events-none whitespace-nowrap">
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Intertext Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Read</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Theme Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">String Search</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">People, Places &amp; Things<span> ▾</span>
+</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Browse Corpus</span>
+<span data-tab="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">Help &amp; Support</span>
+<span data-more-probe="true" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold inline-block">More ▾</span>
+</div>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Intertext Search</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Read</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Theme Search</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">String Search</button>
+<div class="relative">
+<button type="button" aria-haspopup="menu" aria-expanded="false" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">People, Places &amp; Things <span aria-hidden="true">▾</span>
+</button>
+</div>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Browse Corpus</button>
+<button class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-transparent text-gray-500 hover:text-red-600 font-medium">Help &amp; Support</button>
+<div class="relative">
+<button type="button" aria-haspopup="menu" aria-expanded="false" class="px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap border-red-700 text-red-700 font-semibold">More <span aria-hidden="true">▾</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+<div class="bg-white rounded-lg shadow p-4 sm:p-8">
+<a href="/news" class="text-sm text-red-600 hover:text-red-800 mb-4 inline-flex items-center gap-1">
+<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+</path>
+</svg>All news</a>
+<article>
+<h2 class="text-2xl font-semibold text-gray-900 mb-1">The Version 3 blog is readable again on the Research page</h2>
+<p class="text-sm text-gray-500 mb-6">20 December 2026 · The Tesserae Project</p>
+<div class="text-sm sm:text-base">
+<p class="text-gray-700 leading-relaxed mb-4">From October 2012 to May 2021 the Tesserae Version 3 website carried a blog, where members of the project wrote about new texts, new versions of the search, workshops, and the research behind the tool. The Research page of this site now holds all 75 of its posts and its 5 pages, with the text and images taken from the blog itself on 19 December 2026. Until that date the archive on the Research page held 61 posts and 4 pages transcribed from Wayback Machine captures, and 14 posts were missing. The archive opens from the Research page, under the heading V3 Blog Archive, and each post lists its author, its date, and its address on the old blog.</p>
+</div>
+</article>
+</div>
+</main>
+<footer class="bg-gray-100 border-t mt-8 py-4">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-sm text-gray-500">
+<p>Tesserae V6</p>
+<p class="mt-1">Use Tesserae from Claude or ChatGPT: see <button type="button" class="text-red-700 hover:underline">Use with your AI</button>
+</p>
+</div>
+</footer>
+</div>"
+`;
+
 exports[`App render recording > page /no-such-page > address after load 1`] = `"/"`;
 
 exports[`App render recording > page /no-such-page 1`] = `

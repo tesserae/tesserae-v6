@@ -282,7 +282,7 @@ describe('SearchResults render recording', () => {
 describe('App render recording', () => {
   const PATHS = ['/', '/read', '/document', '/theme-search', '/theme-search?scope=two', '/theme-search?scope=corpus', '/ask-a-work', '/inscriptions-papyri', '/events', '/events/e1', '/coins', '/coins/c1',
     '/objects', '/objects/o1', '/browse', '/corpus', '/repository', '/line-search', '/string-search', '/visualize', '/downloads', '/about', '/help',
-    '/privacy', '/terms', '/research', '/blog-archive', '/text-credits', '/requests', '/admin', '/no-such-page'];
+    '/privacy', '/terms', '/research', '/blog-archive', '/news', '/news/version-3-blog-on-the-research-page', '/news/no-such-post', '/text-credits', '/requests', '/admin', '/no-such-page'];
 
   it.each(PATHS)('page %s', async (path) => {
     window.history.replaceState({}, '', path);

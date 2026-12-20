@@ -575,7 +575,9 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 May 2021, taken from the blog itself on 19 December 2026 (before that date it held 61 posts and 4 pages transcribed from
                 Wayback Machine captures). The pages of the blog itself are preserved as a static copy at /v3-blog/, and each
                 archive item links to its original page there. The <a href="/about" className="text-red-600 hover:underline">About</a> page itself moved under More on
-                25 November 2026, when String Search took its place in the row.
+                25 November 2026, when String Search took its place in the row. The <a href="/news" className="text-red-600 hover:underline">News</a> page,
+                under More since 20 December 2026, carries dated posts by the project about the site, its texts and its research,
+                newest first, and each post has its own address.
               </p>
               <p className="text-gray-700 mb-4">
                 The corpus texts come as one archive per language, a .tar.gz of the .tess files with a
