@@ -31,6 +31,8 @@ const pathToPageType = {
   '/terms': 'terms',
   '/research': 'research',
   '/blog-archive': 'blog-archive',
+  // Dated posts by the project; /news/<slug> is one post (news/ folder).
+  '/news': 'news',
   '/text-credits': 'text-credits',
   '/requests': 'requests',
   '/upload-help': 'upload-help',
@@ -48,13 +50,14 @@ export const pageForPath = (path) => {
   if (path === '/coins' || path.startsWith('/coins/')) return 'coins';
   if (path === '/objects' || path.startsWith('/objects/')) return 'objects';
   if (path.startsWith('/comparisons/')) return 'comparison-job';
+  if (path === '/news' || path.startsWith('/news/')) return 'news';
   return pathToPageType[path] || 'search';
 };
 
 /** True when the path is a page of the site (the prefixes included). */
 export const isKnownPath = (path) => (
   Object.prototype.hasOwnProperty.call(pathToPageType, path)
-  || ['/events/', '/coins/', '/objects/', '/comparisons/'].some((p) => path.startsWith(p))
+  || ['/events/', '/coins/', '/objects/', '/comparisons/', '/news/'].some((p) => path.startsWith(p))
 );
 
 // Theme Search has three scopes, in the address as ?scope=one|two|corpus.

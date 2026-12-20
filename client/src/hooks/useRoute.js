@@ -35,6 +35,7 @@ const PAGE_TITLES = {
   terms: 'Terms of Use',
   research: 'Research',
   'blog-archive': 'Blog Archive',
+  news: 'News',
   requests: 'Requests',
   'comparison-job': 'Prepared comparison',
   'upload-help': 'Upload Your Text',
@@ -64,6 +65,7 @@ const pageTypeToPath = {
   'privacy': '/privacy',
   'terms': '/terms',
   'research': '/research',
+  'news': '/news',
   'text-credits': '/text-credits',
   'requests': '/requests',
   'comparison-job': '/comparisons',
@@ -143,7 +145,8 @@ export const useRoute = ({ adminSessionChecked, adminSessionActive }) => {
     const onEventPage = (pageType === 'events' && window.location.pathname.startsWith('/events/'))
       || (pageType === 'coins' && window.location.pathname.startsWith('/coins/'))
       || (pageType === 'objects' && window.location.pathname.startsWith('/objects/'))
-      || (pageType === 'comparison-job' && window.location.pathname.startsWith('/comparisons/'));
+      || (pageType === 'comparison-job' && window.location.pathname.startsWith('/comparisons/'))
+      || (pageType === 'news' && window.location.pathname.startsWith('/news/'));
     if (!onEventPage && window.location.pathname !== newPath) {
       window.history.pushState({}, '', firstRun ? newPath + window.location.search : newPath);
     }
@@ -210,6 +213,12 @@ export const useRoute = ({ adminSessionChecked, adminSessionActive }) => {
     if (nextPageType === 'events' && pageType === 'events') {
       window.history.pushState({}, '', '/events');
       window.dispatchEvent(new Event('tesserae:events-home'));
+      return;
+    }
+    // And for News while a post is open: back to the list.
+    if (nextPageType === 'news' && pageType === 'news') {
+      window.history.pushState({}, '', '/news');
+      window.dispatchEvent(new Event('tesserae:news-home'));
       return;
     }
     setPageType(nextPageType);

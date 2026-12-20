@@ -10,3 +10,4 @@ export { default as RequestsPage } from './RequestsPage';
 export { default as ScholarshipSourcesPage } from './ScholarshipSourcesPage';
 export { default as ScholarshipViewerPage } from './ScholarshipViewerPage';
 export { default as ComparisonJobPage } from './ComparisonJobPage';
+export { default as NewsPage } from './NewsPage';
