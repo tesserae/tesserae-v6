@@ -36,8 +36,8 @@ export default function BlogArchivePage({ setPageType }) {
         </button>
         <h2 className="text-2xl font-semibold text-gray-900 mb-2">Archived V3 Blog Posts</h2>
         <p className="text-gray-600 text-sm">
-          These posts were preserved from the legacy Tesserae Version 3 website blog (2019–2021).
-          Original content recovered from the Wayback Machine.
+          The complete blog of the Tesserae Version 3 website: its five pages and all 75 posts, October 2012 to
+          May 2021, with the text and images taken from the blog itself on 19 December 2026.
         </p>
       </div>
 
@@ -59,6 +59,7 @@ export default function BlogArchivePage({ setPageType }) {
                 <div className="pr-4">
                   <h4 className="text-base font-medium text-gray-900 mb-1">{post.title}</h4>
                   <span className="text-xs text-gray-500 font-medium">
+                    {post.type === 'page' ? 'Page of the blog · ' : ''}
                     {post.author && post.author !== 'Tesserae Project Team'
                       ? `${post.author} — ${post.date}`
                       : post.date}
@@ -86,7 +87,7 @@ export default function BlogArchivePage({ setPageType }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center text-xs text-red-600 hover:text-red-800 font-medium mb-4"
                     >
-                      View Original on Wayback Machine
+                      Original page on the V3 blog
                       <svg className="w-3 h-3 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>

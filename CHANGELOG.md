@@ -7,6 +7,11 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-19
+
+- **Research page: the complete Version 3 blog**. The archive list now holds all 75 posts and 5 pages of the V3 blog (October 2012 to May 2021), read from the blog's own REST route by `scripts/blog/build_v3_blog_posts.py`, in place of the 61 posts and 4 pages transcribed from Wayback Machine captures; each item links to its address on the blog, and the pages are marked as pages.
+- **The Version 3 blog preserved at /v3-blog/**. The blog's 75 posts, 5 pages, archive pages and feeds are served as a static copy (made 19 December 2026 from the blog itself, links rewritten on 20 December to stay within /v3-blog/) through a link inside dist/ that scripts/keep_old_bundles.sh restore remakes on every deploy; the copy's files are not in the repository. The Research page's archive items link to their original pages there. Record in docs/DATA_OPERATIONS.md.
+
 ## 2026-12-15
 
 - **Data operations: Sahidic New Testament verse labels corrected**. In fifteen runs of verses in Matthew, Luke, John, Acts, Romans and Revelation the labels ran on past a verse the Sahidic lacks; 286 labels now carry the standard verse numbers in the text files, the two aggregate files, the unit caches, the index, the syntax store, the passage store, the names store and the embeddings metadata, with no verse text, token or score changed. Record in docs/DATA_OPERATIONS.md.

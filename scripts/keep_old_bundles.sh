@@ -51,6 +51,12 @@ case "${1:-}" in
     # re-ensured here, on every deploy.
     mkdir -p "$DIST/static"
     ln -sfn "$(cd "$DIST/.." && pwd)/static/downloads" "$DIST/static/downloads"
+    # The static copy of the Version 3 blog (blog_static/blog beside dist/, not in
+    # git) is served at /v3-blog/ through this link, which the build removes too
+    # (2026-12-20). Made only where the copy exists, so a dev checkout is unchanged.
+    if [ -d "$(cd "$DIST/.." && pwd)/blog_static/blog" ]; then
+      ln -sfn "$(cd "$DIST/.." && pwd)/blog_static/blog" "$DIST/v3-blog"
+    fi
     echo "restored $n older bundle(s); attic holds $(ls -1 "$ATTIC" | wc -l)"
     ;;
   *)
