@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-21
+
+- **Search One Text: highlight timer cancelled on leaving the page**. Jumping to a result card lit the card for 1.6 seconds with a timer that kept running after the page was left. The Frontend Build check on main failed once (commit 09cb6f56, 21 December 01:40 UTC) when that timer fired after a test had finished, with all 1,983 tests passed. The page now cancels the timer when it unmounts.
+
 ## 2026-12-20
 
 - **News page**. A page of dated posts by the project at /news, under More in the top row, newest first, each post at its own address /news/<slug>. The posts are Markdown files in the repository's news/ folder (title, date and author at the top; format in news/README.md), read at build time. First post: the Version 3 blog on the Research page. Help's page list names it.
