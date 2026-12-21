@@ -394,6 +394,12 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
   const [flash, setFlash] = useState(null);
   const cards = useRef({});
   const nameCards = useRef({});
+  // The highlight on a jumped-to card ends after 1.6 seconds. The timer is held
+  // so that unmounting cancels it: a timer firing after unmount set state on a
+  // component that no longer existed (the Frontend Build check on main failed
+  // once that way, 2026-12-21).
+  const flashTimer = useRef(null);
+  useEffect(() => () => { if (flashTimer.current) clearTimeout(flashTimer.current); }, []);
   const [mentions, setMentions] = useState(null);   // { names, total, rows } for the current search
   const [showAllNames, setShowAllNames] = useState(false);
   // The list's order: by closeness to the question (the route's order), or in
@@ -612,7 +618,11 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
     const el = cards.current[i];
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setFlash(i);
-    setTimeout(() => setFlash((f) => (f === i ? null : f)), 1600);
+    if (flashTimer.current) clearTimeout(flashTimer.current);
+    flashTimer.current = setTimeout(() => {
+      flashTimer.current = null;
+      setFlash((f) => (f === i ? null : f));
+    }, 1600);
   };
   const jumpRef = (ref) => {
     const i = results.findIndex((r) => r.ref_start === ref);
