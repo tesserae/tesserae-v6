@@ -1,10 +1,14 @@
 // The posts of the News page, read at build time from the repository's
 // news/ folder (one Markdown file per post, metadata between --- markers at
-// the top). A new file there is on the site after the next build and deploy.
+// the top). A new file there is on the site after the next build and deploy,
+// if its name begins with the date, YYYY-MM-DD-slug.md; news/README.md is not a post.
 // Newest first; each post's address is /news/<slug>, the file name without
 // its leading date and without .md.
 
 const files = import.meta.glob('../../../news/*.md', { query: '?raw', import: 'default', eager: true });
+
+/** Only a file named YYYY-MM-DD-slug.md is a post; README.md and any other file in news/ is not. */
+export const isPostFile = (path) => /(^|\/)\d{4}-\d{2}-\d{2}-[^/]+\.md$/.test(String(path));
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
@@ -43,6 +47,7 @@ const parse = (path, raw) => {
 };
 
 export const NEWS_POSTS = Object.entries(files)
+  .filter(([path]) => isPostFile(path))
   .map(([path, raw]) => parse(path, raw))
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
 

@@ -1,7 +1,9 @@
 # News posts
 
-Each file in this folder is one post on the News page of the live site
-(https://tesserae.caset.buffalo.edu/news). The page lists the posts newest
+Each file in this folder named with a leading date, `YYYY-MM-DD-slug.md`,
+is one post on the News page of the live site
+(https://tesserae.caset.buffalo.edu/news). A file without the leading date,
+such as this README, is not published. The page lists the posts newest
 first, and each post has its own address, /news/<slug>, where the slug is
 the file name without its leading date and without .md.
 
