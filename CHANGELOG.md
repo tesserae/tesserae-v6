@@ -11,6 +11,7 @@ behind each, are in docs/DECISIONS.md.
 
 - **News page**. A page of dated posts by the project at /news, under More in the top row, newest first, each post at its own address /news/<slug>. The posts are Markdown files in the repository's news/ folder (title, date and author at the top; format in news/README.md), read at build time. First post: the Version 3 blog on the Research page. Help's page list names it.
 - **Research page archive: images from the preserved copy**. The 43 image addresses of the Version 3 blog archive now point at `/v3-blog/wp-content/uploads/`, the preserved copy of the blog, in place of the running WordPress installation's uploads folder, so the archive keeps its images when that installation is switched off; `scripts/blog/build_v3_blog_posts.py` writes the addresses that way.
+- **News page: only dated files are posts**. The page read every Markdown file in news/, so news/README.md appeared as a post at /news/README. Only a file named YYYY-MM-DD-slug.md is a post now, and /news/README answers like any unknown News address. A test checks that a file without the leading date is not published. The first post is now "Tesserae Version 6" (/news/tesserae-version-6), in place of the post about the Version 3 blog.
 
 ## 2026-12-19
 
