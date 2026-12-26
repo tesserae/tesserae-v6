@@ -1688,12 +1688,6 @@
    "year": 150,
    "added": "cllg-2026-11-09"
   },
-  "alcaeus": {
-   "era": "Classical",
-   "note": "fl. c. 4th cent. BCE",
-   "year": -350,
-   "added": "cllg-2026-11-09"
-  },
   "alcimus": {
    "era": "Classical",
    "note": "fl. c. 4th cent. BCE",
@@ -5228,12 +5222,6 @@
    "year": -250,
    "added": "cllg-2026-11-09"
   },
-  "theognis": {
-   "era": "Later Imperial",
-   "note": "before 3rd cent. CE",
-   "year": 250,
-   "added": "cllg-2026-11-09"
-  },
   "theon_grammaticus": {
    "era": "Early Imperial",
    "note": "fl. c. 1st cent. BCE to 1st cent. CE",
@@ -5767,6 +5755,18 @@
    "note": "fl. c. 5th to 6th cent. CE",
    "year": 500,
    "added": "cllg-2026-12-04"
+  },
+  "alcaeus_(comic_poet)": {
+   "era": "Classical",
+   "note": "fl. c. 4th cent. BCE",
+   "year": -350,
+   "added": "cllg-2026-11-09, rekeyed 2026-12-26 to the override author key"
+  },
+  "theognis_(historian)": {
+   "era": "Later Imperial",
+   "note": "before 3rd cent. CE",
+   "year": 250,
+   "added": "cllg-2026-11-09, rekeyed 2026-12-26 to the override author key"
   }
  },
  "he": {
