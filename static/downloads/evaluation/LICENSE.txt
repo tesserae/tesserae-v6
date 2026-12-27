@@ -1,0 +1,17 @@
+Tesserae V6 evaluation outputs (this folder)
+
+These files are the ranked results of Tesserae runs over pairs of texts, one row per pair of passages with the
+scores each channel gave and the rank of the pair, made to measure the search against the benchmark sets in
+../benchmarks/.
+
+The ranking, the scores and the columns are the work of the Tesserae project and are released under the Creative
+Commons Attribution-NonCommercial 4.0 license (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/), free
+to use and redistribute with attribution for noncommercial purposes. Credit line: "Tesserae V6 evaluation outputs
+(University at Buffalo)".
+
+The lines of text quoted in the rows keep the terms of the editions they come from, listed at
+https://tesserae.caset.buffalo.edu/text-credits (public domain or Perseus Digital Library editions under CC BY-SA, for
+which credit "Perseus Digital Library, Tufts University").
+
+This license file was added on 27 December 2026. The project owner decided on 27 November 2026 that the project's
+own datasets carry CC BY-NC 4.0.
