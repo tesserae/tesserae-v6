@@ -367,7 +367,7 @@ exports[`App render recording > page /about 1`] = `
 <section class="bg-amber-50 border border-amber-200 rounded-lg p-5">
 <h3 class="text-lg font-semibold text-amber-900 mb-3">Creation &amp; Credits</h3>
 <p class="text-gray-700 mb-3">
-<strong>Tesserae V6</strong> was created in January 2026 by <a href="https://arts-sciences.buffalo.edu/classics/faculty/core-faculty/coffee-neil.html" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:underline font-semibold">Neil Coffee</a> (University at Buffalo).</p>
+<strong>Tesserae V6</strong> was created in January 2026 by <a href="https://arts-sciences.buffalo.edu/classics/faculty/core-faculty/coffee-neil.html" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:underline font-semibold">Neil Coffee</a> (University at Buffalo). He built it with AI coding assistants: Replit and Cursor in January 2026, and from February 2026 Claude (Anthropic), which has written the code and the project's records under his direction and review.</p>
 <p class="text-gray-700 mb-4">Tesserae is a collaboration between <a href="https://arts-sciences.buffalo.edu/classics/faculty/core-faculty/coffee-neil.html" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:underline font-semibold">Neil Coffee</a> (University at Buffalo) and <a href="https://engineering.nd.edu/faculty/walter-scheirer/" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:underline font-semibold">Walter Scheirer</a> (University of Notre Dame). Neil created V6 and the team collaborates on its ongoing development.</p>
 <p class="text-gray-700 mb-4">
 <a href="https://mta.ca/directory/chris-forstall" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:underline font-semibold">Chris Forstall</a> (Mount Allison University) was the lead developer of Tesserae V3, which established the core algorithms and infrastructure that V6 builds upon.</p>
@@ -480,7 +480,7 @@ exports[`App render recording > page /about 1`] = `
 <section>
 <h3 class="text-lg font-semibold text-gray-900 mb-3">Technical Details</h3>
 <ul class="list-disc list-inside text-gray-700 space-y-2">
-<li>Lemmatization via lookup tables built from Universal Dependencies treebanks, with CLTK (Classical Language Toolkit) as the fallback for Latin and Greek; the ETCBC/BHSA morphology for Hebrew, with Stanza as the fallback; Stanza for Persian and Urdu</li>
+<li>Lemmatization at search time from lookup tables: for Latin and Greek, tables built from the Universal Dependencies treebanks (Latin-Perseus, Latin-PROIEL, Ancient Greek-Perseus, Ancient Greek-PROIEL), the GLAUx treebanks and the LatinPipe parses, with CLTK (Classical Language Toolkit) and Stanza used when the tables were built; for Hebrew, the ETCBC/BHSA morphology; for Persian, Urdu and Arabic, tables of the forms the Stanza tagger lemmatized when the texts were prepared</li>
 <li>NLTK for English text processing</li>
 <li>A passage index of about 1,000,000 windows, each with a model-written description and an embedding, behind Theme Search, Similar Passages and the Reader</li>
 <li>SPhilBERTa model for cross-lingual semantic similarity</li>
@@ -5073,6 +5073,10 @@ exports[`App render recording > page /privacy 1`] = `
 <strong>Wiktionary API:</strong> Dictionary definitions for rare words and for English</li>
 <li>
 <strong>Perseus Digital Library:</strong> Fallback definitions</li>
+<li>
+<strong>Free Dictionary API (dictionaryapi.dev):</strong> English definitions for rare words when Wiktionary has none. The word alone is sent.</li>
+<li>
+<strong>ipinfo.io, with ip-api.com as the fallback:</strong> the approximate city and country recorded in the search log are derived from your IP address by one of these services. The address alone is sent.</li>
 <li>
 <strong>Map tiles on the Events page:</strong> the Digital Atlas of the Roman Empire, served by the University of Gothenburg, is the default map for events in the Roman world, and OpenStreetMap is the other. Your browser fetches the tiles from the service's servers, so the service sees your address and the map area requested. Nothing else is sent.</li>
 </ul>
