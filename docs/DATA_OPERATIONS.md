@@ -35,7 +35,7 @@ Conventions
   hand and are the models the helper matches.
 
 
-## 2026-12-27 Records of the texts: identifiers for 61 more works, credit rows matched to 286 files, sources entered for 190 files, 56 licenses read (RUN 14:00 to 15:xx EST, by hand, at the owner's word through the coordination mailbox)
+## 2026-12-27 Records of the texts: identifiers for 61 more works, credit rows matched to 286 files, sources entered for 190 files, 56 licenses read (RUN 14:00 to 14:45 EST, by hand, at the owner's word through the coordination mailbox)
 
 Why. After the run of 26 December, 93 ancient works still had no CTS URN because the four inventories lacked them, 315 live files had no credit row under the author and title the site displays (the row existed under another title), 194 files read a row that named no electronic source, and 82 rows carried the license "unknown". The owner asked that each be closed from evidence, with nothing guessed and the rest listed.
 
