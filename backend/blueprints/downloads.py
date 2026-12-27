@@ -6,9 +6,8 @@ import os
 from backend import fspaths
 import json
 import zipfile
-import tempfile
 from io import BytesIO
-from flask import Blueprint, send_file, jsonify, Response, after_this_request
+from flask import Blueprint, send_file, jsonify, Response
 
 from backend import restricted_texts
 
