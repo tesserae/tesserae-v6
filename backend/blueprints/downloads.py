@@ -91,6 +91,21 @@ def download_texts(language):
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+def _embeddings_license(language):
+    """The license text placed in the embeddings ZIP (owner's terms of 27 December 2026)."""
+    name = {'la': 'Latin', 'grc': 'Greek'}.get(language, language)
+    return (
+        f'Tesserae V6 line vectors, {name}\n\n'
+        'One .npy array per text (one vector per line, computed with the SPhilBERTa model, Apache 2.0) and one\n'
+        '.meta.json per text with the line references. The files hold no text, only numbers and references.\n'
+        'The vectors are the computation of the Tesserae project and are released under the Creative Commons\n'
+        'Attribution-NonCommercial 4.0 license (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/):\n'
+        'free to use and redistribute with attribution for noncommercial purposes. Credit line: "Line vectors,\n'
+        'Tesserae V6 (University at Buffalo)". The texts the vectors were computed from keep the terms of their\n'
+        'sources, listed at https://tesserae.caset.buffalo.edu/text-credits .\n'
+    )
+
+
 @downloads_bp.route('/downloads/embeddings/<language>')
 def download_embeddings(language):
     """Download all embeddings for a language as a zip file.
@@ -116,6 +131,7 @@ def download_embeddings(language):
                     arcname = os.path.relpath(file_path, lang_dir)
                     arcname = os.path.join(prefix, arcname)
                     zf.write(file_path, arcname)
+            zf.writestr(f'{prefix}/LICENSE.txt', _embeddings_license(language))
         
         @after_this_request
         def cleanup(response):

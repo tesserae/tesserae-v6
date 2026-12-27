@@ -2559,7 +2559,7 @@ exports[`App render recording > page /downloads 1`] = `
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Latin</span>
-<span class="text-sm text-gray-500 ml-2">(1,829 texts, about 64 MB)</span>
+<span class="text-sm text-gray-500 ml-2">(1,643 texts, about 65 MB)</span>
 </div>
 <div class="flex items-center gap-3">
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/texts_la_manifest.tsv" target="_blank" rel="noopener noreferrer" class="text-sm text-red-600 hover:underline">List with licenses (Latin)</a>
@@ -2610,7 +2610,7 @@ exports[`App render recording > page /downloads 1`] = `
 </div>
 <div class="bg-white rounded-lg shadow p-6">
 <h3 class="text-lg font-semibold text-gray-900 mb-4">Semantic Embeddings</h3>
-<p class="text-sm text-gray-600 mb-4">Pre-computed line embeddings for semantic search, made with SPhilBERTa for Latin and Greek. One .npy array plus a .meta.json of line references per text.</p>
+<p class="text-sm text-gray-600 mb-4">Pre-computed line embeddings for semantic search, made with SPhilBERTa for Latin and Greek. One .npy array plus a .meta.json of line references per text. The vectors are the project's computation and are released under CC BY-NC 4.0, noncommercial use with attribution. A LICENSE.txt inside the ZIP says so.</p>
 <div class="space-y-3">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
@@ -2804,7 +2804,7 @@ exports[`App render recording > page /downloads 1`] = `
 </div>
 <div class="bg-white rounded-lg shadow p-6">
 <h3 class="text-lg font-semibold text-gray-900 mb-4">Coptic Text-Reuse Study</h3>
-<p class="text-sm text-gray-600 mb-4">Complete evaluation data for the article “Multi-Channel Fusion Search for Coptic Text Reuse” by Neil Coffee and Walter Scheirer: gold-standard benchmarks, ranked search outputs, weight-optimization logs, and the scripts that reproduce them. Because the Sahidica New Testament is licensed for academic use only, its line text is replaced with verse references throughout; every result is reproducible with the freely obtainable Sahidica text. See the README for the full inventory and licensing.</p>
+<p class="text-sm text-gray-600 mb-4">Complete evaluation data for the article “Multi-Channel Fusion Search for Coptic Text Reuse” by Neil Coffee and Walter Scheirer: gold-standard benchmarks, ranked search outputs, weight-optimization logs, and the scripts that reproduce them. Because the Sahidica New Testament is licensed for academic use only, its line text is replaced with verse references throughout; every result is reproducible with the freely obtainable Sahidica text. The gold sets and logs are released under CC BY 4.0, as published with the article, the one exception to the CC BY-NC 4.0 terms of the project's other datasets. See the README for the full inventory and licensing.</p>
 <ul class="space-y-2 text-sm">
 <li>
 <a href="/static/downloads/coptic_article/coptic_v6_data_release_DATE.zip" class="text-red-600 hover:underline font-medium" download="">Complete release (zip, 632,866 bytes)</a> — all files below in one archive, with MANIFEST.csv checksums.</li>
@@ -3116,28 +3116,28 @@ exports[`App render recording > page /downloads 1`] = `
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Latin Search Index</span>
-<span class="text-sm text-gray-500 ml-2">(1,783 texts (archive of 25 October 2026), the works from Musisque Deoque, Corpus Thomisticum and augustinus.it left out, 548 MB packed, 2.0 GB unpacked)</span>
+<span class="text-sm text-gray-500 ml-2">(1,783 texts (archive of 25 October 2026), the works from Musisque Deoque, Corpus Thomisticum and augustinus.it left out, each work under its own license, noncommercial as a whole because of the digilibLT works, 548 MB packed, 2.0 GB unpacked)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/la_index.db.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Greek Search Index</span>
-<span class="text-sm text-gray-500 ml-2">(1,332 texts (archive of 19 October 2026, before the 1,025 CLLG works of 9 November), 564 MB packed, 2.9 GB unpacked)</span>
+<span class="text-sm text-gray-500 ml-2">(1,332 texts (archive of 19 October 2026, before the 1,025 CLLG works of 9 November), each work under its own license, the index itself CC BY-NC 4.0, noncommercial as a whole, 564 MB packed, 2.9 GB unpacked)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/grc_index.db.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">English Search Index</span>
-<span class="text-sm text-gray-500 ml-2">(72 MB packed, 227 MB unpacked)</span>
+<span class="text-sm text-gray-500 ml-2">(public-domain texts, the index itself CC BY-NC 4.0, 72 MB packed, 227 MB unpacked)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/en_index.db.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Coptic Search Index</span>
-<span class="text-sm text-gray-500 ml-2">(the Sahidica New Testament is left out, 39 MB packed)</span>
+<span class="text-sm text-gray-500 ml-2">(the Sahidica New Testament is left out, each work under its own license, the index itself CC BY-NC 4.0, noncommercial as a whole, 39 MB packed)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/cop_index.db.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
@@ -3151,49 +3151,49 @@ exports[`App render recording > page /downloads 1`] = `
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Latin Syntax Parses</span>
-<span class="text-sm text-gray-500 ml-2">(LatinPipe UD annotations for 1,429 texts (archive of 10 February 2026), 243 MB packed, 1.6 GB unpacked)</span>
+<span class="text-sm text-gray-500 ml-2">(LatinPipe UD annotations for 1,429 texts (archive of 10 February 2026), the parses CC BY-NC 4.0 and the LatinPipe model CC BY-NC-SA 4.0, each text under its own license, noncommercial as a whole, 243 MB packed, 1.6 GB unpacked)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/syntax_latin.db.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Greek Syntax Parses</span>
-<span class="text-sm text-gray-500 ml-2">(650 texts (archive of 11 March 2026), UD annotations, 139 MB packed, 967 MB unpacked)</span>
+<span class="text-sm text-gray-500 ml-2">(650 texts (archive of 11 March 2026), UD annotations, the parses CC BY-NC 4.0 (Stanza), each text under its own license, noncommercial as a whole, 139 MB packed, 967 MB unpacked)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/syntax_greek.db.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Coptic Syntax Parses</span>
-<span class="text-sm text-gray-500 ml-2">(40 MB packed, 351 MB unpacked)</span>
+<span class="text-sm text-gray-500 ml-2">(the parses CC BY-NC 4.0 (Stanza), each text under its own license, noncommercial as a whole, 40 MB packed, 351 MB unpacked)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/syntax_coptic.db.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Latin Passage Windows</span>
-<span class="text-sm text-gray-500 ml-2">(descriptions and vectors, 497 MB)</span>
+<span class="text-sm text-gray-500 ml-2">(descriptions and vectors, the project's work, CC BY-NC 4.0, no text lines, 497 MB)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/passage_index_la.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Greek Passage Windows</span>
-<span class="text-sm text-gray-500 ml-2">(355 MB)</span>
+<span class="text-sm text-gray-500 ml-2">(descriptions and vectors, CC BY-NC 4.0, 355 MB)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/passage_index_grc.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">English Passage Windows</span>
-<span class="text-sm text-gray-500 ml-2">(62 MB)</span>
+<span class="text-sm text-gray-500 ml-2">(descriptions and vectors, CC BY-NC 4.0, 62 MB)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/passage_index_en.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Coptic Passage Windows</span>
-<span class="text-sm text-gray-500 ml-2">(Sahidica left out, 26 MB)</span>
+<span class="text-sm text-gray-500 ml-2">(descriptions and vectors, CC BY-NC 4.0, made from the English translations, Sahidica left out, 26 MB)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/passage_index_cop.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
@@ -3249,7 +3249,7 @@ exports[`App render recording > page /downloads 1`] = `
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-gray-50 rounded">
 <div>
 <span class="font-medium">Synonym Dictionaries</span>
-<span class="text-sm text-gray-500 ml-2">(CC BY 4.0 and CC BY-SA file by file, with the 13,943 accepted review pairs, without the Coptic WordNet and Hebrew files, 2 MB packed)</span>
+<span class="text-sm text-gray-500 ml-2">(file by file, CC BY-NC 4.0 for the project's V6 additions and the 13,943 accepted review pairs, CC BY-SA for the files made from the Perseus lexica (the V3 files among them) and the Berlin Coptic lexica, without the Coptic WordNet and Hebrew files, 2 MB packed)</span>
 </div>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/dictionaries.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
@@ -3275,10 +3275,11 @@ exports[`App render recording > page /downloads 1`] = `
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/citations_without_sentences.tar.gz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-red-700 text-white rounded hover:bg-red-800 text-sm">Download</a>
 </div>
 </div>
-<p class="text-xs text-gray-500 mt-4">The window-text archive was withdrawn on 19 October 2026 because it held Sahidica New Testament windows, and it is offered again without them. Every archive in this list carries a LICENSE.txt and a README.txt. The Latin lemma tables, the Corpus Nummorum coins and the window texts are for non-commercial use only. The passage window archives are cut by language because the languages differ in license. The download script reads DATA_MANIFEST.json and skips files already present. See the <a href="https://github.com/tesserae/tesserae-v6/blob/main/docs/DATA_FILES_REFERENCE.md" target="_blank" rel="noopener noreferrer" class="text-red-600 hover:underline">Data Files Reference</a> for full documentation, and the <a href="https://tesserae.caset.buffalo.edu/tesserae-data/" target="_blank" rel="noopener noreferrer" class="text-red-600 hover:underline">data folder</a> for the license of each archive.</p>
+<p class="text-xs text-gray-500 mt-4">The window-text archive was withdrawn on 19 October 2026 because it held Sahidica New Testament windows, and it is offered again without them. Every archive in this list carries a LICENSE.txt and a README.txt (the seven that lacked them received theirs on 27 December 2026). The project's own work in these files, the indexes, parses, descriptions and vectors, is released under CC BY-NC 4.0, noncommercial use with attribution, and an archive that holds the lines of the texts keeps each work's own terms as well. The Latin lemma tables, the Corpus Nummorum coins, the Hebrew files and the window texts carry the noncommercial terms of their inputs. The Urdu index, the People &amp; Places store and the events store are CC BY-SA 4.0, because their inputs require share-alike terms, and the museum objects are CC0. The passage window archives are cut by language because the languages differ in license. The download script reads DATA_MANIFEST.json and skips files already present. See the <a href="https://github.com/tesserae/tesserae-v6/blob/main/docs/DATA_FILES_REFERENCE.md" target="_blank" rel="noopener noreferrer" class="text-red-600 hover:underline">Data Files Reference</a> for full documentation, and the <a href="https://tesserae.caset.buffalo.edu/tesserae-data/" target="_blank" rel="noopener noreferrer" class="text-red-600 hover:underline">data folder</a> for the license of each archive.</p>
 </div>
 <div class="bg-white rounded-lg shadow p-6">
 <h3 class="text-lg font-semibold text-gray-900 mb-4">For developers</h3>
+<p class="text-sm text-gray-600 mb-3">These files are part of the project's code and carry its license, the PolyForm Noncommercial License 1.0.0.</p>
 <ul class="text-sm text-gray-600 space-y-1 list-disc pl-5">
 <li>
 <a href="https://tesserae.caset.buffalo.edu/tesserae-data/tesserae-openapi.yaml" target="_blank" rel="noopener noreferrer" class="text-red-600 hover:underline">tesserae-openapi.yaml</a> describes the web API.</li>
@@ -3293,7 +3294,7 @@ exports[`App render recording > page /downloads 1`] = `
 <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
 <h4 class="font-medium text-amber-900 mb-2">License Information</h4>
 <p class="text-sm text-amber-800 mb-2">The texts come from open digital editions, named work by work on the Sources page with the license each carries. Most are public domain or Creative Commons Attribution (Perseus, CSEL, Corpus Corporum, Musisque Deoque and others). The Hebrew Bible text is CC BY-SA 4.0 (Miqra according to the Masorah, via Sefaria). Translations are public domain or, where marked, free for non-commercial reproduction with attribution.</p>
-<p class="text-sm text-amber-800">Derived data carries its sources' terms, stated in license files inside the download: the Hebrew morphology tables (ETCBC/BHSA, CC BY-NC 4.0), the Koine Greek lemma table (CC BY-NC-SA 4.0), the classical Greek lemma table (GLAUx, CC BY-SA 4.0) and the metrical scansion data (MQDQ/Pede Certo, CC BY-NC-ND 4.0). Everything else Tesserae produces, the indexes, descriptions and embeddings, is released for research and educational use.</p>
+<p class="text-sm text-amber-800">Derived data carries its sources' terms, stated in license files inside the download: the Hebrew morphology tables (ETCBC/BHSA, CC BY-NC 4.0), the Koine Greek lemma table (CC BY-NC-SA 4.0), the Latin lemma tables (Universal Dependencies treebanks, CC BY-NC-SA 4.0), the classical Greek lemma table (GLAUx, CC BY-SA 4.0) and the metrical scansion data (MQDQ/Pede Certo, CC BY-NC-ND 4.0). Everything else Tesserae produces, the indexes, parses, descriptions and vectors, is released under CC BY-NC 4.0, noncommercial use with attribution. The one exception is the Coptic text-reuse study data, which stays CC BY 4.0, as published with its article. Where a file carries the lines of the texts, each work keeps its own terms as well.</p>
 </div>
 </div>
 </main>

@@ -165,6 +165,8 @@ Tesserae is a collaboration between [Neil Coffee](https://www.buffalo.edu/cas/en
 
 PolyForm Noncommercial License 1.0.0: free for academic, educational, personal and nonprofit use, including modification and redistribution under the same terms. Commercial use requires a separate license from the copyright holder. Versions before 2026-10-25 were released under the MIT License (notice retained in LICENSE). Copyright Neil Coffee. The project's own datasets (benchmark sets, gold standards, translation alignments, passage descriptions) are CC BY-NC 4.0.
 
+The project's own datasets (the search indexes, syntax parses, passage descriptions and vectors, benchmark sets, text descriptions and citation indexes) are released under CC BY-NC 4.0, noncommercial use with attribution. The texts in the corpus keep the terms of their sources, listed on the Sources page of the site.
+
 ## Contributing
 
 To contribute a text to the corpus, visit the "Upload Your Text" page in the Help section. Pre-formatted `.tess` files are processed faster.

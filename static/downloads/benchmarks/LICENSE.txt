@@ -1,0 +1,21 @@
+Tesserae V6 benchmark sets (this folder and v6_gold/)
+
+These files list pairs of passages that scholars have judged to be parallels (allusions, echoes, borrowings), with
+the rank or grade each pair received, and the results Tesserae returned for the same pairs of texts.
+
+The parallels were collected from published commentaries and studies, named beside each file on the Downloads page
+(https://tesserae.caset.buffalo.edu/downloads) and in the file names, and from the Loci Similes dataset
+(Heidelberg, under its own terms at https://huggingface.co/datasets/Heidelberg-NLP/loci-similes). The scholarly
+judgment in those works remains the work of their authors and publishers, and this license does not cover it.
+
+The project's part, which is the selection, the formatting, the ranks and grades the project assigned, the Tesserae
+scores and the gold-standard files in v6_gold/, is released under the Creative Commons Attribution-NonCommercial 4.0
+license (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/), free to use and redistribute with
+attribution for noncommercial purposes. Credit line: "Tesserae V6 benchmark sets (University at Buffalo)".
+
+Lines of text quoted in the files keep the terms of the editions they come from, listed at
+https://tesserae.caset.buffalo.edu/text-credits (most are public domain or Perseus Digital Library editions under
+CC BY-SA).
+
+This license file was added on 27 December 2026. The project owner decided on 27 November 2026 that the project's
+own datasets carry CC BY-NC 4.0.

@@ -1,18 +1,18 @@
 import { useState } from 'react';
 
 const DEVELOPER_FILES = [
-  { file: 'la_index.db.tar.gz', name: 'Latin Search Index', note: '1,783 texts (archive of 25 October 2026), the works from Musisque Deoque, Corpus Thomisticum and augustinus.it left out, 548 MB packed, 2.0 GB unpacked' },
-  { file: 'grc_index.db.tar.gz', name: 'Greek Search Index', note: '1,332 texts (archive of 19 October 2026, before the 1,025 CLLG works of 9 November), 564 MB packed, 2.9 GB unpacked' },
-  { file: 'en_index.db.tar.gz', name: 'English Search Index', note: '72 MB packed, 227 MB unpacked' },
-  { file: 'cop_index.db.tar.gz', name: 'Coptic Search Index', note: 'the Sahidica New Testament is left out, 39 MB packed' },
+  { file: 'la_index.db.tar.gz', name: 'Latin Search Index', note: '1,783 texts (archive of 25 October 2026), the works from Musisque Deoque, Corpus Thomisticum and augustinus.it left out, each work under its own license, noncommercial as a whole because of the digilibLT works, 548 MB packed, 2.0 GB unpacked' },
+  { file: 'grc_index.db.tar.gz', name: 'Greek Search Index', note: '1,332 texts (archive of 19 October 2026, before the 1,025 CLLG works of 9 November), each work under its own license, the index itself CC BY-NC 4.0, noncommercial as a whole, 564 MB packed, 2.9 GB unpacked' },
+  { file: 'en_index.db.tar.gz', name: 'English Search Index', note: 'public-domain texts, the index itself CC BY-NC 4.0, 72 MB packed, 227 MB unpacked' },
+  { file: 'cop_index.db.tar.gz', name: 'Coptic Search Index', note: 'the Sahidica New Testament is left out, each work under its own license, the index itself CC BY-NC 4.0, noncommercial as a whole, 39 MB packed' },
   { file: 'he_index.db.tar.gz', name: 'Hebrew Search Index', note: 'Tanakh, CC BY-NC 4.0, 11 MB packed' },
-  { file: 'syntax_latin.db.tar.gz', name: 'Latin Syntax Parses', note: 'LatinPipe UD annotations for 1,429 texts (archive of 10 February 2026), 243 MB packed, 1.6 GB unpacked' },
-  { file: 'syntax_greek.db.tar.gz', name: 'Greek Syntax Parses', note: '650 texts (archive of 11 March 2026), UD annotations, 139 MB packed, 967 MB unpacked' },
-  { file: 'syntax_coptic.db.tar.gz', name: 'Coptic Syntax Parses', note: '40 MB packed, 351 MB unpacked' },
-  { file: 'passage_index_la.tar.gz', name: 'Latin Passage Windows', note: 'descriptions and vectors, 497 MB' },
-  { file: 'passage_index_grc.tar.gz', name: 'Greek Passage Windows', note: '355 MB' },
-  { file: 'passage_index_en.tar.gz', name: 'English Passage Windows', note: '62 MB' },
-  { file: 'passage_index_cop.tar.gz', name: 'Coptic Passage Windows', note: 'Sahidica left out, 26 MB' },
+  { file: 'syntax_latin.db.tar.gz', name: 'Latin Syntax Parses', note: 'LatinPipe UD annotations for 1,429 texts (archive of 10 February 2026), the parses CC BY-NC 4.0 and the LatinPipe model CC BY-NC-SA 4.0, each text under its own license, noncommercial as a whole, 243 MB packed, 1.6 GB unpacked' },
+  { file: 'syntax_greek.db.tar.gz', name: 'Greek Syntax Parses', note: '650 texts (archive of 11 March 2026), UD annotations, the parses CC BY-NC 4.0 (Stanza), each text under its own license, noncommercial as a whole, 139 MB packed, 967 MB unpacked' },
+  { file: 'syntax_coptic.db.tar.gz', name: 'Coptic Syntax Parses', note: 'the parses CC BY-NC 4.0 (Stanza), each text under its own license, noncommercial as a whole, 40 MB packed, 351 MB unpacked' },
+  { file: 'passage_index_la.tar.gz', name: 'Latin Passage Windows', note: 'descriptions and vectors, the project\'s work, CC BY-NC 4.0, no text lines, 497 MB' },
+  { file: 'passage_index_grc.tar.gz', name: 'Greek Passage Windows', note: 'descriptions and vectors, CC BY-NC 4.0, 355 MB' },
+  { file: 'passage_index_en.tar.gz', name: 'English Passage Windows', note: 'descriptions and vectors, CC BY-NC 4.0, 62 MB' },
+  { file: 'passage_index_cop.tar.gz', name: 'Coptic Passage Windows', note: 'descriptions and vectors, CC BY-NC 4.0, made from the English translations, Sahidica left out, 26 MB' },
   { file: 'passage_index_he.tar.gz', name: 'Hebrew Passage Windows', note: 'CC BY-NC 4.0, 12 MB' },
   { file: 'window_texts.db.tar.gz', name: 'Window Texts', note: 'the text of the passage windows and the lines of each work, the works from Musisque Deoque, Corpus Thomisticum and augustinus.it left out, 487 MB packed, 2.5 GB unpacked, each work under its own license and non-commercial as a whole, without the Sahidica New Testament, the Arabic and Persian works and eleven Iqbal collections' },
   { file: 'ur_index.db.tar.gz', name: 'Urdu Search Index', note: 'CC BY-SA 4.0, 14 Urdu Wikisource collections, the four Iqbal collections left out, 12 MB packed, 64 MB unpacked' },
@@ -20,7 +20,7 @@ const DEVELOPER_FILES = [
   { file: 'event_dossiers.sqlite.tar.gz', name: 'Events Store', note: 'CC BY-SA 4.0, 1,485 events with passages, documents and scholarship references, the model working logs left out, 19 MB packed, 62 MB unpacked' },
   { file: 'coins.tar.gz', name: 'Coin Types', note: 'two files: 94,263 types under ODbL 1.0 and 11,913 Corpus Nummorum types under CC BY-NC-SA 3.0, non-commercial, no images, 11 MB packed' },
   { file: 'objects.sqlite.tar.gz', name: 'Museum Objects', note: 'CC0, with Chicago descriptions under CC BY 4.0, 1,353 records, image addresses only, 0.7 MB packed' },
-  { file: 'dictionaries.tar.gz', name: 'Synonym Dictionaries', note: 'CC BY 4.0 and CC BY-SA file by file, with the 13,943 accepted review pairs, without the Coptic WordNet and Hebrew files, 2 MB packed' },
+  { file: 'dictionaries.tar.gz', name: 'Synonym Dictionaries', note: 'file by file, CC BY-NC 4.0 for the project\'s V6 additions and the 13,943 accepted review pairs, CC BY-SA for the files made from the Perseus lexica (the V3 files among them) and the Berlin Coptic lexica, without the Coptic WordNet and Hebrew files, 2 MB packed' },
   { file: 'latin_lemma_tables.tar.gz', name: 'Latin Lemma Tables', note: 'CC BY-NC-SA 4.0, non-commercial, 111,739 forms with 76,391 corrections and their provenance, 1.4 MB packed' },
   { file: 'text_descriptions.tar.gz', name: 'Text Descriptions', note: 'CC BY-NC 4.0, written by language models, 1,901 works, Arabic and restricted works left out, 0.6 MB packed' },
   { file: 'citations_without_sentences.tar.gz', name: 'Citation Indexes', note: 'CC BY-NC 4.0, which article cites which passage (70,293 citations in 32,089 articles), without the article sentences, 4 MB packed' },
@@ -65,7 +65,7 @@ const DownloadsPage = () => {
   };
 
   const languages = [
-    { code: 'la', name: 'Latin', texts: '1,829', size: 'about 64 MB', embeddings: true },
+    { code: 'la', name: 'Latin', texts: '1,643', size: 'about 65 MB', embeddings: true },
     { code: 'grc', name: 'Greek', texts: '3,024', size: 'about 124 MB', embeddings: true },
     { code: 'en', name: 'English', texts: '164', size: 'about 6 MB', embeddings: false },
     { code: 'cop', name: 'Coptic', texts: '158, without the Sahidica New Testament', size: 'about 6 MB', embeddings: false },
@@ -131,7 +131,9 @@ const DownloadsPage = () => {
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Semantic Embeddings</h3>
           <p className="text-sm text-gray-600 mb-4">
             Pre-computed line embeddings for semantic search, made with SPhilBERTa for Latin and Greek.
-            One .npy array plus a .meta.json of line references per text.
+            One .npy array plus a .meta.json of line references per text. The vectors are the project's
+            computation and are released under CC BY-NC 4.0, noncommercial use with attribution. A LICENSE.txt
+            inside the ZIP says so.
           </p>
           <div className="space-y-3">
             {languages.filter(l => l.embeddings).map(lang => (
@@ -448,7 +450,9 @@ const DownloadsPage = () => {
           weight-optimization logs, and the scripts that reproduce them. Because the Sahidica New
           Testament is licensed for academic use only, its line text is replaced with verse
           references throughout; every result is reproducible with the freely obtainable Sahidica
-          text. See the README for the full inventory and licensing.
+          text. The gold sets and logs are released under CC BY 4.0, as published with the article, the one
+          exception to the CC BY-NC 4.0 terms of the project's other datasets. See the README for the full
+          inventory and licensing.
         </p>
         <ul className="space-y-2 text-sm">
           <li>
@@ -1027,8 +1031,13 @@ const DownloadsPage = () => {
         <p className="text-xs text-gray-500 mt-4">
           The window-text archive was withdrawn on 19 October 2026 because it held Sahidica New
           Testament windows, and it is offered again without them. Every archive in this list carries a
-          LICENSE.txt and a README.txt. The Latin lemma tables, the Corpus Nummorum coins and the window
-          texts are for non-commercial use only. The passage window archives are cut by language
+          LICENSE.txt and a README.txt (the seven that lacked them received theirs on 27 December 2026). The
+          project's own work in these files, the indexes, parses, descriptions and vectors, is released under
+          CC BY-NC 4.0, noncommercial use with attribution, and an archive that holds the lines of the texts
+          keeps each work's own terms as well. The Latin lemma tables, the Corpus Nummorum coins, the Hebrew
+          files and the window texts carry the noncommercial terms of their inputs. The Urdu index, the
+          People & Places store and the events store are CC BY-SA 4.0, because their inputs require
+          share-alike terms, and the museum objects are CC0. The passage window archives are cut by language
           because the languages differ in license. The download script reads DATA_MANIFEST.json and
           skips files already present. See the{' '}
           <a
@@ -1054,6 +1063,9 @@ const DownloadsPage = () => {
 
       <div className="bg-white rounded-lg shadow p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">For developers</h3>
+        <p className="text-sm text-gray-600 mb-3">
+          These files are part of the project's code and carry its license, the PolyForm Noncommercial License 1.0.0.
+        </p>
         <ul className="text-sm text-gray-600 space-y-1 list-disc pl-5">
           {DEVELOPER_TOOLS.map(t => (
             <li key={t.file}>
@@ -1082,9 +1094,12 @@ const DownloadsPage = () => {
         <p className="text-sm text-amber-800">
           Derived data carries its sources' terms, stated in license files inside the download: the
           Hebrew morphology tables (ETCBC/BHSA, CC BY-NC 4.0), the Koine Greek lemma table
-          (CC BY-NC-SA 4.0), the classical Greek lemma table (GLAUx, CC BY-SA 4.0) and the metrical
-          scansion data (MQDQ/Pede Certo, CC BY-NC-ND 4.0). Everything else Tesserae produces, the
-          indexes, descriptions and embeddings, is released for research and educational use.
+          (CC BY-NC-SA 4.0), the Latin lemma tables (Universal Dependencies treebanks, CC BY-NC-SA 4.0), the
+          classical Greek lemma table (GLAUx, CC BY-SA 4.0) and the metrical scansion data (MQDQ/Pede Certo,
+          CC BY-NC-ND 4.0). Everything else Tesserae produces, the indexes, parses, descriptions and vectors,
+          is released under CC BY-NC 4.0, noncommercial use with attribution. The one exception is the Coptic
+          text-reuse study data, which stays CC BY 4.0, as published with its article. Where a file carries the lines
+          of the texts, each work keeps its own terms as well.
         </p>
       </div>
     </div>
