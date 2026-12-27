@@ -1,6 +1,6 @@
 {
  "_description": "The CTS URN (the citation form of Perseus, Scaife and the Open Greek and Latin repositories) of each Latin and Greek work file, keyed by the whole-work file name; part files resolve to their work. \"source\" says how the entry was found: catalog (author and title matched in the Perseus / Open Greek and Latin inventories), url (the work's Perseus hopper page or credit row names the URN and its title agrees), manual (confirmed by reading the work's page) or none (a person looked and no CTS URN exists, so urn is null). scripts/corpus/cts_urns.py fills and checks it.",
- "_last_updated": "2026-12-04",
+ "_last_updated": "2026-12-26",
  "grc": {
   "abydenus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0116.tlg002.cllg-grc1.xml",
@@ -64,6 +64,11 @@
   "aelius_aristides.ars_rhetorica.tess": {
    "source": "url",
    "urn": "urn:cts:greekLit:tlg0284.tlg056"
+  },
+  "aelius_aristides.orationes.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (56 orations, tlg0284.tlg001 onward); recorded 2026-12-26 for coordination issue 16"
   },
   "aelius_dius.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2434.tlg003.cllg-grc1.xml",
@@ -161,6 +166,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0096.tlg015"
   },
+  "aesop.fabularum_collectio.tess": {
+   "urn": "urn:cts:greekLit:tlg0096.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Fabulae"
+  },
   "aethlius.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0686.tlg003.cllg-grc1.xml",
    "source": "catalog",
@@ -195,6 +205,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0687.tlg002.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0687.tlg002"
+  },
+  "agatharchides.ex_agatharchidis_de_maris_erythraeo_libri_excerpta.tess": {
+   "urn": "urn:cts:greekLit:tlg0067.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title De Rubro Mari, the excerpts of the work on the Erythraean Sea"
   },
   "agatharchides_historicus.fragmentum.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2192.tlg002.cllg-grc1.xml",
@@ -241,6 +256,21 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0400.tlg001"
   },
+  "alcaeus_of_mytilene.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0383.tlg001.cllg-grc1.xml and tlg0383.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0383.tlg001"
+  },
+  "alcaeus_of_mytilene.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0383.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0383.tlg003"
+  },
+  "alcidamas.de_sophistis.tess": {
+   "urn": "urn:cts:greekLit:tlg0610.perseus002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Peri Sophiston"
+  },
   "alcidamas.odysseus.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0610.tlg001"
@@ -249,6 +279,16 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0695.tlg003.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0695.tlg003"
+  },
+  "alcman.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0291.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0291.tlg001"
+  },
+  "alcman.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0291.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0291.tlg002"
   },
   "alexander.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0401.tlg001.cllg-grc1.xml",
@@ -403,6 +443,21 @@
   "anacharsis.epistulae.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0037.tlg001"
+  },
+  "anacreon.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0237.tlg001"
+  },
+  "anacreon.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0237.tlg002"
+  },
+  "anacreon.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0237.tlg003"
   },
   "anatolius.peri_dekados_kai_ton_entos_aytes_arithmon.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2577.tlg001.cllg-grc1.xml",
@@ -653,6 +708,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2322.tlg003"
   },
+  "anthologia_graeca.tess": {
+   "urn": "urn:cts:greekLit:tlg7000.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Greek Anthology"
+  },
   "anthologiae_graecae_appendix.epigrammata_dedicatoria.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg7052.tlg001.cllg-grc1.xml",
    "source": "catalog",
@@ -722,6 +782,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0410.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0410.tlg001"
+  },
+  "antiphon.speeches.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (six speeches, tlg0028.tlg001 to tlg006); recorded 2026-12-26 for coordination issue 16"
   },
   "antisthenes.aiax.tess": {
    "source": "catalog",
@@ -865,6 +930,11 @@
    "source": "url",
    "urn": "urn:cts:greekLit:tlg0551.tlg017"
   },
+  "appian.foreign_wars.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the separate books of the Roman History, tlg0551.tlg002 to tlg014); recorded 2026-12-26 for coordination issue 16"
+  },
   "araros.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0415.tlg001.cllg-grc1.xml",
    "source": "catalog",
@@ -904,6 +974,16 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1175.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1175.tlg001"
+  },
+  "archilochus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0232.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0232.tlg001"
+  },
+  "archilochus.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0232.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0232.tlg002"
   },
   "archimedes.ad_eratosthenem_methodus.tess": {
    "source": "catalog",
@@ -1294,6 +1374,11 @@
    "source": "url",
    "urn": "urn:cts:greekLit:tlg0086.tlg045"
   },
+  "aristoxenus.elementa_harmonica.tess": {
+   "urn": "urn:cts:greekLit:tlg0088.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Harmonika stoicheia"
+  },
   "aristoxenus_comicus.fragmentum.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0241.tlg003.cllg-grc1.xml",
    "source": "catalog",
@@ -1360,6 +1445,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4018.tlg001"
   },
+  "aspasius.in_ethica_nicomachea_paraphrasis.tess": {
+   "urn": "urn:cts:greekLit:tlg0615.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title In Ethica Nichomachea Commentaria, the one surviving work of Aspasius"
+  },
   "astrampsychus_magus.oracula.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2642.tlg002.cllg-grc1.xml",
    "source": "catalog",
@@ -1374,6 +1464,21 @@
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2035.tlg130"
+  },
+  "athanasius.contra_arianos_ii.tess": {
+   "urn": "urn:cts:greekLit:tlg2035.tlg131",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Oratio II contra Arianos"
+  },
+  "athanasius.contra_arianos_iii.tess": {
+   "urn": "urn:cts:greekLit:tlg2035.tlg132",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Oratio III contra Arianos"
+  },
+  "athanasius.contra_arianos_iv.tess": {
+   "urn": "urn:cts:greekLit:tlg2035.tlg117",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Oratio quarta contra Arianos [Sp.]"
   },
   "athanasius.de_incarnatione.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -1453,6 +1558,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1205.tlg002"
   },
+  "athenagoras.legatio.tess": {
+   "urn": "urn:cts:greekLit:tlg1205.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Legatio sive Supplicatio pro Christianis"
+  },
   "athenio.fragmentum.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0422.tlg001.cllg-grc1.xml",
    "source": "catalog",
@@ -1495,6 +1605,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0199.tlg001"
   },
+  "bacchylides.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0199.tlg011 and tlg0199.tlg013 to tlg0199.tlg022, ten collections in one file, so no single work URN",
+   "source": "none",
+   "urn": null
+  },
   "balagrus.fragmentum.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1211.tlg003.cllg-grc1.xml",
    "source": "catalog",
@@ -1504,6 +1619,11 @@
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1216.tlg001"
+  },
+  "basil_of_caesarea.de_legendis.tess": {
+   "urn": "urn:cts:greekLit:tlg2040.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title De legendis gentilium libris"
   },
   "basil_of_caesarea.epistulae.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -1555,6 +1675,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0036.tlg001"
   },
+  "bion_of_phlossa.epithalamium.tess": {
+   "urn": "urn:cts:greekLit:tlg0036.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Epithalamium Achillis et Deidameiae"
+  },
   "bion_of_phlossa.fragmenta.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0036.tlg003"
@@ -1591,9 +1716,19 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0533.tlg009"
   },
+  "callimachus.hymns.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (six hymns, tlg0533.tlg015 to tlg020); recorded 2026-12-26 for coordination issue 16"
+  },
   "callimachus.iambi.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0533.tlg007"
+  },
+  "callinus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0243.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0243.tlg001"
   },
   "callippus_comicus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0427.tlg001.cllg-grc1.xml",
@@ -1633,6 +1768,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1245.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1245.tlg001"
+  },
+  "cassius_dio.roman_history.tess": {
+   "urn": "urn:cts:greekLit:tlg0385.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Historia Romana"
   },
   "cebes.cebetis_tabula.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1247.tlg001.cllg-grc1.xml",
@@ -1769,6 +1909,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0432.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0432.tlg001"
+  },
+  "clement.exhortation.tess": {
+   "urn": "urn:cts:greekLit:tlg0555.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Protrepticus, the Exhortation to the Greeks of Clement of Alexandria"
   },
   "clement_of_alexandria.eclogae_propheticae.tess": {
    "source": "catalog",
@@ -1910,6 +2055,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg3074.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg3074.tlg001"
+  },
+  "corinna.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0294.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0294.tlg001"
   },
   "cornelius_alexander_polyhistor.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0697.tlg003.cllg-grc1.xml",
@@ -2162,6 +2312,16 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg027"
   },
+  "demosthenes.against_aphobus_2.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg028",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Against Aphobus II"
+  },
+  "demosthenes.against_aphobus_3.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg029",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Against Aphobus III"
+  },
   "demosthenes.against_aristocrates.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg023"
@@ -2171,14 +2331,29 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg025"
   },
+  "demosthenes.against_aristogiton_2.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg026",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Against Aristogeiton II"
+  },
   "demosthenes.against_boeotus_1.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg039"
   },
+  "demosthenes.against_boeotus_2.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg040",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Against Boeotus II"
+  },
   "demosthenes.against_callicles.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg055"
+  },
+  "demosthenes.against_callippus.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg052",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Apollodorus Against Callippus"
   },
   "demosthenes.against_conon.tess": {
    "source": "catalog",
@@ -2221,6 +2396,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg038"
   },
+  "demosthenes.against_neaera.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg059",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Theomnestus and Apollodorus Against Neaera"
+  },
   "demosthenes.against_nicostratus.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
@@ -2235,6 +2415,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg030"
   },
+  "demosthenes.against_onetor_31.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg031",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Against Onetor II, oration 31"
+  },
   "demosthenes.against_pantaenetus.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg037"
@@ -2247,6 +2432,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg034"
   },
+  "demosthenes.against_polycles.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg050",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Apollodorus Against Polycles"
+  },
   "demosthenes.against_spudias.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg041"
@@ -2256,6 +2446,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg045"
   },
+  "demosthenes.against_stephanus_2.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg046",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Against Stephanus II"
+  },
   "demosthenes.against_theocrines.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg058"
@@ -2263,6 +2458,11 @@
   "demosthenes.against_timocrates.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg024"
+  },
+  "demosthenes.against_timotheus.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg049",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Apollodorus Against Timotheus"
   },
   "demosthenes.against_zenothemis.tess": {
    "source": "catalog",
@@ -2310,6 +2510,11 @@
   "demosthenes.on_organization.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg013"
+  },
+  "demosthenes.on_the_accession_of_alexander.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg017",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title On the Treaty with Alexander, oration 17, the only speech on Alexander in the corpus; our title renders the same work"
   },
   "demosthenes.on_the_chersonese.tess": {
    "source": "catalog",
@@ -2361,6 +2566,11 @@
   "demosthenes.philippic_4.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0014.tlg010"
+  },
+  "demosthenes.reply_to_philip.tess": {
+   "urn": "urn:cts:greekLit:tlg0014.tlg011",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Answer to Philip's Letter"
   },
   "demosthenes_epicus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1308.tlg003.cllg-grc1.xml",
@@ -2456,6 +2666,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1318.tlg001"
   },
+  "diodorus_siculus.bibliotheca_historica.tess": {
+   "urn": "urn:cts:greekLit:tlg0060.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Historical Library"
+  },
   "diogenes.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2328.tlg003.cllg-grc1.xml",
    "source": "catalog",
@@ -2469,6 +2684,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1322.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1322.tlg001"
+  },
+  "diogenianus_of_heraclea.paroemiae.tess": {
+   "urn": "urn:cts:greekLit:tlg0097.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Paroemiae (epitome operis sub nomine Diogeniani)"
   },
   "dionysius_comicus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0445.tlg001.cllg-grc1.xml",
@@ -3666,6 +3886,16 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2255.tlg003"
   },
+  "gorgias_of_leontini.helenae_encomium.tess": {
+   "urn": "urn:cts:greekLit:tlg0593.1st1K001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Encomium of Helen"
+  },
+  "gorgias_of_leontini.palamedis_defensio.tess": {
+   "urn": "urn:cts:greekLit:tlg0593.1st1K002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Defense of Palamedes"
+  },
   "gorgon.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2357.tlg002.cllg-grc1.xml",
    "source": "catalog",
@@ -3675,6 +3905,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2022.tlg014.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2022.tlg014"
+  },
+  "gregory_of_nazianzus.christus_patiens.tess": {
+   "urn": "urn:cts:greekLit:tlg2022.tlg003",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Christus Patiens [Dub.]"
   },
   "gregory_of_nazianzus.funebris_in_laudem_caesarii_fratris_oratio.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2022.tlg005.cllg-grc1.xml",
@@ -3690,6 +3925,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2022.tlg058.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2022.tlg058"
+  },
+  "gregory_of_nazianzus.theological_orations.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (orations 27 to 31, tlg2022.tlg007 to tlg011); recorded 2026-12-26 for coordination issue 16"
   },
   "gregory_of_nyssa.de_oratione_dominica_orationes_v.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2017.tlg047.cllg-grc1.xml",
@@ -3844,6 +4084,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2426.tlg002"
   },
+  "hermas.pastor.tess": {
+   "urn": "urn:cts:greekLit:tlg1419.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title The Shepherd of Hermas"
+  },
   "hermesianax.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2532.tlg002.cllg-grc1.xml",
    "source": "catalog",
@@ -3858,6 +4103,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0252.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0252.tlg001"
+  },
+  "hermogenes.de_statibus.tess": {
+   "urn": "urn:cts:greekLit:tlg0592.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Peri staseon"
   },
   "hermogenes.progymnasmata_dub.tess": {
    "source": "catalog",
@@ -3923,9 +4173,19 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0559.tlg010"
   },
+  "herodas.mimiambi.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0650.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0650.tlg001"
+  },
   "herodian.ab_excessu_divi_marci.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0015.tlg001"
+  },
+  "herodianus.symposium.tess": {
+   "urn": "urn:cts:greekLit:tlg0087.tlg030",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Symposion of Aelius Herodianus"
   },
   "herodorus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1427.tlg003.cllg-grc1.xml",
@@ -3987,6 +4247,16 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg4332.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4332.tlg001"
+  },
+  "himerius.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg2051.tlg002.cllg-grc1.xml and tlg2051.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg2051.tlg002"
+  },
+  "himerius.orationes.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2051.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg2051.tlg001"
   },
   "hipparchus_astronomus.in_arati_et_eudoxi_phaenomena_commentariorum_libri_iii.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1431.tlg003.cllg-grc1.xml",
@@ -4274,6 +4544,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2115.tlg028"
   },
+  "hipponax.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0233.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0233.tlg001"
+  },
   "hippostratus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2391.tlg003.cllg-grc1.xml",
    "source": "catalog",
@@ -4289,6 +4564,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1386.tlg001"
   },
+  "homer.hymns.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the Homeric Hymns, one URN per hymn under tlg0013); recorded 2026-12-26 for coordination issue 16"
+  },
   "homer.iliad.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0012.tlg001"
@@ -4296,6 +4576,11 @@
   "homer.odyssey.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0012.tlg002"
+  },
+  "hyperides.speeches.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (six speeches, tlg0030.tlg001 to tlg006); recorded 2026-12-26 for coordination issue 16"
   },
   "hypermenes.fragmentum.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2277.tlg002.cllg-grc1.xml",
@@ -4311,6 +4596,16 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2023.tlg005.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2023.tlg005"
+  },
+  "ibycus.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0293.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0293.tlg001"
+  },
+  "ibycus.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0293.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0293.tlg002"
   },
   "idomeneus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1442.tlg004.cllg-grc1.xml",
@@ -4337,6 +4632,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1447.tlg005"
   },
+  "isaeus.speeches.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (twelve speeches, tlg0017.tlg001 to tlg012); recorded 2026-12-26 for coordination issue 16"
+  },
   "isidore_of_charax.mansiones_parthicae.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0070.tlg001"
@@ -4345,6 +4645,16 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1083.tlg002.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1083.tlg002"
+  },
+  "isocrates.letters.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the letters, one URN each under tlg0010); recorded 2026-12-26 for coordination issue 16"
+  },
+  "isocrates.speeches.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the speeches, one URN each under tlg0010); recorded 2026-12-26 for coordination issue 16"
   },
   "ister.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1450.tlg004.cllg-grc1.xml",
@@ -4521,20 +4831,70 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1213.tlg001"
   },
+  "julian.ad_atheniensis.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg005",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Letter to the Senate and the People of Athens"
+  },
+  "julian.ad_heraclium_cynicum.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg007",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title To the Cynic Heracleios"
+  },
+  "julian.ad_themistium.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg006",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Letter to Themistius the Philosopher"
+  },
   "julian.caesares.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2003.tlg010"
+  },
+  "julian.consolatio_de_discessu_salustii.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg004",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title A Consolation to Himself Upon the Departure of the Excellent Sallust"
+  },
+  "julian.contra_cynicos_ineruditos.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg009",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title To the Uneducated Cynics"
   },
   "julian.contra_galilaeos.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2003.tlg017"
   },
+  "julian.de_gestis_imperatoris.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg003",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title The Heroic Deeds of the Emperor Constantius, or on Kingship"
+  },
+  "julian.encomium_constantii.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Panegyric in Honor of the Emperor Constantius (oration 1)"
+  },
+  "julian.encomium_eusebiae.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Panegyric on the Empress Eusebia"
+  },
   "julian.epistulae.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2003.tlg013"
+  },
+  "julian.in_matrem_deorum.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg008",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Hymn to the Mother of the Gods"
+  },
+  "julian.in_regem_solem.tess": {
+   "urn": "urn:cts:greekLit:tlg2003.tlg011",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Hymn to King Helios Dedicated to Sallust"
   },
   "julian.misopogon.tess": {
    "source": "catalog",
@@ -4548,6 +4908,11 @@
   "justin_martyr.apologia_i.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0645.tlg001"
+  },
+  "justin_martyr.apologia_ii.tess": {
+   "urn": "urn:cts:greekLit:tlg0645.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Apologia secunda"
   },
   "justin_martyr.dialogus_cum_tryphone.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -4629,10 +4994,25 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4290.tlg001"
   },
+  "libanius.declamations.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the declamations, tlg2200.tlg00501 onward); recorded 2026-12-26 for coordination issue 16"
+  },
+  "libanius.orations.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the orations, tlg2200.tlg00401 onward); recorded 2026-12-26 for coordination issue 16"
+  },
   "lobo.epigrammata_in_poetas_ante_alexandrinorum_aetatem_condita.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2630.tlg002.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2630.tlg002"
+  },
+  "longinus.de_sublimitate.tess": {
+   "note": "Perseus catalog record urn:cts:greekLit:tlg0560.tlg001 (On the Sublime)",
+   "source": "manual",
+   "urn": "urn:cts:greekLit:tlg0560.tlg001"
   },
   "longus.daphnis_et_chloe.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -4893,6 +5273,11 @@
    "source": "url",
    "urn": "urn:cts:greekLit:tlg0062.tlg070"
   },
+  "lucian.somnium.tess": {
+   "urn": "urn:cts:greekLit:tlg0062.tlg029",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Somnium sive vita Luciani"
+  },
   "lucian.symposium.tess": {
    "source": "url",
    "urn": "urn:cts:greekLit:tlg0062.tlg015"
@@ -4963,6 +5348,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0540.tlg036.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0540.tlg036"
+  },
+  "lysias.speeches.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (34 speeches, tlg0540.tlg001 onward); recorded 2026-12-26 for coordination issue 16"
   },
   "lysippus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0472.tlg001.cllg-grc1.xml",
@@ -5242,6 +5632,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4034.tlg002"
   },
+  "mimnermus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0255.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0255.tlg001"
+  },
   "minucianus_junior.peri_epicheirematon.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2903.tlg001.cllg-grc1.xml",
    "source": "catalog",
@@ -5276,6 +5671,32 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1771.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1771.tlg001"
+  },
+  "moschus.epitaphius_bionis.tess": {
+   "note": "Perseus catalog record urn:cts:greekLit:tlg0035.tlg003 (titled Epitaphius Bios there)",
+   "source": "manual",
+   "urn": "urn:cts:greekLit:tlg0035.tlg003"
+  },
+  "moschus.eros_drapeta.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg001"
+  },
+  "moschus.europa.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg002"
+  },
+  "moschus.fragmenta.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg005"
+  },
+  "moschus.megara.tess": {
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0035.tlg004"
+  },
+  "musaeus.hero_et_leander.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg4082.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg4082.tlg001"
   },
   "musonius_rufus.epistulae_spuriae.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0628.tlg003.cllg-grc1.xml",
@@ -5452,25 +5873,140 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2045.tlg002"
   },
+  "novum_testamentum.actus_apostolorum.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg005",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Acts of the Apostles"
+  },
+  "novum_testamentum.ad_colossenses.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg012",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Colossians"
+  },
+  "novum_testamentum.ad_corinthios_i.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg007",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 1 Corinthians"
+  },
+  "novum_testamentum.ad_corinthios_ii.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg008",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 2 Corinthians"
+  },
+  "novum_testamentum.ad_ephesios.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg010",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Ephesians"
+  },
+  "novum_testamentum.ad_galatas.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg009",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Galatians"
+  },
+  "novum_testamentum.ad_hebraeos.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg019",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Hebrews"
+  },
   "novum_testamentum.ad_philemonem.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0031.tlg018"
+  },
+  "novum_testamentum.ad_philippenses.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg011",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Philippians"
   },
   "novum_testamentum.ad_romanos.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0031.tlg006"
   },
+  "novum_testamentum.ad_thessalonicenses_i.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg013",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 1 Thessalonians"
+  },
+  "novum_testamentum.ad_thessalonicenses_ii.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg014",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 2 Thessalonians"
+  },
+  "novum_testamentum.ad_timotheum_i.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg015",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 1 Timothy"
+  },
+  "novum_testamentum.ad_timotheum_ii.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg016",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 2 Timothy"
+  },
+  "novum_testamentum.ad_titum.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg017",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Titus"
+  },
   "novum_testamentum.apocalypsis.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0031.tlg027"
   },
+  "novum_testamentum.iacobi.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg020",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title James"
+  },
+  "novum_testamentum.ioannes.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg004",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Gospel of John"
+  },
+  "novum_testamentum.ioannis_i.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg023",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 1 John"
+  },
+  "novum_testamentum.ioannis_ii.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg024",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 2 John"
+  },
+  "novum_testamentum.ioannis_iii.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg025",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 3 John"
+  },
   "novum_testamentum.iudae.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0031.tlg026"
+  },
+  "novum_testamentum.lucas.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg003",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Gospel of Luke"
+  },
+  "novum_testamentum.marcus.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Gospel of Mark"
+  },
+  "novum_testamentum.matthaeus.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Gospel of Matthew"
+  },
+  "novum_testamentum.petri_i.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg021",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 1 Peter"
+  },
+  "novum_testamentum.petri_ii.tess": {
+   "urn": "urn:cts:greekLit:tlg0031.tlg022",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 2 Peter"
   },
   "nymphis.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1544.tlg003.cllg-grc1.xml",
@@ -6104,6 +6640,16 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg1609.tlg001"
   },
+  "pindar.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0033.tlg005.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0033.tlg005"
+  },
+  "pindar.odes.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the four books of odes, tlg0033.tlg001 to tlg004); recorded 2026-12-26 for coordination issue 16"
+  },
   "pittacus.fragmentum.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0631.tlg001.cllg-grc1.xml",
    "source": "catalog",
@@ -6180,6 +6726,11 @@
   "plato.laches.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0059.tlg019"
+  },
+  "plato.leges.tess": {
+   "urn": "urn:cts:greekLit:tlg0059.tlg034",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Laws"
   },
   "plato.lovers.tess": {
    "source": "catalog",
@@ -6376,6 +6927,11 @@
   "plutarch.camillus.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0007.tlg011"
+  },
+  "plutarch.cato_minor.tess": {
+   "urn": "urn:cts:greekLit:tlg0007.tlg050",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Cato the Younger"
   },
   "plutarch.cicero.tess": {
    "source": "catalog",
@@ -6645,6 +7201,11 @@
   "plutarch.dion.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0007.tlg060"
+  },
+  "plutarch.epitome_argumenti_stoicos.tess": {
+   "urn": "urn:cts:greekLit:tlg0007.tlg137",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Compendium argumenti Stoicos absurdiora poetis dicere"
   },
   "plutarch.epitome_libri_de_animae_procreatione.tess": {
    "source": "url",
@@ -6970,6 +7531,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4036.tlg006"
   },
+  "procopius.wars.tess": {
+   "urn": "urn:cts:greekLit:tlg4029.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title De Bellis"
+  },
   "procopius_rhetor.horologium.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2598.tlg010.cllg-grc1.xml",
    "source": "catalog",
@@ -7129,6 +7695,11 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2233.tlg001.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2233.tlg001"
+  },
+  "pseudoscymnus.scymni_chii_ut_fertur_periegesis.tess": {
+   "urn": "urn:cts:greekLit:tlg0068.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Ad Nicomedem regem, the Periegesis of Pseudo-Scymnus"
   },
   "pseudosymeon.chronographia.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg3182.tlg001.cllg-grc1.xml",
@@ -7366,6 +7937,11 @@
    "source": "url",
    "urn": "urn:cts:greekLit:tlg0065.tlg001"
   },
+  "semonides.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0260.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0260.tlg001"
+  },
   "semus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1663.tlg003.cllg-grc1.xml",
    "source": "catalog",
@@ -7388,9 +7964,34 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg037"
   },
+  "septuaginta.arithmoi.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg004",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Numbers"
+  },
   "septuaginta.baruch.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg050"
+  },
+  "septuaginta.basileion_a.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg011",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Regnorum I (Samuelis I)"
+  },
+  "septuaginta.basileion_b.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg012",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Regnorum II (Samuelis II)"
+  },
+  "septuaginta.basileion_d.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg014",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Regnorum IV (Regum II)"
+  },
+  "septuaginta.basileion_g.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg013",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Regnorum III (Regum I)"
   },
   "septuaginta.bel_et_draco_theodotionis.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -7418,9 +8019,24 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg005"
   },
+  "septuaginta.ecclesiasticus.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg034",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Ecclesiasticus sive Siracides"
+  },
   "septuaginta.epistula_jeremiae.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg052"
+  },
+  "septuaginta.esdras_a.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg017",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Esdras i (liber apocryphus)"
+  },
+  "septuaginta.esdras_b.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg018",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title 2 Ezra, the inventory title of Esdras B"
   },
   "septuaginta.esther.tess": {
    "source": "catalog",
@@ -7470,9 +8086,29 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg020"
   },
+  "septuaginta.kritai.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg008",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Judices (Cod. Alexandrinus), the only Judges entry in the inventory"
+  },
   "septuaginta.levitikon.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg003"
+  },
+  "septuaginta.machabaeorum_b.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg024",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Machabaeorum ii"
+  },
+  "septuaginta.machabaeorum_d.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg026",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Machabaeorum iv"
+  },
+  "septuaginta.machabaeorum_g.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg025",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Machabaeorum iii"
   },
   "septuaginta.machabaeorum_i.tess": {
    "source": "catalog",
@@ -7497,6 +8133,11 @@
   "septuaginta.osee.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg036"
+  },
+  "septuaginta.paralipomenon_b.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg016",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Paralipomenon II sive Chronicon II"
   },
   "septuaginta.paralipomenon_i_sive_chronicon_i.tess": {
    "source": "catalog",
@@ -7538,6 +8179,11 @@
   "septuaginta.threni_seu_lamentationes.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0527.tlg051"
+  },
+  "septuaginta.tobias.tess": {
+   "urn": "urn:cts:greekLit:tlg0527.tlg021",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Tobias (Cod. Vaticanus + Cod. Alexandrinus)"
   },
   "septuaginta.zacharias.tess": {
    "source": "catalog",
@@ -7591,6 +8237,16 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2600.tlg002"
   },
+  "simonides.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0261.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0261.tlg001"
+  },
+  "simonides.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0261.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0261.tlg002"
+  },
   "simplicius.commentarius_in_epicteti_enchiridion.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg4013.tlg006.cllg-grc1.xml",
    "source": "catalog",
@@ -7640,6 +8296,11 @@
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2057.tlg002"
+  },
+  "solon.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0263.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0263.tlg001"
   },
   "sopater.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1682.tlg001.cllg-grc1.xml",
@@ -7789,6 +8450,16 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg9019.tlg001"
   },
+  "stesichorus.fragmenta_lyrica.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0292.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0292.tlg001"
+  },
+  "stesichorus.fragmenta_supplementum.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0292.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0292.tlg002"
+  },
   "stesiclides.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2171.tlg002.cllg-grc1.xml",
    "source": "catalog",
@@ -7802,6 +8473,11 @@
   "strabo.geography.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0099.tlg001"
+  },
+  "strabo.strabonis_geographiae_chrestomathia_geographia_sel.tess": {
+   "urn": "urn:cts:greekLit:tlg0099.tlg004",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Geographiae Chrestomathia"
   },
   "straton.fragmentum.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0507.tlg001.cllg-grc1.xml",
@@ -7972,6 +8648,16 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0055.tlg001"
   },
+  "theocritus.epigrams.tess": {
+   "urn": "urn:cts:greekLit:tlg0005.tlg002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Epigrammata"
+  },
+  "theocritus.idylls.tess": {
+   "urn": "urn:cts:greekLit:tlg0005.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Eidyllia"
+  },
   "theodoret.historia_ecclesiastica.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4089.tlg003"
@@ -8035,6 +8721,16 @@
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2367.tlg002.cllg-grc1.xml",
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2367.tlg002"
+  },
+  "theognis_of_megara.elegiae.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0002.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0002.tlg001"
+  },
+  "theognis_of_megara.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0002.tlg002.cllg-grc1.xml and tlg0002.tlg003.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0002.tlg002"
   },
   "theon_grammaticus.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg1838.tlg002.cllg-grc1.xml",
@@ -8226,6 +8922,11 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0609.tlg002"
   },
+  "tyrtaeus.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0266.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0266.tlg001"
+  },
   "uranius.fragmenta.tess": {
    "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2461.tlg003.cllg-grc1.xml",
    "source": "catalog",
@@ -8311,6 +9012,16 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2306.tlg003"
   },
+  "xenophanes.fragmenta.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg001.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0267.tlg001"
+  },
+  "xenophanes.fragmenta_silli.tess": {
+   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg002.cllg-grc1.xml",
+   "source": "catalog",
+   "urn": "urn:cts:greekLit:tlg0267.tlg002"
+  },
   "xenophon.anabasis.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg0032.tlg006"
@@ -8328,201 +9039,115 @@
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg2364.tlg003"
   },
+  "zenobius_sophista.epitome_proverbiorum.tess": {
+   "urn": "urn:cts:greekLit:tlg0098.tlg001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Epitome collectionum Lucilli Tarrhaei et Didymi, the epitome of Zenobius"
+  },
   "zosimus.historia_nova.tess": {
    "source": "catalog",
    "urn": "urn:cts:greekLit:tlg4084.tlg001"
-  },
-  "archilochus.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0232.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0232.tlg001"
-  },
-  "archilochus.fragmenta_lyrica.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0232.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0232.tlg002"
-  },
-  "hipponax.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0233.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0233.tlg001"
-  },
-  "alcaeus_of_mytilene.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0383.tlg001.cllg-grc1.xml and tlg0383.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0383.tlg001"
-  },
-  "alcaeus_of_mytilene.fragmenta_supplementum.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0383.tlg003.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0383.tlg003"
-  },
-  "alcman.fragmenta_lyrica.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0291.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0291.tlg001"
-  },
-  "alcman.fragmenta_supplementum.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0291.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0291.tlg002"
-  },
-  "anacreon.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0237.tlg001"
-  },
-  "anacreon.fragmenta_lyrica.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0237.tlg002"
-  },
-  "anacreon.fragmenta_supplementum.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0237.tlg003.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0237.tlg003"
-  },
-  "bacchylides.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0199.tlg011 and tlg0199.tlg013 to tlg0199.tlg022, ten collections in one file, so no single work URN",
-   "source": "none",
-   "urn": null
-  },
-  "callinus.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0243.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0243.tlg001"
-  },
-  "corinna.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0294.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0294.tlg001"
-  },
-  "herodas.mimiambi.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0650.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0650.tlg001"
-  },
-  "himerius.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg2051.tlg002.cllg-grc1.xml and tlg2051.tlg003.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg2051.tlg002"
-  },
-  "himerius.orationes.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg2051.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg2051.tlg001"
-  },
-  "ibycus.fragmenta_lyrica.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0293.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0293.tlg001"
-  },
-  "ibycus.fragmenta_supplementum.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0293.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0293.tlg002"
-  },
-  "longinus.de_sublimitate.tess": {
-   "note": "Perseus catalog record urn:cts:greekLit:tlg0560.tlg001 (On the Sublime)",
-   "source": "manual",
-   "urn": "urn:cts:greekLit:tlg0560.tlg001"
-  },
-  "mimnermus.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0255.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0255.tlg001"
-  },
-  "moschus.epitaphius_bionis.tess": {
-   "note": "Perseus catalog record urn:cts:greekLit:tlg0035.tlg003 (titled Epitaphius Bios there)",
-   "source": "manual",
-   "urn": "urn:cts:greekLit:tlg0035.tlg003"
-  },
-  "moschus.eros_drapeta.tess": {
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0035.tlg001"
-  },
-  "moschus.europa.tess": {
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0035.tlg002"
-  },
-  "moschus.fragmenta.tess": {
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0035.tlg005"
-  },
-  "moschus.megara.tess": {
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0035.tlg004"
-  },
-  "musaeus.hero_et_leander.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg4082.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg4082.tlg001"
-  },
-  "pindar.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0033.tlg005.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0033.tlg005"
-  },
-  "semonides.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0260.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0260.tlg001"
-  },
-  "simonides.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0261.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0261.tlg001"
-  },
-  "simonides.fragmenta_lyrica.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0261.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0261.tlg002"
-  },
-  "solon.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0263.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0263.tlg001"
-  },
-  "stesichorus.fragmenta_lyrica.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0292.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0292.tlg001"
-  },
-  "stesichorus.fragmenta_supplementum.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0292.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0292.tlg002"
-  },
-  "theognis_of_megara.elegiae.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0002.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0002.tlg001"
-  },
-  "theognis_of_megara.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) files tlg0002.tlg002.cllg-grc1.xml and tlg0002.tlg003.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0002.tlg002"
-  },
-  "tyrtaeus.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0266.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0266.tlg001"
-  },
-  "xenophanes.fragmenta.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg001.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0267.tlg001"
-  },
-  "xenophanes.fragmenta_silli.tess": {
-   "note": "CLLG Freed Corpus (TLG CD-ROM E) file tlg0267.tlg002.cllg-grc1.xml",
-   "source": "catalog",
-   "urn": "urn:cts:greekLit:tlg0267.tlg002"
   }
  },
  "la": {
+  "abelard.epistolae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "abelard.historia_calamitatum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "adamnan.de_locis_santis.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0007.stoa002"
+  },
+  "aelius_donatus.ars_maior.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000156"
+  },
+  "aelius_donatus.ars_minor.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000157"
+  },
+  "aelius_donatus.epistula_ad_munatium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000151"
+  },
+  "aelius_donatus.excerpta_de_comoedia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000150"
+  },
+  "aelius_donatus.praefatio_commenti_in_vergili_eclogas.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000153"
+  },
+  "aelius_donatus.vita_terentii.tess": {
+   "urn": "urn:cts:latinLit:stoa0110.stoa010",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0110.stoa010 (Vita Terenti, in Wessner's edition of the Terence commentary); digilibLT prints the life in Rostagni's edition; text from digilibLT DLT000154"
+  },
+  "aelius_donatus.vita_vergilii.tess": {
+   "urn": "urn:cts:latinLit:stoa0110a.stoa002",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0110a.stoa002 (Vergilii Vita Donatiana, in Vitae Vergilianae); the catalog files it under Tiberius Claudius Donatus, digilibLT under Aelius Donatus; text from digilibLT DLT000155"
+  },
+  "aethelwulf.carmen_de_abbatibus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "agius_of_corvey.epicedium_hathumodae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "agius_of_corvey.versus_computistici.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "agnellus_ravennatis.liber_pontificalis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "aimoin_of_saint_germain.carmen_de_translatione_vincentii.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "alan_de_insulis.anticlaudianus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "alan_de_insulis.de_planctu_naturae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "alcuin.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "alcuin.carmina_rhytmica.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "amalarius.versus_marini.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "ambrose.apologia_altera_prophetae_david.tess": {
    "source": "catalog",
@@ -8592,9 +9217,34 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0022.stoa052"
   },
+  "ambrosiaster.pseudo_augustini_quaestiones_veteris_et.tess": {
+   "urn": "urn:cts:latinLit:stoa0022a.stoa001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Pseudo-Augustini Quaestiones Veteris et Novi Testamenti CXXVII; our file name truncates the title"
+  },
   "ammianus.rerum_gestarum.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0023.stoa001"
+  },
+  "angilbert_carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "angilbert_versus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "angilbertus_miles.versus_de_fontaneto.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymi.planctus_de_obitu_Karoli.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "anonymous.breviarius_de_hierosolyma.tess": {
    "source": "catalog",
@@ -8612,6 +9262,131 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0028e.stoa001"
   },
+  "anonymus.carmen_ad_agobardum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_ad_ludovicum_pium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_aquilegia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_compoti_ratione.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_conversione_saxonum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_exordio_francorum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_nynia_episcopo.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_pippino.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_temporum_ratione.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmen_de_timone_comite.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmina_augiensia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmina_bibliothecarum_et_psalteriorum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmina_cenomanensia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmina_de_ludovico_ii.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.carmina_libris_saec_viii_adiecta.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.corneli_translationes.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.hymnus_nynie_episcopi.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.karolus_magnus_et_leo_papa.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.laudes_mediolanensis_civitatis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.laudes_veronensis_civitatis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.tituli_metrici_saeculi_viii.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.translatio_sancti_mercurii.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.translatio_xii_martyrum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.versus_ad_ebonem_remensem.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "anonymus.versus_de_eversione_monasterii_glonnensis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "apuleius.apologia.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1212.phi001"
@@ -8624,10 +9399,50 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1212.phi002"
   },
+  "aquinas.hymni.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "aquinas.summa_theologiae_1.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "aquinas.summa_theologiae_2.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "aquinas.summa_theologiae_3.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "aquinas.summa_theologiae_4.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "aristotle.economics_book_3.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "arnobius.adversus_nationes.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0034.stoa001"
+  },
+  "audradus_modicus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "audradus_modicus.de_sancta_trinitate.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "augustine.adnotationes_in_iob.tess": {
    "source": "catalog",
@@ -8652,6 +9467,11 @@
   "augustine.contra_adimantum.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0040.stoa017"
+  },
+  "augustine.contra_cresconium_grammaticum_et_donatistam.tess": {
+   "urn": "urn:cts:latinLit:stoa0040.stoa019",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Contra Cresconium"
   },
   "augustine.contra_duas_epistulas_pelagianorum.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -8849,6 +9669,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0040.stoa070a"
   },
+  "augustine.liber_de_divinis_scripturis_sive_speculu.tess": {
+   "urn": "urn:cts:latinLit:stoa0040.stoa080a",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Liber de Divinis Scripturis sive Speculum quod fertur S. Augustini; our file name truncates the title"
+  },
   "augustine.liber_de_unico_baptismo.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0040.stoa063"
@@ -8910,6 +9735,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0045.stoa007"
   },
+  "ausonius.ephemeris_id_est_totius_diei_negotium.tess": {
+   "urn": "urn:cts:latinLit:stoa0045.stoa008",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Ephemeris"
+  },
   "ausonius.epicedion_in_patrem.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0045.stoa009"
@@ -8923,6 +9753,11 @@
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0045.stoa011"
+  },
+  "ausonius.epitaphia_heroum_qui_bello_troico_interfuerunt.tess": {
+   "urn": "urn:cts:latinLit:stoa0045.stoa012",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Epitaphia"
   },
   "ausonius.gratiarum_actio.tess": {
    "source": "catalog",
@@ -8974,9 +9809,34 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0045.stoa027"
   },
+  "bede.historiam_ecclesiasticam_gentis_anglorum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "bede_the_venerable.de_locis_santis.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0054.stoa001a"
+  },
+  "bernard_silvestris.cosmographia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "bernowinus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "bertharius_of_monte_cassino.carmen_de_sancto_benedicto.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "bertharius_of_monte_cassino.carmen_de_sancto_benedicto_interpolatum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "boethius.commentaria_in_porphyrium_a_se_translatu.tess": {
    "source": "url",
@@ -8998,6 +9858,16 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0058.stoa003"
   },
+  "boethius.quomodo_trinitas.tess": {
+   "urn": "urn:cts:latinLit:stoa0058.stoa025",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Quomodo Trinitas Unus Deus Ac Non Tres Dii (De Trinitate)"
+  },
+  "boethius.utrum_pater.tess": {
+   "urn": "urn:cts:latinLit:stoa0058.stoa028",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Utrum Pater Et Filius Ac Spiritus Sanctus De Divinitate Substantialiter Praedicentur"
+  },
   "caesar.de_bello_civili.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
@@ -9011,6 +9881,36 @@
   "caesar_augustus.res_gestae_divi_augusti.tess": {
    "source": "url",
    "urn": "urn:cts:latinLit:phi1221.phi007"
+  },
+  "caesar_pseudo.de_bello_africo.tess": {
+   "urn": "urn:cts:latinLit:phi0426.phi001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title De Bello Africo (inventory group phi0426)"
+  },
+  "caesar_pseudo.de_bello_alexandrino.tess": {
+   "urn": "urn:cts:latinLit:phi0428.phi001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title De Bello Alexandrino (inventory group phi0428, Pseudo-Caesar)"
+  },
+  "caesar_pseudo.de_bello_hispaniensi.tess": {
+   "urn": "urn:cts:latinLit:phi0430.phi001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title De Bello Hispaniensi (inventory group phi0430, Pseudo-Caesar)"
+  },
+  "candidus_of_fulda.epitaphia_aegili.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "candidus_of_fulda.vita_aegili.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "carmina_burana.carmina_burana.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum.tess": {
    "source": "catalog",
@@ -9153,6 +10053,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0474.phi059"
   },
+  "cicero.letters_to_quintus.tess": {
+   "urn": "urn:cts:latinLit:phi0474.phi058",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Letters to his brother Quintus"
+  },
   "cicero.lucullus.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0474.phi046"
@@ -9181,6 +10086,11 @@
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0474.phi016"
+  },
+  "cicero.pro_balbo.tess": {
+   "urn": "urn:cts:latinLit:phi0474.phi026",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Pro L. Cornelio Balbo"
   },
   "cicero.pro_c_rabirio_perduellionis_reo.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -9278,6 +10188,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0474.phi049"
   },
+  "claudian.carmina_minora.tess": {
+   "urn": "urn:cts:latinLit:stoa0089.stoa001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Carminum minorum corpusculum"
+  },
   "claudian.de_bello_gildonico.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0089.stoa002"
@@ -9297,6 +10212,11 @@
   "claudian.epithalamium_de_nuptiis_honorii_augusti.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0089.stoa006"
+  },
+  "claudian.in_consulatum_olybrii_et_probini.tess": {
+   "urn": "urn:cts:latinLit:stoa0089.stoa014",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Panegyricus dictus Probino et Olybrio consulibus"
   },
   "claudian.in_eutropium.tess": {
    "source": "catalog",
@@ -9348,6 +10268,11 @@
   "commodianus.instructiones.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0096.stoa003"
+  },
+  "couplet_et_alii.confucius_sinarum_philosophus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "curtius_rufus.historiae_alexandri_magni.tess": {
    "source": "url",
@@ -9423,13 +10348,73 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0104a.stoa013"
   },
+  "cyprian_pseudo.ad_senatorem_ex_christiana_religione_ad_idolorum_servitutem_conversum.tess": {
+   "urn": "urn:cts:latinLit:stoa0104p.stoa021",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title (Cypriani) Ad Quendam Senatorem"
+  },
+  "cyprian_pseudo.orationes.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (two orations, stoa0104p.stoa019 and stoa015); recorded 2026-12-26 for coordination issue 16"
+  },
   "cyprian_saint.de_exhortatione_martyrii.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0104a.stoa005"
   },
+  "cyprianus_cordubensis.cypriani_et_samsonis_carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "cyprianus_gallus.heptateuchos.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0104c.stoa001"
+  },
+  "dante.divina_comedia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "dares_phrygius.de_excidio_troiae.tess": {
+   "urn": "urn:cts:latinLit:stoa0107.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0107.stoa001 (De excidio Troiae historia); the work is not in canonical-latinLit; text from digilibLT DLT000115"
+  },
+  "descartes.meditations.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "dhuoda.rhythmy_ex_manuali_dhuodanae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "dictys_cretensis.ephemeris_belli_troiani.tess": {
+   "urn": "urn:cts:latinLit:stoa0108a.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0108a.stoa001 (Ephemeridos belli troiani libri); the work is not in canonical-latinLit; text from digilibLT DLT000144"
+  },
+  "dicuil.versus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "eberhard_the_german.laborintus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "einhardus.rythmus_de_passione_marcellini_et_petri.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "engelmodus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "ennodius.carmina.tess": {
    "source": "catalog",
@@ -9438,6 +10423,46 @@
   "ennodius.epistulae.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0114a.stoa008"
+  },
+  "eobanus.iliad.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "erasmus.colloquia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "erasmus.moriae_encomium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "erchempert.martyrologium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "ermenricus_elwagensis.epistola_ad_grimaldum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "ermoldus_nigellus.carmen_in_honorem_Ludowici_Pii.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "ermoldus_nigellus.carmen_in_laudem_pippini_regis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "ermoldus_nigellus.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "eucherius_of_lyon.de_laude_heremi.tess": {
    "source": "catalog",
@@ -9463,9 +10488,19 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0119.stoa001"
   },
+  "evagrius_monachus.altercatio_legis_inter_simonem_iudaeum_e.tess": {
+   "urn": "urn:cts:latinLit:stoa0120c.stoa001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Altercatio legis inter Simonem Iudaeum et Theophilum Christianum; our file name truncates the title"
+  },
   "evodius.de_fide_contra_manicheos.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0120d.stoa001"
+  },
+  "fardulfus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "faustus_of_riez.de_gratia_libri_duo.tess": {
    "source": "catalog",
@@ -9492,9 +10527,104 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1242.phi001"
   },
+  "florus_of_lyon.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "florus_of_lyon.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "fulcher_of_chartres.historia_hierosolymitana.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "fulgentius.de_aetatibus_mundi.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa001 (De aetatibus mundi et hominis); text from digilibLT DLT000224"
+  },
+  "fulgentius.expositio_sermonum_antiquorum.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa002",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa002 (Expositio sermonum antiquorum); text from digilibLT DLT000225"
+  },
+  "fulgentius.expositio_virgilianae_continentiae.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa003",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa003 (Expositio Virgilianae); text from digilibLT DLT000226"
+  },
+  "fulgentius.mythologiae.tess": {
+   "urn": "urn:cts:latinLit:stoa0128.stoa004",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa004 (Mitologiae); text from digilibLT DLT000227"
+  },
   "gellius.attic_nights.tess": {
    "source": "url",
    "urn": "urn:cts:latinLit:phi1254.phi001"
+  },
+  "geoffrey_of_monmouth.historia_regum_britanniae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "geoffrey_of_vinsauf.documentum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "geoffrey_of_vinsauf.poetria_nova.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "gerwardus.versus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "gesta_romanorum.gesta_romanorum_oesterley.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "giovanni_aurelio_augurelli.chrysopoeia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "giraldus_floriacensis.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "glass.washingtonii_vita.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "godescalcus_saxus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "godescalcus_saxus.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hibernicus_exul.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hilary_of_poitiers.fragmenta_historica.tess": {
+   "urn": "urn:cts:latinLit:stoa0149b.stoa002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Collectanea Antiariana Parisina, the work the older editions print as Fragmenta historica"
   },
   "hilary_of_poitiers.fragmenta_minora.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -9546,6 +10676,61 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0149b.stoa008"
   },
+  "hildebert_of_lavardin.carmen_in_libros_regum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.carmina_minora.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.carminum_supplementum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.de_machabaeis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.de_mysterio_missae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.de_operibus_sex_dierum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.de_ordine_mundi.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.de_querimonia_et_conflictu_carnis_et_spiritus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.in_primum_caput_ecclesiastes.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hildebert_of_lavardin.vita_mariae_aegyptiacae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hincmar.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "horace.ars_poetica.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0893.phi006"
@@ -9558,6 +10743,11 @@
    "source": "url",
    "urn": "urn:cts:latinLit:phi0893.phi005"
   },
+  "horace.epodes.tess": {
+   "urn": "urn:cts:latinLit:phi0893.phi003",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Epodi"
+  },
   "horace.odes.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0893.phi001"
@@ -9565,6 +10755,31 @@
   "horace.satires.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0893.phi004"
+  },
+  "hrabanus.carmen_evangeliorum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hrabanus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hrabanus.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hrabanus.de_imagine_caesaris.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "hrabanus.laudes_crucis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "iulius_firmicus_maternus.liber_de_errore_profanorum_religionum.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -9580,6 +10795,26 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0162.stoa024"
   },
+  "jerome.vulgate.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (the books of the Bible, none of them in the inventory under Jerome); recorded 2026-12-26 for coordination issue 16"
+  },
+  "johannes_hanville.architrenius.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "johannes_hymonides.versiculi_de_cena_cypriani.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "john_cassian.conlationes.tess": {
+   "urn": "urn:cts:latinLit:stoa0076c.stoa001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Conlationes Patrum (Collationibus)"
+  },
   "john_cassian.de_incarnatione_domini_contra_nestorum.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
@@ -9590,9 +10825,24 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0076c.stoa002"
   },
+  "john_scotus_eriugena.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "john_scotus_eriugena.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "juvenal.satires.tess": {
    "source": "url",
    "urn": "urn:cts:latinLit:phi1276.phi001"
+  },
+  "juvencus.historia_evangelica.tess": {
+   "urn": "urn:cts:latinLit:stoa0169a.stoa002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Evangeliorum libri quattuor, the poem our file calls Historia evangelica"
   },
   "lactantius.carmen_de_passione_domini.tess": {
    "source": "catalog",
@@ -9626,6 +10876,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0171.stoa010"
   },
+  "lios_monocus.libellus_sacerdotalis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "livy.ab_urbe_condita.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0914.phi001"
@@ -9658,6 +10913,21 @@
   "lucretius.de_rerum_natura.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0550.phi001"
+  },
+  "lupus_servatus.versus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "maffeo_veggio.aeneid.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "maffeo_veggio.supplementum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "magnus_felix_ennodius.benedictio_cerei_i.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -9713,14 +10983,94 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0114a.stoa015"
   },
+  "marbodus_redonensis.certamina_septem_fratrum_machabaeorum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "martial.epigrams.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1294.phi002"
   },
+  "martianus_capella.de_nuptiis_philologiae_et_mercurii.tess": {
+   "urn": "urn:cts:latinLit:stoa0192a.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0192a.stoa001 (De Nuptiis Philologiae Et Mercurii); the work is not in canonical-latinLit; text from digilibLT DLT000355"
+  },
+  "matthew_of_vendome.ars_versificatoria.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "micon_of_saint_riquier.opus_prosodiacum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "micon_of_saint_riquier.prologus_in_tractatum_de_primis_syllabis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "milo_of_saint_amand.carmina_figurata.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "milo_of_saint_amand.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "milo_of_saint_amand.de_sobrietate.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "milton.epitaphium_damonis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "milton.in_quintum_novembris.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "minucius_felix.octavius.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0203.stoa001"
+  },
+  "moduin.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "moduin.eclogae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "nepos.vitae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (25 lives, phi0588.abo001 to abo025); recorded 2026-12-26 for coordination issue 16"
+  },
+  "nigel_wireker.speculum_stultorum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "nithardus.historiae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "nonius_marcellus.de_compendiosa_doctrina.tess": {
+   "urn": "urn:cts:latinLit:stoa0213a.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0213a.stoa001 (De conpendiosa doctrina); text from digilibLT DLT000368"
   },
   "optatus_saint_bishop_of_mileve.appendix_decem_monumentorum_veterum.tess": {
    "source": "catalog",
@@ -9754,6 +11104,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0959.phi007"
   },
+  "ovid.heroides.tess": {
+   "urn": "urn:cts:latinLit:phi0959.phi002",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Epistulae, the inventory title of the Heroides"
+  },
   "ovid.ibis.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0959.phi010"
@@ -9774,9 +11129,39 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0959.phi008"
   },
+  "palladius.de_insitione.tess": {
+   "urn": "urn:cts:latinLit:stoa0218.stoa001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:stoa0218.stoa001 (De Insitione); text from digilibLT DLT000383"
+  },
+  "palladius.de_veterinaria_medicina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000384"
+  },
+  "paschasius_radbertus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "paschasius_radbertus.epitaphium_arsenii.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "paul_the_apostle_saint.epigramma.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0222a.stoa001"
+  },
+  "paulinus_of_aquileia.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "paulinus_of_aquileia.versus_de_destructione_Aquilegiae.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "paulinus_of_nola.carmina.tess": {
    "source": "catalog",
@@ -9794,6 +11179,16 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0224b.stoa001"
   },
+  "paulus_albarus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "paulus_diaconus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "paulus_orosius.commonitorium_de_errore_priscillianistarum_et_origenistarum.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
@@ -9809,9 +11204,29 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0215c.stoa002"
   },
+  "petrarch.africa.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "petrus_diaconus.de_locis_santis.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0227b.stoa001"
+  },
+  "petrus_of_pisa.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "petrus_riga.aurora.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "petrus_riga.de_ornatu_mundi.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "philastrius.diversarum_hereseon_liber.tess": {
    "source": "catalog",
@@ -9905,6 +11320,16 @@
    "source": "url",
    "urn": "urn:cts:latinLit:phi1318.phi001"
   },
+  "poeta_saxo.annales_de_gestis_karoli_magni.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "polignac.antilucretius.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "pontius_diaconus.acta_proconsularia.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0233d.stoa002"
@@ -9916,6 +11341,11 @@
   "priscillian.tractatus_undecim.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0234e.stoa002"
+  },
+  "priscillian_bishop_of_avila.canones_in_pauli_apostoli_epistula_canon.tess": {
+   "urn": "urn:cts:latinLit:stoa0234e.stoa001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Canones (In Pauli Apostoli Epistula Canones A Peregrino Episcopo); our file name truncates the title"
   },
   "proba_active_4th_century.cento.tess": {
    "source": "url",
@@ -10041,6 +11471,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0292p.stoa001"
   },
+  "q_cicero.on_running_for_consul.tess": {
+   "urn": "urn:cts:latinLit:phi0478.phi003",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Commentariolum Petitionis"
+  },
   "quintilian.institutio_oratoria.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1002.phi001"
@@ -10061,6 +11496,11 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0245c.stoa001"
   },
+  "sallust.catilina.tess": {
+   "urn": "urn:cts:latinLit:phi0631.phi001",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Catilinae Coniuratio"
+  },
   "sallust.histories.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
@@ -10071,9 +11511,24 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0631.phi002"
   },
+  "salutati.de_laboribus_herculis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "salutati.de_tyranno.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "salvian_of_marseilles.epistulae.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0249a.stoa003"
+  },
+  "salvian_of_marseilles.epistulae_selections.tess": {
+   "urn": "urn:cts:latinLit:stoa0249a.stoa003",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Epistulae; our file holds a selection of the letters"
   },
   "salvianus.ad_ecclesiam.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -10084,6 +11539,16 @@
    "note": "author and title read against the inventory entry, spelling differs",
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0249a.stoa002"
+  },
+  "saxo_grammaticus.gesta_danorum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "scriptores_historiae_augustae.historia_augusta.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (30 lives, phi2331.phi001 to phi030); recorded 2026-12-26 for coordination issue 16"
   },
   "secundinus.epistula_secundini_ad_augustinum.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -10118,6 +11583,16 @@
   "sedulius.opus_paschale.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0252.stoa008"
+  },
+  "sedulius_scotus.carmen_pastorale.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "sedulius_scotus.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "seneca.ad_lucilium_epistulae_morales.tess": {
    "source": "url",
@@ -10241,9 +11716,34 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0261.stoa002"
   },
+  "sigloardus_remensis.rhytmi.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "silius_italicus.punica.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1345.phi001"
+  },
+  "smaragdus.carmen_in_psalterio.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "smaragdus.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "smaragdus.epitaphium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "smaragdus.versus_ad_filium_ludovici_pii.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "statius.achilleid.tess": {
    "source": "url",
@@ -10256,6 +11756,11 @@
   "statius.thebaid.tess": {
    "source": "url",
    "urn": "urn:cts:latinLit:phi1020.phi001"
+  },
+  "suetonius.de_vita_caesarum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no single CTS URN: the file gathers works the inventory lists under separate URNs (12 lives, phi1348.abo011 to abo022); recorded 2026-12-26 for coordination issue 16"
   },
   "sulpicius_severus.chronica.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -10315,6 +11820,11 @@
   "terence.phormio.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi0134.phi004"
+  },
+  "terentianus_maurus.de_litteris_syllabis_metris.tess": {
+   "urn": "urn:cts:latinLit:phi1518.phi001",
+   "source": "manual",
+   "note": "Perseus catalog record urn:cts:latinLit:phi1518.phi001 (De Litteris de Syllabis de Metris); the work is not in canonical-latinLit; text from digilibLT DLT000580"
   },
   "tertullian.ad_martyres.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -10389,9 +11899,34 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0275.stoa030"
   },
+  "tertullian_pseudo.de_iona_propheta.tess": {
+   "urn": "urn:cts:latinLit:stoa0276.stoa006",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Carmen De Iona et Ninive"
+  },
+  "tertullian_pseudo.de_sodoma.tess": {
+   "urn": "urn:cts:latinLit:stoa0276.stoa010",
+   "source": "manual",
+   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Incerti Auctoris Carmen Sodoma"
+  },
+  "thedulf_of_orleans.carmina_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
   "theodosius.de_situ_terrae_sanctae.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0278a.stoa001"
+  },
+  "theodulf_of_orleans.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "theodulf_of_orleans.epitaphia.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "tibullus.elegies.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -10405,6 +11940,11 @@
   "valerius_maximus.facta_et_dicta_memorabilia.tess": {
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1038.phi001"
+  },
+  "valla.de_falso_credita_et_ementita_constantini_donatione.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
   "vergil.aeneid.tess": {
    "note": "author and title read against the inventory entry, spelling differs",
@@ -10489,95 +12029,85 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:phi1056.phi001"
   },
-  "martianus_capella.de_nuptiis_philologiae_et_mercurii.tess": {
-   "urn": "urn:cts:latinLit:stoa0192a.stoa001",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0192a.stoa001 (De Nuptiis Philologiae Et Mercurii); the work is not in canonical-latinLit; text from digilibLT DLT000355"
-  },
-  "aelius_donatus.ars_maior.tess": {
+  "vulfinus_diensis.vita_marcelli_metrica.tess": {
    "urn": null,
    "source": "none",
-   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000156"
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
-  "aelius_donatus.ars_minor.tess": {
+  "walafrid_strabo.de_cultu_hortorum_carmen.tess": {
    "urn": null,
    "source": "none",
-   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000157"
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
-  "aelius_donatus.epistula_ad_munatium.tess": {
+  "walafrid_strabo.de_vita_et_fine_mammae.tess": {
    "urn": null,
    "source": "none",
-   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000151"
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
-  "aelius_donatus.excerpta_de_comoedia.tess": {
+  "walafrid_strabo.in_natalem_s_mammetis_hymnus.tess": {
    "urn": null,
    "source": "none",
-   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000150"
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
-  "aelius_donatus.praefatio_commenti_in_vergili_eclogas.tess": {
+  "walafrid_strabo.visio_wettini.tess": {
    "urn": null,
    "source": "none",
-   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000153"
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
-  "aelius_donatus.vita_terentii.tess": {
-   "urn": "urn:cts:latinLit:stoa0110.stoa010",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0110.stoa010 (Vita Terenti, in Wessner's edition of the Terence commentary); digilibLT prints the life in Rostagni's edition; text from digilibLT DLT000154"
-  },
-  "aelius_donatus.vita_vergilii.tess": {
-   "urn": "urn:cts:latinLit:stoa0110a.stoa002",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0110a.stoa002 (Vergilii Vita Donatiana, in Vitae Vergilianae); the catalog files it under Tiberius Claudius Donatus, digilibLT under Aelius Donatus; text from digilibLT DLT000155"
-  },
-  "dares_phrygius.de_excidio_troiae.tess": {
-   "urn": "urn:cts:latinLit:stoa0107.stoa001",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0107.stoa001 (De excidio Troiae historia); the work is not in canonical-latinLit; text from digilibLT DLT000115"
-  },
-  "dictys_cretensis.ephemeris_belli_troiani.tess": {
-   "urn": "urn:cts:latinLit:stoa0108a.stoa001",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0108a.stoa001 (Ephemeridos belli troiani libri); the work is not in canonical-latinLit; text from digilibLT DLT000144"
-  },
-  "fulgentius.de_aetatibus_mundi.tess": {
-   "urn": "urn:cts:latinLit:stoa0128.stoa001",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa001 (De aetatibus mundi et hominis); text from digilibLT DLT000224"
-  },
-  "fulgentius.expositio_sermonum_antiquorum.tess": {
-   "urn": "urn:cts:latinLit:stoa0128.stoa002",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa002 (Expositio sermonum antiquorum); text from digilibLT DLT000225"
-  },
-  "fulgentius.expositio_virgilianae_continentiae.tess": {
-   "urn": "urn:cts:latinLit:stoa0128.stoa003",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa003 (Expositio Virgilianae); text from digilibLT DLT000226"
-  },
-  "fulgentius.mythologiae.tess": {
-   "urn": "urn:cts:latinLit:stoa0128.stoa004",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0128.stoa004 (Mitologiae); text from digilibLT DLT000227"
-  },
-  "nonius_marcellus.de_compendiosa_doctrina.tess": {
-   "urn": "urn:cts:latinLit:stoa0213a.stoa001",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0213a.stoa001 (De conpendiosa doctrina); text from digilibLT DLT000368"
-  },
-  "palladius.de_insitione.tess": {
-   "urn": "urn:cts:latinLit:stoa0218.stoa001",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:stoa0218.stoa001 (De Insitione); text from digilibLT DLT000383"
-  },
-  "palladius.de_veterinaria_medicina.tess": {
+  "walafrid_strabo.vita_sancti_galli_confessoris.tess": {
    "urn": null,
    "source": "none",
-   "note": "the Perseus catalog (catalog.perseus.org) and canonical-latinLit list no record of this work; looked up 2026-12-04; text from digilibLT DLT000384"
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   },
-  "terentianus_maurus.de_litteris_syllabis_metris.tess": {
-   "urn": "urn:cts:latinLit:phi1518.phi001",
-   "source": "manual",
-   "note": "Perseus catalog record urn:cts:latinLit:phi1518.phi001 (De Litteris de Syllabis de Metris); the work is not in canonical-latinLit; text from digilibLT DLT000580"
+  "walahfrid_strabo.carmina.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "walahfrid_strabo.carminum_appendix.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "walahfrid_strabo.versus_de_Blaithmaic.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "walter_de_chatillon.alexandreis.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "wandalbert.de_creatione_mundi.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "wandalbert.de_mensium_nominibus.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "wandalbert.horarium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "wandalbert.horologium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "wandalbertus.martyrologium.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "william_of_tyre.historia_rerum_in_partibus_transmarinis_gestarum.tess": {
+   "urn": null,
+   "source": "none",
+   "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
   }
  }
 }

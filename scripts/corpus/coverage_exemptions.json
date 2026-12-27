@@ -1,6 +1,78 @@
 {
  "_about": "Works confirmed to lack a store for a stated reason. verify_text_coverage.py treats the listed columns as not applicable for these works and prints the reason. Add an entry only after checking the work, with the date and the reason.",
  "works": {
+  "adrianus.declamatio": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "alexander.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "anonymi_medici.fragmenta_varia": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "anonymi_medici.onomata_ton_iatrikon_ergaleion_kata_stoicheia_ois_en_tais": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "anonymus_londinensis.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "antyllus.ek_toy_peri_klysmon_oti_dia_treis_aitias_paralambanontai": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "apollodorus_comicus_0413.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "apollophanes.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "aristagoras_comicus.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
   "aristotle.de_audibilibus": {
    "language": "grc",
    "columns": [
@@ -32,6 +104,13 @@
     "wnames"
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "athenio.fragmentum": {
+   "language": "grc",
+   "columns": [
+    "names"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
   },
   "boethius.quomodo_substantiae_in_eo_quod_sint_bonae_sint_cum_non_sint_substantialia_bona": {
    "language": "la",
@@ -74,6 +153,37 @@
    ],
    "reason": "checked 2026-10-28: a collection file that repeats the books of its collection, which carry the data (the Bible books are separate files)"
   },
+  "bolus.peri_sympatheion_kai_antipatheion": {
+   "language": "grc",
+   "columns": [
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "callippus_comicus.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "cleobulus.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "cyril_of_jerusalem.homilia_aquae_in_vinum_conversae": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
   "demosthenes.against_onetor_31": {
    "language": "grc",
    "columns": [
@@ -82,6 +192,94 @@
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
   },
+  "diocles.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "dromo.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "epiphanius.de_fide": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "euangelus.fragmentum": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "euclid.epigramma": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "euclid.sectio_canonis": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "euripides.fragmenta_oenei": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "eusebius_caesarea.generalis_elementaria_introductio_tlg024": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "euthycles.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "evagrius_ponticus.capita_paraenetica": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "evagrius_ponticus.spiritales_sententiae_per_alphabeticum_dispositae": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
   "galen.de_hirudinibus_revulsione_cucurbitula_incisione_et": {
    "language": "grc",
    "columns": [
@@ -89,6 +287,30 @@
     "wnames"
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "galen.de_propriis_placitis_fragmenta_inedita": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "geminus.fragmenta_optica": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "gregory_thaumaturgus.sententiae": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
   },
   "hippocrates.aphorismi": {
    "language": "grc",
@@ -154,6 +376,14 @@
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
   },
+  "hippocrates.de_purgantibus": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
   "hippocrates.de_salubri_diaeta": {
    "language": "grc",
    "columns": [
@@ -162,6 +392,22 @@
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
   },
+  "hippocrates.jusjurandum_metricum": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "jusjurandum_medicum.jusjurandum_medicum": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
   "keats.to_autumn": {
    "language": "en",
    "columns": [
@@ -169,6 +415,14 @@
     "wnames"
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "lesbonax.protreptikos_a": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
   },
   "lucian.patriae_encomium": {
    "language": "grc",
@@ -194,6 +448,30 @@
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
   },
+  "melampus.peri_elaion_toy_somatos_pros_ptolemaion_basilea": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "melampus.peri_palmon_archomenoy_apo_kephales_eos_podon": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "melampus.peri_palmon_ti_semainoysin_en_ekasto_merei": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
   "micon_of_saint_riquier.opus_prosodiacum": {
    "language": "la",
    "columns": [
@@ -201,6 +479,78 @@
     "wnames"
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "myrtilus.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "parodica_anonyma.fragmenta_dubia": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "philemon_junior.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "pittacus.fragmentum": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "poliochus.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "polystratus.peri_alogoy_kataphroneseos": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "proclus.de_sacrificio_et_magia": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "pseudocodinus.de_officiis": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "pythagoras.fragmenta_astrologica": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
   },
   "sahidic.bible": {
    "language": "cop",
@@ -213,6 +563,21 @@
    ],
    "reason": "checked 2026-10-28: a collection file that repeats the books of its collection, which carry the data (the Bible books are separate files)"
   },
+  "sahidic.habakkuk": {
+   "language": "cop",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the Coptic name list (forms tagged PROPN in the Scriptorium parses) has no form that occurs in this short text, so the window-name and People & Places builds list none of its windows"
+  },
+  "sahidic.nahum": {
+   "language": "cop",
+   "columns": [
+    "names"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the Coptic name list (forms tagged PROPN in the Scriptorium parses) has no form that occurs in this short text, so the window-name and People & Places builds list none of its windows"
+  },
   "sahidic.ot": {
    "language": "cop",
    "columns": [
@@ -223,6 +588,13 @@
     "connmap"
    ],
    "reason": "checked 2026-10-28: a collection file that repeats the books of its collection, which carry the data (the Bible books are separate files)"
+  },
+  "sahidica.3_john": {
+   "language": "cop",
+   "columns": [
+    "names"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the Coptic name list (forms tagged PROPN in the Scriptorium parses) has no form that occurs in this short text, so the window-name and People & Places builds list none of its windows"
   },
   "sahidica.nt": {
    "language": "cop",
@@ -254,6 +626,29 @@
    ],
    "reason": "checked 2026-10-28: a collection file that repeats the books of its collection, which carry the data (the Shenoute works are separate files)"
   },
+  "shenoute.errs": {
+   "language": "cop",
+   "columns": [
+    "names"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the Coptic name list (forms tagged PROPN in the Scriptorium parses) has no form that occurs in this short text, so the window-name and People & Places builds list none of its windows"
+  },
+  "shenoute.place": {
+   "language": "cop",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the Coptic name list (forms tagged PROPN in the Scriptorium parses) has no form that occurs in this short text, so the window-name and People & Places builds list none of its windows"
+  },
+  "shenoute.witness": {
+   "language": "cop",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the Coptic name list (forms tagged PROPN in the Scriptorium parses) has no form that occurs in this short text, so the window-name and People & Places builds list none of its windows"
+  },
   "soranus.de_signis_fracturarum": {
    "language": "grc",
    "columns": [
@@ -261,6 +656,22 @@
     "wnames"
    ],
    "reason": "checked 2026-10-28: the name detectors find no person, place or god in the work (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "stephanus_medicus.collyrium_ophthalmicum": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
+  },
+  "timostratus.fragmenta": {
+   "language": "grc",
+   "columns": [
+    "names",
+    "wnames"
+   ],
+   "reason": "checked 2026-12-26 (coordination issue 16): the window-name build of 4 December 2026 and the People & Places build of 15 December 2026 cover the work's windows and list no name in them; the text's capitalized mid-line words, if any, are sentence openers, geometric letters or forms the corpus-wide name rule does not accept (a short treatise, fragment collection or lyric that names nobody)"
   }
  }
 }
