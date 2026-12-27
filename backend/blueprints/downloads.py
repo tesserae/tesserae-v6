@@ -129,6 +129,10 @@ def download_embeddings(language):
                 for file in files:
                     file_path = os.path.join(root, file)
                     arcname = os.path.relpath(file_path, lang_dir)
+                    # Under the web server's C locale a Greek-lettered file name
+                    # arrives with surrogate escapes, which the ZIP writer cannot
+                    # encode; restore the real UTF-8 name first.
+                    arcname = arcname.encode('utf-8', 'surrogateescape').decode('utf-8', 'replace')
                     arcname = os.path.join(prefix, arcname)
                     zf.write(file_path, arcname)
             zf.writestr(f'{prefix}/LICENSE.txt', _embeddings_license(language))
