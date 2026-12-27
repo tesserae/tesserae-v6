@@ -12299,16 +12299,6 @@
    "source": "catalog",
    "urn": "urn:cts:latinLit:stoa0275.stoa030"
   },
-  "tertullian_pseudo.de_iona_propheta.tess": {
-   "urn": "urn:cts:latinLit:stoa0276.stoa006",
-   "source": "manual",
-   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Carmen De Iona et Ninive"
-  },
-  "tertullian_pseudo.de_sodoma.tess": {
-   "urn": "urn:cts:latinLit:stoa0276.stoa010",
-   "source": "manual",
-   "note": "read against the Perseus / Open Greek and Latin inventories on 2026-12-26 (coordination issue 16): inventory title Incerti Auctoris Carmen Sodoma"
-  },
   "thedulf_of_orleans.carmina_appendix.tess": {
    "urn": null,
    "source": "none",
@@ -12548,6 +12538,16 @@
    "urn": null,
    "source": "none",
    "note": "no CTS URN: post-classical Latin (medieval, Carolingian, Renaissance or modern); neither the author nor the work is in the Perseus and Open Greek and Latin inventories (canonical-latinLit, csel-dev), checked 2026-12-26 for coordination issue 16"
+  },
+  "cyprian_pseudo.de_iona.tess": {
+   "urn": "urn:cts:latinLit:stoa0276.stoa006",
+   "source": "manual",
+   "note": "The same poem as tertullian_pseudo.de_iona_propheta, retired 2026-12-27 as the duplicate with scanning errors at the owner's word; inventory title Carmen de Iona et Ninive; the identifier moved from that file (coordination issue 17, decision 7)"
+  },
+  "cyprian_pseudo.sodoma.tess": {
+   "urn": "urn:cts:latinLit:stoa0276.stoa010",
+   "source": "manual",
+   "note": "The same poem as tertullian_pseudo.de_sodoma, retired 2026-12-27 as the duplicate with scanning errors at the owner's word; inventory title Incerti auctoris carmen Sodoma; the identifier moved from that file (coordination issue 17, decision 7)"
   }
  }
 }

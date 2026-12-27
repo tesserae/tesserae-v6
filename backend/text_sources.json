@@ -16889,7 +16889,9 @@
     "e_source_url": "https://www.thelatinlibrary.com",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "Public-domain edition, source states no license"
+    "license": "Public-domain edition, source states no license",
+    "replaced_by": "retired 2026-12-27 as a duplicate",
+    "note": "Retired 2026-12-27 at the owner's word: the file was the same poem as cyprian_pseudo.de_iona in an edition with scanning errors (43 of 105 and 56 of 166 lines identical to the kept copy); the file is kept in texts/la/_dedup_removed_20261227/ and read by no store (coordination issue 17, decision 7)."
   },
   {
     "author": "Tertullian Pseudo",
@@ -16898,7 +16900,9 @@
     "e_source_url": "https://www.thelatinlibrary.com",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "Public-domain edition, source states no license"
+    "license": "Public-domain edition, source states no license",
+    "replaced_by": "retired 2026-12-27 as a duplicate",
+    "note": "Retired 2026-12-27 at the owner's word: the file was the same poem as cyprian_pseudo.sodoma in an edition with scanning errors (43 of 105 and 56 of 166 lines identical to the kept copy); the file is kept in texts/la/_dedup_removed_20261227/ and read by no store (coordination issue 17, decision 7)."
   },
   {
     "author": "Themistocles",
