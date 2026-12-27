@@ -459,5 +459,38 @@
     "retrieved": "2026-10-10",
     "what_we_use": "The catalogue notes of the Greek, Roman and Etruscan objects (vases, lamps, figurines, casts) that carry a note of at least 40 characters: title, culture, place, object type, the note and the address of the museum's own record. Notes that only cite a publication or that say they were copied from another institution's database are left out.",
     "notes": "Every one of the 1,268 Greek, Roman or Etruscan records reads \"metadata_usage\": {\"access\": \"CC0\"}. The public API key allowed ten requests an hour and was exhausted, so the same records were read from the open-access bucket. The records in the bucket carry no image address, so no image is shown."
+  },
+  {
+    "collection": "Linguistic reference data",
+    "name": "Universal Dependencies treebanks: Latin-Perseus, Latin-PROIEL, Ancient Greek-Perseus, Ancient Greek-PROIEL",
+    "url": "https://universaldependencies.org/",
+    "licence_name": "CC BY-NC-SA 2.5 (Latin-Perseus, Ancient Greek-Perseus) and CC BY-NC-SA 3.0 (Latin-PROIEL, Ancient Greek-PROIEL)",
+    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "version": "UD 2.13 (Latin-Perseus, 15 November 2023), UD 2.11 (Latin-PROIEL, Ancient Greek-Perseus, 15 November 2022), UD 2.12 (Ancient Greek-PROIEL, 15 May 2023), as the README files in data/treebanks/ record",
+    "retrieved": "2026-01-31",
+    "what_we_use": "The Latin and Greek lemma tables that answer every search were built from the forms and lemmas of these treebanks (with the LatinPipe parses for Latin). The tables do not record which treebank gave each form, so the Latin table carries the treebanks' noncommercial share-alike terms.",
+    "notes": "Treebank authors as their READMEs state them: Giuseppe Celano, Daniel Zeman and Federica Gamba (Perseus); Dag Haug and the PROIEL project (PROIEL). Entered 2026-12-27 after the inventory of inputs for the book."
+  },
+  {
+    "collection": "Linguistic reference data",
+    "name": "Perseus Dynamic Lexicon (David Bamman and Gregory Crane, Perseus Digital Library)",
+    "url": "https://github.com/PerseusDL/dynamic-lexicon",
+    "licence_name": "Creative Commons Attribution-ShareAlike (the lexicon's README states no version)",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "version": "Extracts of 9 March 2026 in data/perseus_lexicon/; the lexicon project ended in 2011",
+    "retrieved": "2026-03-09",
+    "what_we_use": "Greek-Latin pairs filtered by score for the dictionary channel (perseus_greek_latin_v6_additions.csv) and Greek-English and Latin-English glosses for the cross-language search.",
+    "notes": "Entered 2026-12-27 after the inventory of inputs for the book."
+  },
+  {
+    "collection": "Linguistic reference data",
+    "name": "Coptic-Greek lexica: the Database and Dictionary of Greek Loanwords in Coptic (DDGLC, Freie Universität Berlin), the Lexicon of Coptic Egyptian (Berlin-Brandenburg Academy) and the Coptic Dictionary Online",
+    "url": "https://coptic-dictionary.org/",
+    "licence_name": "CC BY-SA 4.0 (DDGLC and the Berlin lexicon), CC BY 4.0 (Coptic Dictionary Online)",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "version": "Not recorded beyond the files in backend/synonymy/ (coptic_greek.csv, coptic_greek_ddglc.csv, coptic_greek_alignment.csv, coptic_greek_loanwords.csv)",
+    "retrieved": "not recorded",
+    "what_we_use": "The Coptic-to-Greek dictionary of the cross-language search, with alignment counts computed by the project on the Coptic Scriptorium texts.",
+    "notes": "Entered 2026-12-27 after the inventory of inputs for the book. The Coptic WordNet (Slaughter and others 2019, CC BY 4.0) is named on the Help page and in the dictionaries download."
   }
 ]

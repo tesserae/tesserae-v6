@@ -87,7 +87,9 @@ export default function AboutPage({ onNavigate, initialAnchor = null, onAnchorCo
             >
               Neil Coffee
             </a>{' '}
-            (University at Buffalo).
+            (University at Buffalo). He built it with AI coding assistants: Replit and Cursor in January 2026,
+            and from February 2026 Claude (Anthropic), which has written the code and the project's records
+            under his direction and review.
           </p>
           <p className="text-gray-700 mb-4">
             Tesserae is a collaboration between{' '}
@@ -282,7 +284,7 @@ export default function AboutPage({ onNavigate, initialAnchor = null, onAnchorCo
         <section>
           <h3 className="text-lg font-semibold text-gray-900 mb-3">Technical Details</h3>
           <ul className="list-disc list-inside text-gray-700 space-y-2">
-            <li>Lemmatization via lookup tables built from Universal Dependencies treebanks, with CLTK (Classical Language Toolkit) as the fallback for Latin and Greek; the ETCBC/BHSA morphology for Hebrew, with Stanza as the fallback; Stanza for Persian and Urdu</li>
+            <li>Lemmatization at search time from lookup tables: for Latin and Greek, tables built from the Universal Dependencies treebanks (Latin-Perseus, Latin-PROIEL, Ancient Greek-Perseus, Ancient Greek-PROIEL), the GLAUx treebanks and the LatinPipe parses, with CLTK (Classical Language Toolkit) and Stanza used when the tables were built; for Hebrew, the ETCBC/BHSA morphology; for Persian, Urdu and Arabic, tables of the forms the Stanza tagger lemmatized when the texts were prepared</li>
             <li>NLTK for English text processing</li>
             <li>A passage index of about 1,000,000 windows, each with a model-written description and an embedding, behind Theme Search, Similar Passages and the Reader</li>
             <li>SPhilBERTa model for cross-lingual semantic similarity</li>
