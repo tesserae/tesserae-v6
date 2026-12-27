@@ -3345,11 +3345,12 @@
   {
     "author": "Bertharius of Monte Cassino",
     "work": "Carmen de Sancto Benedicto",
-    "e_source": "The Latin Library",
-    "e_source_url": "https://www.thelatinlibrary.com",
-    "print_source": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/testo/testo/codice/BERTHAR%7Cbene%7C001",
+    "print_source": "L. Traube, 1886-96",
     "added_by": "V6 Import",
-    "license": "Public-domain edition, source states no license"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source changed 2026-12-27 at the owner's word from The Latin Library (public domain) to Musisque Deoque: all 199 lines of the file are on the Musa Medievalis page BERTHAR|bene|001, read 27 December 2026, and The Latin Library's indexes list no Bertharius (coordination issue 17, decision 2)."
   },
   {
     "author": "Bertharius, abbas Casinensis",
@@ -10129,12 +10130,13 @@
   },
   {
     "author": "Lucan",
-    "work": "Pharsalia",
+    "work": "Bellum Civile (Pharsalia)",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/",
     "print_source": "Carolus Hermannus Weise, M. Annaei Lucani Pharsaliae Libri X, (Leipzig: G. Bassus 1835)",
     "added_by": "Chris Forstall",
-    "license": "CC BY-SA (Perseus Digital Library: 3.0 US on the Perseus site, 4.0 in its GitHub repositories; the version for this text was not confirmed)"
+    "license": "CC BY-SA (Perseus Digital Library: 3.0 US on the Perseus site, 4.0 in its GitHub repositories; the version for this text was not confirmed)",
+    "note": "Retitled 2026-12-27 to the title the site displays for lucan.bellum_civile: all 695 lines of book 1 are in the Perseus edition phi0917.phi001.perseus-lat2 (Weise 1835), against 497 in The Latin Library's text, so this row and not the Latin Library row is the file's record (coordination issue 17, decision 5)."
   },
   {
     "author": "Lucian",

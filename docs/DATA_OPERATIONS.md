@@ -35,6 +35,19 @@ Conventions
   hand and are the models the helper matches.
 
 
+## 2026-12-27 Records of the texts, the owner's decisions of the afternoon: Bertharius's credit, Lucan's edition, the Greek Anthology's title (RUN 15:05 to 15:1x EST, by hand, at the owner's word)
+
+Why. The report of the morning left four works with no credit row under the displayed title and one credit the evidence contradicted. The owner decided each at 14:56 to 15:02 EST.
+
+Done.
+- Bertharius of Monte Cassino, Carmen de Sancto Benedicto: the row named The Latin Library (public domain). All 199 lines of the file are on the Musa Medievalis page BERTHAR|bene|001, and The Latin Library's indexes list no Bertharius, so the row now names Musisque Deoque with its noncommercial terms. The interpolated version of the poem matches that page in 25 of 173 lines and The Latin Library has no page for it, so it keeps no credit and stays on the list.
+- Lucan, Bellum Civile: two rows existed, The Latin Library and Perseus (Weise 1835), neither under the displayed title. All 695 lines of book 1 are in the Perseus edition phi0917.phi001.perseus-lat2 and 497 in The Latin Library's text, so the Perseus row is retitled to the displayed title "Bellum Civile (Pharsalia)" and the eleven book files read it.
+- Anthologia Graeca: the 16 book files displayed the title "Unknown", because the file has no work name, and the site's exact lookup found no credit for them. Each now carries the display title "Anthologia Palatina" in backend/text_metadata_overrides.json, which changes the title and nothing else (the author and work keys the stores use are unchanged), and the row "Anthologia Graeca / Anthologia Palatina" answers for them.
+
+Deploy. Pull request #PRNUM, the ordinary pull on production, wsgi touched.
+
+After. Files with no credit row under the displayed title 29 before, 2 after (the interpolated Bertharius poem and Athanasius's fourth oration against the Arians). A visitor sees "Anthologia Palatina" where the Greek Anthology's books showed "Unknown", a credit line and license on those 16 books and on Lucan's 11, and the Bertharius poem's license changed from public domain to noncommercial. No text file and no search behavior changed.
+
 ## 2026-12-27 Records of the texts: identifiers for 61 more works, credit rows matched to 286 files, sources entered for 190 files, 56 licenses read (RUN 14:00 to 14:45 EST, by hand, at the owner's word through the coordination mailbox)
 
 Why. After the run of 26 December, 93 ancient works still had no CTS URN because the four inventories lacked them, 315 live files had no credit row under the author and title the site displays (the row existed under another title), 194 files read a row that named no electronic source, and 82 rows carried the license "unknown". The owner asked that each be closed from evidence, with nothing guessed and the rest listed.
