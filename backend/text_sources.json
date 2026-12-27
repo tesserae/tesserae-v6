@@ -375,7 +375,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/xanfang.php?n=337",
     "print_source": "Patrologia Latina 210 (Migne), cols. 485-576.",
     "added_by": "V6 Import (Latin medieval batch 2026-08-31)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Alanus de Insulis",
@@ -384,7 +384,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/xanfang.php?n=337",
     "print_source": "Patrologia Latina 210 (Migne), cols. 431-482.",
     "added_by": "V6 Import (Latin medieval batch 2026-08-31)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Alcidamas",
@@ -407,20 +407,22 @@
   {
     "author": "Alcuin",
     "work": "Carmina",
-    "e_source": "",
-    "e_source_url": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/testo/testo/codice/ALCUIN%7Ccarm%7C001",
     "print_source": "E. Dümmler, 1881",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source entered 2026-12-27: the row came in with the Carolingian import of 2 March 2026 (commit fc2163c4, texts supplied by M. Paccara and F. Stella of the University of Siena, whose other 122 rows all name Musisque Deoque), and the file's text was compared with the Musa Medievalis page (carmen 1: all 1,657 lines of the file are on the page; carmen 10: 23 of 24 lines) (coordination issue 17)."
   },
   {
     "author": "Alcuin",
     "work": "Carmina Rhytmica",
-    "e_source": "",
-    "e_source_url": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/testo/testo/codice/ALCUIN%7Ccarh%7C001",
     "print_source": "K. Strecker, 1923",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source entered 2026-12-27: the row came in with the Carolingian import of 2 March 2026 (commit fc2163c4, texts supplied by M. Paccara and F. Stella of the University of Siena, whose other 122 rows all name Musisque Deoque), and the file's text was compared with the Musa Medievalis page (94 of the file's 185 lines are on the page for carmen rhythmicum 1) (coordination issue 17)."
   },
   {
     "author": "Amalarius",
@@ -460,12 +462,13 @@
   },
   {
     "author": "Ambrose",
-    "work": "Apologia Prophetae David ad Theodosium a",
+    "work": "Apologia Prophetae David ad Theodosium Augustum",
     "e_source": "Open Greek and Latin / CSEL",
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:latinLit:stoa0022.stoa015/",
     "print_source": "Ambrose. Sanctii Ambrosii Opera, Pars Altera, (Corpus scriptorum ecclesiasticorum Latinorum, Volume 32.2). Schenkl, Karl, editor. Prague; Vienna; Leipzig: F. Tempsky; G. Freytag, 1897.",
     "added_by": "V6 Import",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for ambrose.apologia_prophetae_david_ad_theodosium_augustum, which the site's lookup matches exactly; the row read 'Ambrose / Apologia Prophetae David ad Theodosium a' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Ambrose",
@@ -478,12 +481,13 @@
   },
   {
     "author": "Ambrose",
-    "work": "De Benedictionibus Patriarcharum Liber U",
+    "work": "De Benedictionibus Patriarcharum Liber Unus",
     "e_source": "Open Greek and Latin / CSEL",
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:latinLit:stoa0022.stoa019/",
     "print_source": "Ambrose. Sanctii Ambrosii Opera, Pars Altera, (Corpus scriptorum ecclesiasticorum Latinorum, Volume 32.2). Schenkl, Karl, editor. Prague; Vienna; Leipzig: F. Tempsky; G. Freytag, 1897.",
     "added_by": "V6 Import",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for ambrose.de_benedictionibus_patriarcharum_liber_unus, which the site's lookup matches exactly; the row read 'Ambrose / De Benedictionibus Patriarcharum Liber U' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Ambrose",
@@ -1014,7 +1018,7 @@
     "e_source_url": "http://www.divusangelus.it/texts/sec4dc/laudesdomini.htm",
     "print_source": "Pieter Van Der Weijden, ed. Laudes domini: Tekst, vertaling en commentaar. Amsterdam: H. J. Paris, 1967.",
     "added_by": "Vincent Hunink",
-    "license": "unknown"
+    "license": "Source states no license (divusangelus.it, read 2026-12-27)"
   },
   {
     "author": "Anonymous",
@@ -1194,7 +1198,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0051.tlg001/",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Antisthenes",
@@ -1203,7 +1208,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0051.tlg002/",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Apollodorus",
@@ -1293,7 +1299,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.forumromanum.org/literature/deo_socratis.html",
     "print_source": "Jean Beaujeu. Paris 1973.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Apuleius",
@@ -1864,12 +1870,13 @@
   },
   {
     "author": "Aristotle",
-    "work": "Problemata Physica",
+    "work": "Problemata",
     "e_source": "Open Greek and Latin / Scaife",
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0086.tlg031/",
     "print_source": "Aristotle. Aristotelis Physica. Ross, W.D., editor. Oxford: Clarendon, 1960.",
     "added_by": "V6 Import",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for aristotle.problemata, which the site's lookup matches exactly; the row read 'Aristotle / Problemata Physica' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Aristotle",
@@ -2441,12 +2448,13 @@
   },
   {
     "author": "Augustine",
-    "work": "De Genesi ad Litteram Inperfectus Liber",
+    "work": "De Genesi ad Litteram Imperfectus Liber",
     "e_source": "Open Greek and Latin",
     "e_source_url": "http://opengreekandlatin.github.io/csel-dev/",
     "print_source": "Joseph Zycha. Sancti Aurelii Augustini Opera, Sect III, Pars I. Vindobonae: Gerold. 1894.",
     "added_by": "Caitlin Diddams",
-    "license": "CC BY-SA 4.0 (stated in the TEI headers of the Open Greek and Latin CSEL edition; every file of the csel-dev repository was read)"
+    "license": "CC BY-SA 4.0 (stated in the TEI headers of the Open Greek and Latin CSEL edition; every file of the csel-dev repository was read)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for augustine.de_genesi_ad_litteram_imperfectus_liber, which the site's lookup matches exactly; the row read 'Augustine / De Genesi ad Litteram Inperfectus Liber' before and no live file read it (coordination issue 17). The file spells inpenetrabilis, inparata, inpietas, the orthography of the CSEL edition, which decided between this row and the Latin Library row under the other spelling of the title."
   },
   {
     "author": "Augustine",
@@ -2851,7 +2859,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.forumromanum.org/literature/victor_caes.html",
     "print_source": "Franz Pichlmayr. Teubner 1911. Entered by Igor Makhankov (2000)",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Aurelius Victor",
@@ -2860,7 +2868,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.forumromanum.org/literature/victor_ep.html",
     "print_source": "Franz Pichlmayr. Teubner 1911. Entered by Igor Makhankov (2000)",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Ausonius",
@@ -3220,7 +3228,8 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://mlat.uzh.ch/?c=2&w=AviVie.DeMoHiG",
     "print_source": "J.P. Migne (ed.). Patrologia Latina 59 Avitus Viennesis De Spiritalis Historiae Gestis. Classical Latin Orthography. Paris. 1847.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "mlat.uzh.ch did not answer on 2026-12-27 and the Internet Archive holds no copy of its information page, so the terms could not be read (coordination issue 17)"
   },
   {
     "author": "Avitus of Vienne",
@@ -3229,7 +3238,8 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://mlat.uzh.ch/?c=2&w=AviVie.DeMoHiG",
     "print_source": "J.P. Migne (ed.). Patrologia Latina 59 Avitus Viennesis De Spiritalis Historiae Gestis. Classical Latin Orthography. Paris. 1847.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "mlat.uzh.ch did not answer on 2026-12-27 and the Internet Archive holds no copy of its information page, so the terms could not be read (coordination issue 17)"
   },
   {
     "author": "Babrius",
@@ -3260,21 +3270,23 @@
   },
   {
     "author": "Barnabas",
-    "work": "Barnabae Epistula",
+    "work": "Barnabae Epistulae",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2008.01.0629",
     "print_source": "Kirsopp Lake, The Apostolic Fathers, Vol 1. London; New York: William Heinemann; The Macmillan Co., 1912.",
     "added_by": "Anna Glenn",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for barnabas.barnabae_epistulae, which the site's lookup matches exactly; the row read 'Barnabas / Barnabae Epistula' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Basil of Caesarea",
-    "work": "De Legendis Gentilium Libris",
+    "work": "De Legendis",
     "e_source": "Perseus",
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0638",
     "print_source": "Roy J. Deferrari. St. Basil The Letters, in Four Volumes William Heinemann; G.P. Putnam's Sons. London; New York. 1926.",
     "added_by": "V3 Legacy Import",
-    "license": "CC BY-SA 4.0 (license of the Perseus canonical repository; the text's own page at Perseus states none)"
+    "license": "CC BY-SA 4.0 (license of the Perseus canonical repository; the text's own page at Perseus states none)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for basil_of_caesarea.de_legendis, which the site's lookup matches exactly; the row read 'Basil of Caesarea / De Legendis Gentilium Libris' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Basil of Caesarea",
@@ -3350,21 +3362,23 @@
   },
   {
     "author": "Bion of Phlossa",
-    "work": "Epitaphius Adonis",
+    "work": "Epitaphius",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2008.01.0672",
     "print_source": "J. M. (John Maxwell) Edmonds, The Greek Bucolic Poets. London; New York: William Heinemann; G. P. Putnam's Sons, 1919.",
     "added_by": "Anna Glenn",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for bion_of_phlossa.epitaphius, which the site's lookup matches exactly; the row read 'Bion of Phlossa / Epitaphius Adonis' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Bion of Phlossa",
-    "work": "Epithalamium Achillis et Deidameiae",
+    "work": "Epithalamium",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2008.01.0671",
     "print_source": "J. M. (John Maxwell) Edmonds, The Greek Bucolic Poets. London; New York: William Heinemann; G. P. Putnam's Sons, 1919.",
     "added_by": "Anna Glenn",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for bion_of_phlossa.epithalamium, which the site's lookup matches exactly; the row read 'Bion of Phlossa / Epithalamium Achillis et Deidameiae' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Bion of Phlossa",
@@ -3616,7 +3630,7 @@
     "e_source_url": "https://www.hs-augsburg.de/~harsch/Chronologia/Lspost13/CarminaBurana/bur_intr.html",
     "print_source": "Complete collection, CB 1 to 228 with the supplement, in the Hilka, Schumann and Bernt numbering (Munich, 1979) as transcribed by Bibliotheca Augustana. Replaces the 31-poem Schmeller 1847 selection imported 2026-09-01.",
     "added_by": "Claude batch 2026-09-10",
-    "license": "unknown"
+    "license": "Source states no license (the Impressum of Bibliotheca Augustana names its editor, Ulrich Harsch, and gives no terms for the texts; read 2026-12-27)"
   },
   {
     "author": "Carmina Delphis Inventa",
@@ -3643,7 +3657,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/",
     "print_source": "Patrologia Latina 70 (Migne, 1847), cols. 1105-1220.",
     "added_by": "V6 Import (Latin medieval batch 2026-08-31)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Cassiodorus",
@@ -3692,12 +3706,13 @@
   },
   {
     "author": "Chariton",
-    "work": "De Chaerea et Callirhoe",
+    "work": "De Chaerea",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2008.01.0668",
     "print_source": "Chariton.Erotici Scriptores Graeci, Vol 2. Rudolf Hercher. in aedibus B. G. Teubneri. Leipzig. 1859.",
     "added_by": "Katherine Roache",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for chariton.de_chaerea, which the site's lookup matches exactly; the row read 'Chariton / De Chaerea et Callirhoe' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Chionis Epistulae",
@@ -6073,7 +6088,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg1328.tlg001/",
     "print_source": "Ernst von Leutsch and F. G. Schneidewin, Paroemiographi Graeci, Vol. 1, Göttingen: Vandenhoeck et Ruprecht, 1839.",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Dionysius Calliphontis",
@@ -6293,7 +6309,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The Version 3 record names no electronic source and the text of Einhard was not found on Musa Medievalis under the codes tried on 2026-12-27, so the source stays open (coordination issue 17)"
   },
   {
     "author": "Einhardus",
@@ -6311,7 +6328,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The Version 3 record names no electronic source and the text of Einhard was not found on Musa Medievalis under the codes tried on 2026-12-27, so the source stays open (coordination issue 17)"
   },
   {
     "author": "Engelmodus",
@@ -6338,7 +6356,8 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.attalus.org/latin/ennius.html",
     "print_source": "E.H. Warmington  Remains of Old Latin Volume One, Ennius and Caecilius. Harvard University Press. 1935.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Source states no license (attalus.org, read 2026-12-27)",
+    "note": "The e_source names MQDQ while the URL is an attalus.org page; not reconciled 2026-12-27."
   },
   {
     "author": "Ennodius",
@@ -6383,7 +6402,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://mateo.uni-mannheim.de/camena/hessus3/hessusilias1_6.html",
     "print_source": "Harry Vredeveld, The Poetic Works of Helius Eobanus Hessus. Tempe: ACMRS Press, 2004–2008; Leiden: Brill, 2012–ongoing.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "CC BY-SA 3.0 (stated on the CAMENA site: the machine-readable texts may be used under the Creative Commons Attribution / Share Alike license; read 2026-12-27)"
   },
   {
     "author": "Epicharmus",
@@ -6459,12 +6478,13 @@
   },
   {
     "author": "Erasmus",
-    "work": "Colloquia familiaria (18 selected colloquies)",
+    "work": "Colloquia",
     "e_source": "Latin Wikisource",
     "e_source_url": "https://la.wikisource.org/wiki/Colloquia_familiaria",
     "print_source": "Scan-backed Wikisource transcription (Erasmi Colloquia Familiaria et Encomium Moriae). Selection, in corpus order: 1 Naufragium, 2 Abbatis et eruditae, 3 Charon, 4 Peregrinatio religionis ergo, 5 Funus, 6 Convivium religiosum, 7 Exorcismus sive spectrum, 8 Alcumistica, 9 Diversoria, 10 Militis et Carthusiani, 11 Proci et puellae, 12 Coniugium impar, 13 Uxor mempsigamos, 14 Puerpera, 15 Adolescentis et scorti, 16 Cyclops sive evangeliophorus, 17 Inquisitio de fide, 18 Epicureus.",
     "added_by": "V6 Import (Latin batch 3 2026-08-30)",
-    "license": "CC BY-SA 4.0 (Latin Wikisource)"
+    "license": "CC BY-SA 4.0 (Latin Wikisource)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for erasmus.colloquia, which the site's lookup matches exactly; the row read 'Erasmus / Colloquia familiaria (18 selected colloquies)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Erasmus",
@@ -6815,7 +6835,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/eutropius/index.html",
     "print_source": "Rev. John Selby Watson. . London: Henry G. Bohn, York Street, Convent Garden (1853).",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Eutropius",
@@ -7044,12 +7064,13 @@
   },
   {
     "author": "Fronto",
-    "work": "Epistulae (Correspondence)",
+    "work": "Epistulae",
     "e_source": "The Latin Library",
     "e_source_url": "https://www.thelatinlibrary.com/fronto.html",
     "print_source": "Transcription by George Hinge; letters carry van den Hout and Haines (Loeb 1919-20) references as given on the source page.",
     "added_by": "V6 Import (Latin batch 2 2026-08-30)",
-    "license": "Public-domain edition, source states no license"
+    "license": "Public-domain edition, source states no license",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for fronto.epistulae, which the site's lookup matches exactly; the row read 'Fronto / Epistulae (Correspondence)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Fulcher of Chartres",
@@ -7859,7 +7880,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 77 (Migne).",
     "added_by": "V6 Import (Latin batch 2 2026-08-30)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Gregory the Great",
@@ -7868,7 +7889,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 77 (Migne); the facing Greek version of Zacharias omitted.",
     "added_by": "V6 Import (Latin batch 2 2026-08-30)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Gualterus de Castellione",
@@ -7877,7 +7898,7 @@
     "e_source_url": "https://www.hs-augsburg.de/~harsch/Chronologia/Lspost12/Castellione/cas_alpr.html",
     "print_source": "Colker, Marvin L., ed. Galteri de Castellione Alexandreis (Thesaurus Mundi 17). Padua: In aedibus Antenoreis, 1978.",
     "added_by": "V6 Import (Latin medieval batch 2026-08-31)",
-    "license": "unknown"
+    "license": "Source states no license (the Impressum of Bibliotheca Augustana names its editor, Ulrich Harsch, and gives no terms for the texts; read 2026-12-27)"
   },
   {
     "author": "Hanno",
@@ -8048,7 +8069,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0015.tlg002/",
     "print_source": "Augustus Lentz, Grammatici Graeci, Vol. 3.1, Leipzig: Teubner, 1867.",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Herodotus",
@@ -8093,7 +8115,7 @@
     "e_source_url": "https://www.hs-augsburg.de/~harsch/graeca/Chronologia/S_ante08/Hesiodos/hes_erga.html",
     "print_source": "Hesiodi theogonia, opera et dies, scutum, fragmenta. ed. F. Solmsen/R. Merkelbach/M. L. West. Oxford 1970.",
     "added_by": "Cari Haas",
-    "license": "unknown"
+    "license": "Source states no license (the Impressum of Bibliotheca Augustana names its editor, Ulrich Harsch, and gives no terms for the texts; read 2026-12-27)"
   },
   {
     "author": "Hibernicus Exul",
@@ -8826,12 +8848,13 @@
   },
   {
     "author": "Hyperides",
-    "work": "Speeches (Greek). Machine readable text",
+    "work": "Speeches",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a1999.01.0139",
     "print_source": "Minor Attic Orators in two volumes, 2, with an English translation by J. O. Burtt, M.A..Cambridge, MA, Harvard University Press; London, William Heinemann Ltd., 1962.",
     "added_by": "Jessica Micceri",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for hyperides.speeches, which the site's lookup matches exactly; the row read 'Hyperides / Speeches (Greek). Machine readable text' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Iohannes Hymmonides, diaconus Romanus",
@@ -8862,12 +8885,13 @@
   },
   {
     "author": "Isaeus",
-    "work": "Speeches (Greek). Machine readable text",
+    "work": "Speeches",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a1999.01.0141",
     "print_source": "Isaeus with an English translation by Edward Seymour Forster, M.A..Cambridge, MA, Harvard University Press; London, William Heinemann Ltd., 1962.",
     "added_by": "Jessica Micceri",
-    "license": "CC BY-SA 4.0 (license of the Perseus canonical repository; the text's own page at Perseus states none)"
+    "license": "CC BY-SA 4.0 (license of the Perseus canonical repository; the text's own page at Perseus states none)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for isaeus.speeches, which the site's lookup matches exactly; the row read 'Isaeus / Speeches (Greek). Machine readable text' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Isidore of Charax",
@@ -10690,12 +10714,13 @@
   },
   {
     "author": "Lucian",
-    "work": "Somnium sive vita Luciani",
+    "work": "Somnium",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2008.01.0448",
     "print_source": "Karl Jacobitz, Luciani Samosatensis Opera, Vol III. Leipzig: in aedibus B. G. Teubneri, 1896.",
     "added_by": "Caitlin Diddams",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for lucian.somnium, which the site's lookup matches exactly; the row read 'Lucian / Somnium sive vita Luciani' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Lucian",
@@ -10933,12 +10958,13 @@
   },
   {
     "author": "Magnus Felix Ennodius",
-    "work": "Carmina",
+    "work": "Carmina 1 Praefationes",
     "e_source": "Open Greek and Latin / CSEL",
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:latinLit:stoa0114a.stoa003/",
     "print_source": "Magnus Felix Ennodius. Magni Felicis Ennodii Opera Omnia (Corpus Scriptorum Ecclesiasticorum Latinorum, Volume 6). Hartel, Wilhelm, editor. Vienna: Gerold, 1882.",
     "added_by": "V6 Import",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for magnus_felix_ennodius.carmina_1_praefationes, which the site's lookup matches exactly; the row read 'Magnus Felix Ennodius / Carmina' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Magnus Felix Ennodius",
@@ -11325,7 +11351,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0542.tlg002/",
     "print_source": "Karl von Jan, Musici Scriptores Graeci, Leipzig: Teubner, 1895.",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Nicomachus of Gerasa",
@@ -11609,20 +11636,22 @@
   {
     "author": "Paulinus of Aquileia",
     "work": "Carmina",
-    "e_source": "",
-    "e_source_url": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/testo/testo/codice/PAUL_AQU%7Ccarm%7C001",
     "print_source": "",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source entered 2026-12-27: the row came in with the Carolingian import of 2 March 2026 (commit fc2163c4, texts supplied by M. Paccara and F. Stella of the University of Siena, whose other 122 rows all name Musisque Deoque), and the file's text was compared with the Musa Medievalis page (carmen 1: all 151 lines of the file are on the page) (coordination issue 17)."
   },
   {
     "author": "Paulinus of Aquileia",
     "work": "Versus de Destructione Aquilegiae",
-    "e_source": "",
-    "e_source_url": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/testo/testo/codice/PAUL_AQU%7Cvers%7C001",
     "print_source": "",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source entered 2026-12-27: the row came in with the Carolingian import of 2 March 2026 (commit fc2163c4, texts supplied by M. Paccara and F. Stella of the University of Siena, whose other 122 rows all name Musisque Deoque), and the file's text was compared with the Musa Medievalis page (74 of the file's 92 lines are on the page) (coordination issue 17)."
   },
   {
     "author": "Paulinus of Nola",
@@ -11766,7 +11795,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 178 (Migne); per-letter editorial argumenta omitted.",
     "added_by": "V6 Import (Latin batch 2 2026-08-30)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Peter Abelard",
@@ -11775,7 +11804,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 178 (Migne); Migne’s editorial argumentum (ch. 1) omitted, chapters 2-16 as numbered there.",
     "added_by": "V6 Import (Latin batch 2 2026-08-30)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Petronius",
@@ -11838,7 +11867,7 @@
     "e_source_url": "http://www.documentacatholicaomnia.eu/02m/1057-1134,_Hildebertus_Turonensis_Episcopus,_De_Ornatu_Mundi,_MLT.pdf",
     "print_source": "Patrologia Latina 171 (Migne), cols. 1235-1238, printed there under Hildebert of Lavardin's name (a known misattribution; the poem is by Peter Riga). A different, much shorter poem than Petrus Riga's Aurora.",
     "added_by": "Claude batch 2026-09-10",
-    "license": "unknown"
+    "license": "Noncommercial use only (Documenta Catholica Omnia: the downloaded documents are for study, research or edification and may not be used for gain, and the Society claims copyright on the formatting, not on the texts; read 2026-12-27)"
   },
   {
     "author": "Phaedrus",
@@ -12571,12 +12600,13 @@
   },
   {
     "author": "Plato",
-    "work": "Sophist",
+    "work": "Sophista",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a1999.01.0171",
     "print_source": "Platonis Opera, ed. John Burnet.Oxford University Press, 1903.",
     "added_by": "Elizabeth Hunter",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for plato.sophista, which the site's lookup matches exactly; the row read 'Plato / Sophist' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Plato",
@@ -14350,7 +14380,8 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/https://drive.google.com/file/d/0B59Y3skKEZuqWGhKdXBOUk5yam5KcU1mX18yZFFIdVB0TmFR/view?usp=sharing",
     "print_source": "Carolus Fridericus Augustus Nobbe, ed. Opera Omnia Uno Volumine Comprehensa (Carolus Tauchnitius [suntibus et typis Caroli Tauchnitii]). Leipzig and London. 1850. ( edited by Anthony Corbeill, University of Virginia",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The source is a Google Drive file whose terms could not be read (2026-12-27, coordination issue 17)"
   },
   {
     "author": "Pseudo-Cyprian",
@@ -14359,7 +14390,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.tertullian.org/latin/carmen_de_iudicio_domini.htm",
     "print_source": "J.H. Wasink. Carmen ad Flavium Felicem de resurrectione mortuorum et de iudicio Domini, recensuit, prolegomenis commentario indicibus instruxit J.H.W, Florilegium Patristicum Supplementum I. Bonn. 1937.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Source states no license; the page names its transcriber (Roger Pearse, 2002) and the printed edition it follows (tertullian.org, read 2026-12-27)"
   },
   {
     "author": "Pseudo-Cyprian",
@@ -14485,7 +14516,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.tertullian.org/latin/carmen_genesis.htm",
     "print_source": "G. Hartel. S. Thasci Caecili Cypriani Opera Omnia, Corpus Scriptorum Ecclesiasticorum Latinorum 3.1868.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Source states no license; the page names its transcriber (Roger Pearse, 2002) and the printed edition it follows (tertullian.org, read 2026-12-27)"
   },
   {
     "author": "Pseudo-Cyprian",
@@ -14629,7 +14660,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/aetna.html",
     "print_source": "R. Ellis. Oxford 1907.",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14638,7 +14669,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/aetna.html",
     "print_source": "Various Editions.",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14647,7 +14678,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/catalepton.html",
     "print_source": "R. Ellis. Oxford 1907.",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14656,7 +14687,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/ciris.html",
     "print_source": "R. Ellis. Oxford 1907.",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14665,7 +14696,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/copa.html",
     "print_source": "",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14674,7 +14705,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/culex.html",
     "print_source": "",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14683,7 +14714,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/dirae.html",
     "print_source": "",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14692,7 +14723,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/elegiae_maecenatem.html",
     "print_source": "",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14701,7 +14732,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/lydia.html",
     "print_source": "",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14710,7 +14741,7 @@
     "e_source_url": "http://www.forumromanum.org/literature/moretum.html",
     "print_source": "",
     "added_by": "Caitlin Diddams",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vergil",
@@ -14719,7 +14750,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.forumromanum.org/literature/priapea.html",
     "print_source": "",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Noncommercial use only (Forum Romanum, Corpus Scriptorum Latinorum terms of use, read 2026-12-27 in the Internet Archive copy of 2015 because the site now answers with a placeholder page: texts entered from public-domain editions may be freely copied and distributed for private and educational use with the source cited, and any commercial use is prohibited)"
   },
   {
     "author": "Pseudo-Vitensis",
@@ -14728,7 +14759,8 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://www.mlat.uzh.ch/MLS/xanfang.php?tabelle=Victor_Vitensis_cps19&corpus=19&allow_download=0&lang=0",
     "print_source": "Michael Petschenig Notitia provinciarum et civitatum Africae. Osterreichische Akademie der Wissenschaften, Wien, Osterreich, 1881.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "mlat.uzh.ch did not answer on 2026-12-27 and the Internet Archive holds no copy of its information page, so the terms could not be read (coordination issue 17)"
   },
   {
     "author": "Pseudoaristotle",
@@ -15133,7 +15165,8 @@
     "e_source_url": "",
     "print_source": "B.L. UllmanDe laboribus Herculis, 2 vol.. Turici, 1951.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The Version 3 record names no electronic source and the printed editions it cites (Ullman 1951, Baldassarri 2014) are recent, so the terms could not be read (2026-12-27, coordination issue 17)"
   },
   {
     "author": "Salutati, Coluccio",
@@ -15142,7 +15175,8 @@
     "e_source_url": "",
     "print_source": "S.U. BaldassarriPolitical Writings. Cambridge, 2014.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The Version 3 record names no electronic source and the printed editions it cites (Ullman 1951, Baldassarri 2014) are recent, so the terms could not be read (2026-12-27, coordination issue 17)"
   },
   {
     "author": "Salvian of Marseilles",
@@ -15929,30 +15963,33 @@
   },
   {
     "author": "Servius Honoratus",
-    "work": "In Virgilii Aeneidos Libros Commentarius (Commentary on the Aeneid of Vergil)",
+    "work": "In Virgilii Aeneidos Libros Commentarius",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a1999.02.0053",
     "print_source": "Georgius Thilo, In Vergilii carmina comentarii. Leipzig: B. G. Teubner, 1881.",
     "added_by": "Elizabeth Hunter",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for servius_honoratus.in_virgilii_aeneidos_libros_commentarius, which the site's lookup matches exactly; the row read 'Servius Honoratus / In Virgilii Aeneidos Libros Commentarius (Commentary on the Aeneid of Vergil)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Servius Honoratus",
-    "work": "In Virgilii Bucolicon Librum Commentarius (Commentary on the Eclogues of Vergil)",
+    "work": "In Virgilii Bucolicon Librum Commentarius",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2007.01.0091",
     "print_source": "Georgius Thilo, In Vergilii carmina comentarii. Leipzig: B. G. Teubner, 1881.",
     "added_by": "Elizabeth Hunter",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for servius_honoratus.in_virgilii_bucolicon_librum_commentarius, which the site's lookup matches exactly; the row read 'Servius Honoratus / In Virgilii Bucolicon Librum Commentarius (Commentary on the Eclogues of Vergil)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Servius Honoratus",
-    "work": "In Virgilii Georgicon Libros Commentarius (Commentary on the Georgics of Vergil)",
+    "work": "In Virgilii Georgicon Libros Commentarius",
     "e_source": "Perseus",
     "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2007.01.0092",
     "print_source": "Georgius Thilo, In Vergilii carmina comentarii. Leipzig: B. G. Teubner, 1881.",
     "added_by": "Elizabeth Hunter",
-    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)"
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for servius_honoratus.in_virgilii_georgicon_libros_commentarius, which the site's lookup matches exactly; the row read 'Servius Honoratus / In Virgilii Georgicon Libros Commentarius (Commentary on the Georgics of Vergil)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Severus Sulpicius",
@@ -16331,7 +16368,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The source 'Greek & Latin Texts' could not be identified on 2026-12-27; no live file reads this row (coordination issue 17)"
   },
   {
     "author": "Statius",
@@ -16340,7 +16378,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The source 'Greek & Latin Texts' could not be identified on 2026-12-27; no live file reads this row (coordination issue 17)"
   },
   {
     "author": "Statius",
@@ -16349,7 +16388,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The source 'Greek & Latin Texts' could not be identified on 2026-12-27; no live file reads this row (coordination issue 17)"
   },
   {
     "author": "Statius",
@@ -16358,7 +16398,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The source 'Greek & Latin Texts' could not be identified on 2026-12-27; no live file reads this row (coordination issue 17)"
   },
   {
     "author": "Statius",
@@ -16367,7 +16408,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "V6 Import",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "The source 'Greek & Latin Texts' could not be identified on 2026-12-27; no live file reads this row (coordination issue 17)"
   },
   {
     "author": "Statius",
@@ -16506,12 +16548,13 @@
   },
   {
     "author": "Symmachus",
-    "work": "Epistulae (Books 1-10)",
+    "work": "Epistulae",
     "e_source": "Latin Wikisource",
     "e_source_url": "https://la.wikisource.org/wiki/Libri_Decem_Epistolarum",
     "print_source": "Patrologia Latina 18 (Migne). Book and letter numbering follow PL, which differs in places from Seeck (MGH AA 6.1).",
     "added_by": "V6 Import (Latin batch 2 2026-08-30)",
-    "license": "CC BY-SA 4.0 (Latin Wikisource)"
+    "license": "CC BY-SA 4.0 (Latin Wikisource)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for symmachus.epistulae, which the site's lookup matches exactly; the row read 'Symmachus / Epistulae (Books 1-10)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Tacitus",
@@ -16894,29 +16937,32 @@
   {
     "author": "Theodulf of Orleans",
     "work": "Carmina",
-    "e_source": "",
-    "e_source_url": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/testo/testo/codice/THEODULF%7Ccarm%7C001",
     "print_source": "",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source entered 2026-12-27: the row came in with the Carolingian import of 2 March 2026 (commit fc2163c4, texts supplied by M. Paccara and F. Stella of the University of Siena, whose other 122 rows all name Musisque Deoque), and the file's text was compared with the Musa Medievalis page (carmen 1: 313 of the file's 314 lines are on the page) (coordination issue 17)."
   },
   {
     "author": "Theodulf of Orleans",
     "work": "Carmina Appendix",
-    "e_source": "",
-    "e_source_url": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/",
     "print_source": "",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source entered 2026-12-27: the row came in with the Carolingian import of 2 March 2026 (commit fc2163c4, texts supplied by M. Paccara and F. Stella of the University of Siena, whose other 122 rows all name Musisque Deoque), and the file's text was compared with the Musa Medievalis page (no page compared; the row is read by no live file) (coordination issue 17)."
   },
   {
     "author": "Theodulf of Orleans",
     "work": "Epitaphia",
-    "e_source": "",
-    "e_source_url": "",
+    "e_source": "Musisque Deoque",
+    "e_source_url": "https://www.musamedievalis.it/testo/testo/codice/THEODULF%7Cepit%7C001",
     "print_source": "",
     "added_by": "M. Paccara & F. Stella (University of Siena)",
-    "license": "unknown"
+    "license": "Noncommercial use only. All rights reserved by the Musisque Deoque project, the editors and the original authors. The terms bar commercial use without agreement and allow reproduction only on paper or portable offline media, for scholarly, teaching or documentary use, unaltered and with date, author and source cited (terms at mqdq.it, summarized from the Italian)",
+    "note": "Source entered 2026-12-27: the row came in with the Carolingian import of 2 March 2026 (commit fc2163c4, texts supplied by M. Paccara and F. Stella of the University of Siena, whose other 122 rows all name Musisque Deoque), and the file's text was compared with the Musa Medievalis page (epitaph 1: 8 lines of the file are on the page, which holds the first epitaph only) (coordination issue 17)."
   },
   {
     "author": "Theodulfus, episcopus Aurelianensis",
@@ -17105,7 +17151,7 @@
     "e_source_url": "https://web.archive.org/web/20240812080521/http://virgil.org/",
     "print_source": "Brinton, Anna Cox, Maphaeus Vegius and his Thirteenth Book of the Aeneid: A Chapter on Virgil in the Renaissance. Stanford: Stanford University Press, 1930.",
     "added_by": "V3 Legacy Import",
-    "license": "unknown"
+    "license": "Source states no license (virgil.org, read 2026-12-27)"
   },
   {
     "author": "Venantius Fortunatus",
@@ -17114,7 +17160,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/xanfang.php?n=77",
     "print_source": "Leo, Friedrich, ed. Venanti Honori Clementiani Fortunati Opera Poetica (Monumenta Germaniae Historica, Auctores Antiquissimi 4.1). Berlin: Weidmann, 1881.",
     "added_by": "V6 Import (Latin medieval batch 2026-08-31)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Venantius Fortunatus",
@@ -17123,7 +17169,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/xanfang.php?n=77",
     "print_source": "Patrologia Latina 88 (Migne, 1850), cols. 336-426.",
     "added_by": "V6 Import (Latin medieval batch 2026-08-31)",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Vergil",
@@ -18432,12 +18478,13 @@
   },
   {
     "author": "Justin",
-    "work": "Epitome of the Philippic Histories of Pompeius Trogus",
+    "work": "Epitome",
     "e_source": "The Latin Library",
     "e_source_url": "https://www.thelatinlibrary.com/justin.html",
     "print_source": "Edition not stated by the source.",
     "added_by": "V6 Import (Latin batch 2026-08-30)",
-    "license": "Public-domain edition, source states no license"
+    "license": "Public-domain edition, source states no license",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for justin.epitome, which the site's lookup matches exactly; the row read 'Justin / Epitome of the Philippic Histories of Pompeius Trogus' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Velleius Paterculus",
@@ -18459,12 +18506,13 @@
   },
   {
     "author": "Frontinus",
-    "work": "De Aquis Urbis Romae",
+    "work": "De Aquis",
     "e_source": "The Latin Library",
     "e_source_url": "https://www.thelatinlibrary.com/frontinus.html",
     "print_source": "Edition not stated by the source.",
     "added_by": "V6 Import (Latin batch 2026-08-30)",
-    "license": "Public-domain edition, source states no license"
+    "license": "Public-domain edition, source states no license",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for frontinus.de_aquis, which the site's lookup matches exactly; the row read 'Frontinus / De Aquis Urbis Romae' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Pomponius Mela",
@@ -18977,7 +19025,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0051.tlg001/",
     "print_source": "",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Antisthenes",
@@ -18986,7 +19035,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0051.tlg002/",
     "print_source": "",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Apollonius Dyscolus",
@@ -19166,7 +19216,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg1328.tlg001/",
     "print_source": "Ernst von Leutsch and F. G. Schneidewin, Paroemiographi Graeci, Vol. 1, Göttingen: Vandenhoeck et Ruprecht, 1839.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Dionysius Halicarnassensis",
@@ -19373,7 +19424,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0015.tlg002/",
     "print_source": "Augustus Lentz, Grammatici Graeci, Vol. 3.1, Leipzig: Teubner, 1867.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Libanius",
@@ -19463,7 +19515,8 @@
     "e_source_url": "https://scaife.perseus.org/library/urn:cts:greekLit:tlg0542.tlg002/",
     "print_source": "Karl von Jan, Musici Scriptores Graeci, Leipzig: Teubner, 1895.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "scaife.perseus.org answered a bot check on 2026-12-27 and this textgroup is absent from the First1KGreek and canonical-greekLit clones of 2026-11-08, so the TEI header could not be read (coordination issue 17)"
   },
   {
     "author": "Novum Testamentum",
@@ -20372,7 +20425,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 178 (Migne); per-letter editorial argumenta omitted.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Abelard",
@@ -20381,7 +20434,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 178 (Migne); Migne’s editorial argumentum (ch. 1) omitted, chapters 2-16 as numbered there.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Agnellus Ravennatis",
@@ -20399,7 +20452,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/xanfang.php?n=337",
     "print_source": "Patrologia Latina 210 (Migne), cols. 485-576.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Alan de Insulis",
@@ -20408,7 +20461,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/xanfang.php?n=337",
     "print_source": "Patrologia Latina 210 (Migne), cols. 431-482.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Ammianus Marcellinus",
@@ -20876,7 +20929,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 77 (Migne); the facing Greek version of Zacharias omitted.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Gregorius Magnus",
@@ -20885,7 +20938,7 @@
     "e_source_url": "https://monumenta.ch/latein/",
     "print_source": "Patrologia Latina 77 (Migne).",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Hilary of Poitiers Pseudo",
@@ -21227,7 +21280,7 @@
     "e_source_url": "https://www.monumenta.ch/latein/xanfang.php?n=77",
     "print_source": "Patrologia Latina 88 (Migne, 1850), cols. 336-426.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license; each text page carries the notice '© 2006 - 2026 Monumenta Informatik' and names the printed edition it reproduces (monumenta.ch, read 2026-12-27)"
   },
   {
     "author": "Walahfrid Strabo",
@@ -21259,65 +21312,72 @@
   {
     "author": "Bernard Silvestris",
     "work": "Cosmographia",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
-    "print_source": "",
+    "e_source": "Internet Archive",
+    "e_source_url": "https://archive.org/details/bernardisilvestrisdemundiuniversitatesivemegacosmusetmicrocosmused.barach1876",
+    "print_source": "Barach, Carl Sigmund, and Johann Wrobel, eds. Bernardi Silvestris De mundi universitate libri duo sive Megacosmus et Microcosmus (Bibliotheca Philosophorum Mediae Aetatis I). Innsbruck: Wagner, 1876.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Public domain (Internet Archive scan of an edition published 1876)",
+    "note": "Filled 2026-12-27 from the row 'Bernardus Silvestris / Cosmographia (De mundi universitate)', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17)."
   },
   {
     "author": "Commodianus",
     "work": "Instructiones",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
+    "e_source": "The Latin Library",
+    "e_source_url": "https://www.thelatinlibrary.com",
     "print_source": "",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Public-domain edition, source states no license",
+    "note": "Filled 2026-12-27 from the row 'Commodian / Instructiones', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17)."
   },
   {
     "author": "Cyprian",
     "work": "De Unitate Ecclesiae Catholicae",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
-    "print_source": "",
+    "e_source": "Open Greek and Latin / CSEL",
+    "e_source_url": "https://scaife.perseus.org/library/urn:cts:latinLit:stoa0104a.stoa010/",
+    "print_source": "Cyprian. Saint. S. Thasci Caecili Cypriani Opera omnia, Pars I (Corpus Scriptorum Ecclesiasticorum Latinorum, Volume 3.1). Hartel, Wilhelm von, editor. Vienna: Gerold, 1868.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Filled 2026-12-27 from the row 'Cyprian Saint / De Unitate Ecclesiae Catholicae Liber', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17). The CSEL row was chosen over the Latin Library row because the file spells uos, the orthography of Hartel's CSEL text."
   },
   {
     "author": "Geoffrey of Vinsauf",
     "work": "Documentum",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
-    "print_source": "",
+    "e_source": "archive.org (OCR text)",
+    "e_source_url": "https://archive.org/details/lesartspoetiquesdudouzfaral",
+    "print_source": "Edmond Faral, ed., Les arts poetiques du XIIe et du XIIIe siecle. Paris: Champion, 1924, pp. 263-320. Also known as Geoffrey of Vinsauf.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Public domain (Internet Archive scan of an edition published 1924)",
+    "note": "Filled 2026-12-27 from the row 'Galfridus de Vino Salvo / Documentum de modo et arte dictandi et versificandi', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17)."
   },
   {
     "author": "Geoffrey of Vinsauf",
     "work": "Poetria Nova",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
-    "print_source": "",
+    "e_source": "archive.org (OCR text)",
+    "e_source_url": "https://archive.org/details/lesartspoetiquesdudouzfaral",
+    "print_source": "Edmond Faral, ed., Les arts poetiques du XIIe et du XIIIe siecle. Paris: Champion, 1924, pp. 194-262. Also known as Geoffrey of Vinsauf.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Public domain (Internet Archive scan of an edition published 1924)",
+    "note": "Filled 2026-12-27 from the row 'Galfridus de Vino Salvo / Poetria Nova', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17)."
   },
   {
     "author": "Johannes Hanville",
     "work": "Architrenius",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
-    "print_source": "",
+    "e_source": "archive.org",
+    "e_source_url": "https://archive.org/details/anglolatinsatiri01wrig",
+    "print_source": "Thomas Wright, ed., The Anglo-Latin Satirical Poets and Epigrammatists of the Twelfth Century, Rolls Series 59, vol. 1. London: Longman, 1872, pp. 240-392. The modern critical edition (Schmidt, ed. and trans., 1974) is in copyright and was not used.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Public domain (Internet Archive scan of an edition published 1872)",
+    "note": "Filled 2026-12-27 from the row 'Johannes de Hauvilla / Architrenius', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17)."
   },
   {
     "author": "Matthew of Vendome",
     "work": "Ars Versificatoria",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
-    "print_source": "",
+    "e_source": "archive.org (OCR text)",
+    "e_source_url": "https://archive.org/details/lesartspoetiquesdudouzfaral",
+    "print_source": "Edmond Faral, ed., Les arts poetiques du XIIe et du XIIIe siecle. Paris: Champion, 1924, pp. 106-193. Also known as Matthew of Vendome.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Public domain (Internet Archive scan of an edition published 1924)",
+    "note": "Filled 2026-12-27 from the row 'Matthaeus Vindocinensis / Ars Versificatoria', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17)."
   },
   {
     "author": "Saxo Grammaticus",
@@ -21326,16 +21386,18 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "No row under another name holds this file's source, and the import record of 2026-05-14 names none (2026-12-27, coordination issue 17)"
   },
   {
     "author": "Walter de Chatillon",
     "work": "Alexandreis",
-    "e_source": "Source to be confirmed",
-    "e_source_url": "",
-    "print_source": "",
+    "e_source": "Bibliotheca Augustana (hs-augsburg.de)",
+    "e_source_url": "https://www.hs-augsburg.de/~harsch/Chronologia/Lspost12/Castellione/cas_alpr.html",
+    "print_source": "Colker, Marvin L., ed. Galteri de Castellione Alexandreis (Thesaurus Mundi 17). Padua: In aedibus Antenoreis, 1978.",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "Source states no license (the Impressum of Bibliotheca Augustana names its editor, Ulrich Harsch, and gives no terms for the texts; read 2026-12-27)",
+    "note": "Filled 2026-12-27 from the row 'Gualterus de Castellione / Alexandreis', the same file's record under its Latinized name, which the placeholder of 2026-10-07 had left as 'Source to be confirmed' (coordination issue 17)."
   },
   {
     "author": "Gregory of Nazianzus",
@@ -21344,7 +21406,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "No row under another name holds this file's source, and the import record of 2026-05-14 names none (2026-12-27, coordination issue 17)"
   },
   {
     "author": "Phlegon",
@@ -21353,7 +21416,8 @@
     "e_source_url": "",
     "print_source": "",
     "added_by": "Tesserae Project",
-    "license": "unknown"
+    "license": "unknown",
+    "note": "No row under another name holds this file's source, and the import record of 2026-05-14 names none (2026-12-27, coordination issue 17)"
   },
   {
     "author": "Anvari",
@@ -21825,12 +21889,13 @@
   },
   {
     "author": "Diodorus Siculus",
-    "work": "Bibliotheca Historica (Books 1-5, 11-17, 18-20)",
+    "work": "Bibliotheca Historica",
     "e_source": "Perseus Digital Library / Open Greek and Latin (canonical-greekLit, TLG 0060.001)",
     "e_source_url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0060/tlg001",
     "print_source": "Diodori Bibliotheca Historica, Books 1-5 (perseus-grc5): Bekker, Immanuel, Ludwig Dindorf and Friedrich Vogel, eds. Leipzig: Teubner, 1888-1890. Books 11-17 (perseus-grc4): Diodorus of Sicily, vols. IV-VIII. Oldfather, C. H., Charles L. Sherman and C. Bradford Welles, eds. Cambridge, MA: Harvard University Press; London: William Heinemann, 1946-1963. Loeb Classical Library. Books 18-20 (perseus-grc6): Bekker, Dindorf and Curt Theodor Fischer, eds. Leipzig: Teubner, 1903-1906. (Licence: CC BY-SA 4.0; translation by C. H. Oldfather, Charles L. Sherman, C. Bradford Welles and Russel M. Geer, Loeb, 1933-1963, from LacusCurtius.)",
     "added_by": "V6 Import (historians, 2026-10-09)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for diodorus_siculus.bibliotheca_historica, which the site's lookup matches exactly; the row read 'Diodorus Siculus / Bibliotheca Historica (Books 1-5, 11-17, 18-20)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Procopius",
@@ -23638,12 +23703,13 @@
   },
   {
     "author": "Diogenes Laertius",
-    "work": "Vitae philosophorum (Lives of Eminent Philosophers)",
+    "work": "Vitae Philosophorum",
     "e_source": "Perseus Digital Library / Open Greek and Latin (canonical-greekLit, TLG 0004.001)",
     "e_source_url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0004/tlg001",
     "print_source": "Diogenes Laertius, Lives of Eminent Philosophers. R. D. Hicks, ed. Cambridge, MA: Harvard University Press, 1925. (Loeb Greek text.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for diogenes_laertius.vitae_philosophorum, which the site's lookup matches exactly; the row read 'Diogenes Laertius / Vitae philosophorum (Lives of Eminent Philosophers)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Plotinus",
@@ -23656,12 +23722,13 @@
   },
   {
     "author": "Dio Chrysostom",
-    "work": "Orationes (Orations 1 to 80, without 14 to 18)",
+    "work": "Orationes",
     "e_source": "Perseus Digital Library / Open Greek and Latin (canonical-greekLit, TLG 0612.001)",
     "e_source_url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0612/tlg001",
     "print_source": "Dionis Prusaensis quem vocant Chrysostomum quae exstant omnia. H. von Arnim, ed. Berlin: Weidmann, 1893-1896. (Licence: CC BY-SA 4.0. Orations 14 to 18 are not in the Perseus file.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for dio_chrysostom.orationes, which the site's lookup matches exactly; the row read 'Dio Chrysostom / Orationes (Orations 1 to 80, without 14 to 18)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Heliodorus",
@@ -23683,12 +23750,13 @@
   },
   {
     "author": "Xenophon of Ephesus",
-    "work": "Ephesiaca (An Ephesian Tale)",
+    "work": "Ephesiaca",
     "e_source": "Perseus Digital Library / Open Greek and Latin (canonical-greekLit, TLG 0641.001)",
     "e_source_url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0641/tlg001",
     "print_source": "Erotici Scriptores Graeci, vol. 1. Rudolf Hercher, ed. Leipzig: Teubner, 1858. (Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for xenophon_of_ephesus.ephesiaca, which the site's lookup matches exactly; the row read 'Xenophon of Ephesus / Ephesiaca (An Ephesian Tale)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Socrates Scholasticus",
@@ -23719,12 +23787,13 @@
   },
   {
     "author": "Philostorgius",
-    "work": "Historia ecclesiastica (epitome and fragments)",
+    "work": "Historia Ecclesiastica",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 2058.001)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg2058/tlg001",
     "print_source": "Philostorgius, Kirchengeschichte. Joseph Bidez, ed. Leipzig: Hinrichs, 1913. (Die griechischen christlichen Schriftsteller 21. Licence: CC BY-SA 4.0. The file comes from an OCR of the print. The German apparatus has been cleaned away where it stood in the running text.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for philostorgius.historia_ecclesiastica, which the site's lookup matches exactly; the row read 'Philostorgius / Historia ecclesiastica (epitome and fragments)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Anna Comnena",
@@ -23791,30 +23860,33 @@
   },
   {
     "author": "Clement of Rome",
-    "work": "Epistula II ad Corinthios (the so-called Second Clement, not by Clement)",
+    "work": "Epistula II ad Corinthios",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 1271.002)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg1271/tlg002",
     "print_source": "The Apostolic Fathers, vol. 1. Kirsopp Lake, ed. and trans. Cambridge, MA: Harvard University Press, 1912. (Loeb Greek text. Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for clement_of_rome.epistula_ii_ad_corinthios, which the site's lookup matches exactly; the row read 'Clement of Rome / Epistula II ad Corinthios (the so-called Second Clement, not by Clement)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Didache",
-    "work": "Didache (The Teaching of the Twelve Apostles)",
+    "work": "Didache",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 1311.001)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg1311/tlg001",
     "print_source": "The Apostolic Fathers, vol. 1. Kirsopp Lake, ed. and trans. Cambridge, MA: Harvard University Press, 1912. (Loeb Greek text. Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for didache.didache, which the site's lookup matches exactly; the row read 'Didache / Didache (The Teaching of the Twelve Apostles)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Hermas",
-    "work": "Pastor (The Shepherd of Hermas), through Similitude 9.30.2",
+    "work": "Pastor",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 1419.001)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg1419/tlg001",
     "print_source": "The Apostolic Fathers, vol. 2. Kirsopp Lake, ed. and trans. Cambridge, MA: Harvard University Press, 1913. (Loeb Greek text. Licence: CC BY-SA 4.0. The file ends at Similitude 9.30.2, where the Greek manuscript ends. The rest of the print is Latin that the OCR read as Greek, and it is left out.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for hermas.pastor, which the site's lookup matches exactly; the row read 'Hermas / Pastor (The Shepherd of Hermas), through Similitude 9.30.2' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Justin Martyr",
@@ -23845,21 +23917,23 @@
   },
   {
     "author": "Athenagoras",
-    "work": "Legatio pro Christianis",
+    "work": "Legatio",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 1205.001)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg1205/tlg001",
     "print_source": "Athenagoras, Legatio pro Christianis. Edition from the Perseus and First1KGreek files. (Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for athenagoras.legatio, which the site's lookup matches exactly; the row read 'Athenagoras / Legatio pro Christianis' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Athenagoras",
-    "work": "De resurrectione mortuorum",
+    "work": "De Resurrectione",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 1205.002)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg1205/tlg002",
     "print_source": "Athenagoras, De resurrectione. Edition from the Perseus and First1KGreek files. (Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for athenagoras.de_resurrectione, which the site's lookup matches exactly; the row read 'Athenagoras / De resurrectione mortuorum' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Theophilus of Antioch",
@@ -23881,12 +23955,13 @@
   },
   {
     "author": "Athanasius",
-    "work": "De incarnatione verbi",
+    "work": "De Incarnatione",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 2035.002)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg2035/tlg002",
     "print_source": "St. Athanasius on the Incarnation. Archibald Robertson, ed. 2nd ed. London: David Nutt, 1893. (Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for athanasius.de_incarnatione, which the site's lookup matches exactly; the row read 'Athanasius / De incarnatione verbi' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Athanasius",
@@ -23926,21 +24001,23 @@
   },
   {
     "author": "John of Damascus",
-    "work": "Barlaam et Ioasaph (attributed to John of Damascus)",
+    "work": "Barlaam et Ioasaph",
     "e_source": "Perseus Digital Library / Open Greek and Latin (canonical-greekLit, TLG 2934.066)",
     "e_source_url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg2934/tlg066",
     "print_source": "Barlaam and Ioasaph. G. R. Woodward and H. Mattingly, eds. and trans. Cambridge, MA: Harvard University Press, 1914. (Loeb Greek text. Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for john_of_damascus.barlaam_et_ioasaph, which the site's lookup matches exactly; the row read 'John of Damascus / Barlaam et Ioasaph (attributed to John of Damascus)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Enoch",
-    "work": "Apocalypsis Enochi (the Book of the Watchers, chapters 1 to 32)",
+    "work": "Apocalypsis Enochi",
     "e_source": "Open Greek and Latin (First1KGreek, TLG 1463.001)",
     "e_source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg1463/tlg001",
     "print_source": "The Old Testament in Greek, vol. 3: Liber Enoch. H. B. Swete, ed. Cambridge: Cambridge University Press, 1905. (Licence: CC BY-SA 4.0.)",
     "added_by": "V6 Import (Greek tranche, 2026-10-24)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for enoch.apocalypsis_enochi, which the site's lookup matches exactly; the row read 'Enoch / Apocalypsis Enochi (the Book of the Watchers, chapters 1 to 32)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Julian",
@@ -24070,39 +24147,43 @@
   },
   {
     "author": "Aquinas",
-    "work": "Summa Theologiae 2 (Prima Secundae)",
+    "work": "Summa Theologiae 2",
     "e_source": "Corpus Thomisticum",
     "e_source_url": "https://www.corpusthomisticum.org/sth2001.html",
     "print_source": "Textum Leoninum (Rome 1891) as edited by Roberto Busa and Enrique Alarcon, Corpus Thomisticum, Fundacion Tomas de Aquino.",
     "added_by": "V6 Import (Latin tranche 2026-10-24)",
-    "license": "All rights reserved by the Fundacion Tomas de Aquino (the site states \"Iura omnia asservantur\"), no reuse license stated"
+    "license": "All rights reserved by the Fundacion Tomas de Aquino (the site states \"Iura omnia asservantur\"), no reuse license stated",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for aquinas.summa_theologiae_2, which the site's lookup matches exactly; the row read 'Aquinas / Summa Theologiae 2 (Prima Secundae)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Aquinas",
-    "work": "Summa Theologiae 3 (Secunda Secundae)",
+    "work": "Summa Theologiae 3",
     "e_source": "Corpus Thomisticum",
     "e_source_url": "https://www.corpusthomisticum.org/sth3001.html",
     "print_source": "Textum Leoninum (Rome 1895) as edited by Roberto Busa and Enrique Alarcon, Corpus Thomisticum, Fundacion Tomas de Aquino.",
     "added_by": "V6 Import (Latin tranche 2026-10-24)",
-    "license": "All rights reserved by the Fundacion Tomas de Aquino (the site states \"Iura omnia asservantur\"), no reuse license stated"
+    "license": "All rights reserved by the Fundacion Tomas de Aquino (the site states \"Iura omnia asservantur\"), no reuse license stated",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for aquinas.summa_theologiae_3, which the site's lookup matches exactly; the row read 'Aquinas / Summa Theologiae 3 (Secunda Secundae)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Aquinas",
-    "work": "Summa Theologiae 4 (Tertia Pars)",
+    "work": "Summa Theologiae 4",
     "e_source": "Corpus Thomisticum",
     "e_source_url": "https://www.corpusthomisticum.org/sth4001.html",
     "print_source": "Textum Leoninum (Rome 1903) as edited by Roberto Busa and Enrique Alarcon, Corpus Thomisticum, Fundacion Tomas de Aquino.",
     "added_by": "V6 Import (Latin tranche 2026-10-24)",
-    "license": "All rights reserved by the Fundacion Tomas de Aquino (the site states \"Iura omnia asservantur\"), no reuse license stated"
+    "license": "All rights reserved by the Fundacion Tomas de Aquino (the site states \"Iura omnia asservantur\"), no reuse license stated",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for aquinas.summa_theologiae_4, which the site's lookup matches exactly; the row read 'Aquinas / Summa Theologiae 4 (Tertia Pars)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Gregory of Tours",
-    "work": "Historiarum Libri X (History of the Franks)",
+    "work": "Historiarum Libri X",
     "e_source": "Latin Wikisource",
     "e_source_url": "https://la.wikisource.org/wiki/Historiarum_Francorum_libri_X",
     "print_source": "Not stated on the Wikisource pages. Retrieved 2026-10-24.",
     "added_by": "V6 Import (Latin tranche 2026-10-24)",
-    "license": "CC BY-SA 4.0 (Latin Wikisource)"
+    "license": "CC BY-SA 4.0 (Latin Wikisource)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for gregory_of_tours.historiarum_libri_x, which the site's lookup matches exactly; the row read 'Gregory of Tours / Historiarum Libri X (History of the Franks)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Geoffrey of Monmouth",
@@ -24115,12 +24196,13 @@
   },
   {
     "author": "Gesta Romanorum",
-    "work": "Gesta Romanorum Oesterley (edition of Hermann Oesterley, 1872)",
+    "work": "Gesta Romanorum Oesterley",
     "e_source": "Latin Wikisource",
     "e_source_url": "https://la.wikisource.org/wiki/Gesta_Romanorum_(Oesterley)",
     "print_source": "Hermann Oesterley, Gesta Romanorum. Berlin: Weidmannsche Buchhandlung, 1872.",
     "added_by": "V6 Import (Latin tranche 2026-10-24)",
-    "license": "CC BY-SA 4.0 (Latin Wikisource)"
+    "license": "CC BY-SA 4.0 (Latin Wikisource)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for gesta_romanorum.gesta_romanorum_oesterley, which the site's lookup matches exactly; the row read 'Gesta Romanorum / Gesta Romanorum Oesterley (edition of Hermann Oesterley, 1872)' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Valla",
@@ -33817,12 +33899,13 @@
   },
   {
     "author": "Dares Phrygius",
-    "work": "De excidio Troiae historia",
+    "work": "De Excidio Troiae",
     "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000115",
     "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000115/format/xml",
     "print_source": "Daretis Phrygii De excidio Troiae historia, ed. F. Meister. Leipzig: Teubner, 1873 (stereotype edition 1991).",
     "added_by": "Tesserae Project",
-    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for dares_phrygius.de_excidio_troiae, which the site's lookup matches exactly; the row read 'Dares Phrygius / De excidio Troiae historia' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Dictys Cretensis",
@@ -33898,12 +33981,13 @@
   },
   {
     "author": "Fulgentius",
-    "work": "De aetatibus mundi et hominis",
+    "work": "De Aetatibus Mundi",
     "e_source": "DigilibLT (Biblioteca digitale di testi latini tardoantichi, Università del Piemonte Orientale), TEI file DLT000224",
     "e_source_url": "https://digiliblt.uniupo.it/teidocs/idno/DLT000224/format/xml",
     "print_source": "Fabii Planciadis Fulgentii V. C. Opera; accedunt Fabii Claudii Gordiani Fulgentii V. C. De aetatibus mundi et hominis et S. Fulgentii episcopi super Thebaiden, ed. R. Helm, with additions by J. Préaux. Stuttgart: Teubner, 1970 (reprint of the edition of 1898).",
     "added_by": "Tesserae Project",
-    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+    "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)",
+    "note": "Retitled 2026-12-27 to the author and title the site displays for fulgentius.de_aetatibus_mundi, which the site's lookup matches exactly; the row read 'Fulgentius / De aetatibus mundi et hominis' before and no live file read it (coordination issue 17)."
   },
   {
     "author": "Fulgentius",
@@ -33967,5 +34051,75 @@
     "print_source": "Terentiani Mauri De litteris, de syllabis, de metris, ed. C. Cignolo. Hildesheim, 2002, 2 vols. (Collectanea Grammatica Latina 2.1 and 2.2).",
     "added_by": "Tesserae Project",
     "license": "CC BY-NC-SA 3.0 IT (digilibLT TEI header)"
+  },
+  {
+    "author": "Magnus Felix Ennodius",
+    "work": "Carmina 2",
+    "e_source": "Open Greek and Latin / CSEL",
+    "e_source_url": "https://scaife.perseus.org/library/urn:cts:latinLit:stoa0114a.stoa003/",
+    "print_source": "Magnus Felix Ennodius. Magni Felicis Ennodii Opera Omnia (Corpus Scriptorum Ecclesiasticorum Latinorum, Volume 6). Hartel, Wilhelm, editor. Vienna: Gerold, 1882.",
+    "added_by": "V6 Import",
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Row added 2026-12-27 for magnus_felix_ennodius.carmina_2 under the author and title the site displays, copied from the row 'Magnus Felix Ennodius / Carmina 1 Praefationes'. Book 2 of the same CSEL Carmina as the row for book 1 (Hartel 1882); the two files split the one work. (coordination issue 17)"
+  },
+  {
+    "author": "Salvian of Marseilles",
+    "work": "Epistulae Selections",
+    "e_source": "Open Greek and Latin / CSEL",
+    "e_source_url": "https://scaife.perseus.org/library/urn:cts:latinLit:stoa0249a.stoa003/",
+    "print_source": "Salvian of Marseilles. Sancti Eucherii Lugdunensis. Formulae spiritalis intellegentiae Instructionum libri duo Passio agaunensium martyrum Epistula de laude heremi (Corpus scriptorum ecclesiasticorum Latinorum, Volume 31). Wotke, Karl, editor. Prague; Vienna; Leipzig: Tempsky, Freytag, 1894.",
+    "added_by": "V6 Import",
+    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)",
+    "note": "Row added 2026-12-27 for salvian_of_marseilles.epistulae_selections under the author and title the site displays, copied from the row 'Salvian of Marseilles / Epistulae'. A selection from the same CSEL Epistulae as the row for the whole, the one source the record names for Salvian's letters. (coordination issue 17)"
+  },
+  {
+    "author": "Aristotle",
+    "work": "Economics Book 3",
+    "e_source": "Perseus",
+    "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0047",
+    "print_source": "Aristotle. Aristotle in 23 Volumes, Vol. 18. Harvard University Press, Cambridge, Mass., London. 1935.",
+    "added_by": "Rudra Chakraborty",
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Row added 2026-12-27 for aristotle.economics_book_3 under the author and title the site displays, copied from the row 'Aristotle / Economics'. The third book, which survives only in Latin, from the same Perseus edition as the Greek books 1 and 2 (Perseus text 1999.01.0047 carries book 3 in Latin); inferred from the edition, the file itself names no source. (coordination issue 17)"
+  },
+  {
+    "author": "Aeschylus",
+    "work": "Agamemnon Hypothesis",
+    "e_source": "Perseus",
+    "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a1999.01.0005",
+    "print_source": "Herbert Weir Smyth, Ph.D., Aeschylus, with an English translation by Herbert Weir Smyth, Ph. D. in two volumes.. Cambridge: Cambridge, Mass., Harvard University Press; London, William Heinemann, Ltd., 1926.",
+    "added_by": "Anna Glenn",
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Row added 2026-12-27 for aeschylus.agamemnon_hypothesis under the author and title the site displays, copied from the row 'Aeschylus / Agamemnon'. The ancient hypothesis printed before the play in the same Perseus edition, from which the play's file was taken in the Version 3 import; inferred from the edition. (coordination issue 17)"
+  },
+  {
+    "author": "Aeschylus",
+    "work": "Eumenides Hypothesis",
+    "e_source": "Perseus",
+    "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a1999.01.0005",
+    "print_source": "Herbert Weir Smyth, Ph.D., Aeschylus, with an English translation by Herbert Weir Smyth, Ph. D. in two volumes.. Cambridge: Cambridge, Mass., Harvard University Press; London, William Heinemann, Ltd., 1926.",
+    "added_by": "Anna Glenn",
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Row added 2026-12-27 for aeschylus.eumenides_hypothesis under the author and title the site displays, copied from the row 'Aeschylus / Eumenides'. The ancient hypothesis printed before the play in the same Perseus edition, from which the play's file was taken in the Version 3 import; inferred from the edition. (coordination issue 17)"
+  },
+  {
+    "author": "Aeschylus",
+    "work": "Persians Hypothesis",
+    "e_source": "Perseus",
+    "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a1999.01.0005",
+    "print_source": "Herbert Weir Smyth, Ph.D., Aeschylus, with an English translation by Herbert Weir Smyth, Ph. D. in two volumes.. Cambridge: Cambridge, Mass., Harvard University Press; London, William Heinemann, Ltd., 1926.",
+    "added_by": "Anna Glenn",
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Row added 2026-12-27 for aeschylus.persians_hypothesis under the author and title the site displays, copied from the row 'Aeschylus / Persians'. The ancient hypothesis printed before the play in the same Perseus edition, from which the play's file was taken in the Version 3 import; inferred from the edition. (coordination issue 17)"
+  },
+  {
+    "author": "Plutarch",
+    "work": "De Esu Carnium",
+    "e_source": "Perseus",
+    "e_source_url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus%3atext%3a2008.01.0380",
+    "print_source": "Gregorius N. Bernardakis, Moralia. Leipzig: Teubner, 1895.",
+    "added_by": "Tesserae Project",
+    "license": "CC BY-SA 3.0 US (stated on the text's page at the Perseus Digital Library)",
+    "note": "Row added 2026-12-27 for plutarch.de_esu_carnium under the author and title the site displays, copied from the row 'Plutarch / De Esu Carnium 2'. Book 1 (the file's references run 1.1 to 1.7) from the same Perseus edition (Bernardakis 1895) as the row for book 2; inferred from the edition. (coordination issue 17)"
   }
 ]

@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-27
+
+- **Records of the texts: 61 more identifiers, 286 files matched to their credit rows, 190 files given a source, 56 licenses read** (#PRNUM). The URN table gains 61 works read against the Perseus Catalog and 27 reasoned "none" entries (2,725 entries, check clean). In the credit file, 42 rows are retitled to the author and title the site displays, 7 are added, 8 placeholders are filled, 7 Carolingian rows name Musisque Deoque after their text was compared with its pages, and 41 licenses are read from the sources' terms, leaving 26 rows "unknown" with the reason in each. The Reader's About panel and the Credits page now show a credit and a license for 286 files that showed none (docs/DATA_OPERATIONS.md, entry of 2026-12-27).
+
 ## 2026-12-26
 
 - **Coverage gaps closed where the record allowed** (#1409). The coverage check of 26 December reported 1,273 of 5,406 live files short of a required store. After this change 233 remain, all of them Latin and Greek works whose CTS URN the inventories lack or leave doubtful. The URN table gains 119 works read against the Perseus and Open Greek and Latin inventories and 187 reasoned "none" entries (2,637 entries, check clean), the author dates of the comic poet Alcaeus and the historian Theognis are keyed to their display names so the browser shows their era, and 52 short Greek and Coptic texts that name nobody are exempted from the name-store columns. Data operations the same evening: the Coptic rare-phrase table rebuilt and Sappho's line vectors recomputed to the current text (docs/DATA_OPERATIONS.md, entry of 2026-12-26).
