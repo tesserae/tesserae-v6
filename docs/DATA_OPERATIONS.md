@@ -44,7 +44,7 @@ Done.
 - Lucan, Bellum Civile: two rows existed, The Latin Library and Perseus (Weise 1835), neither under the displayed title. All 695 lines of book 1 are in the Perseus edition phi0917.phi001.perseus-lat2 and 497 in The Latin Library's text, so the Perseus row is retitled to the displayed title "Bellum Civile (Pharsalia)" and the eleven book files read it.
 - Anthologia Graeca: the 16 book files displayed the title "Unknown", because the file has no work name, and the site's exact lookup found no credit for them. Each now carries the display title "Anthologia Palatina" in backend/text_metadata_overrides.json, which changes the title and nothing else (the author and work keys the stores use are unchanged), and the row "Anthologia Graeca / Anthologia Palatina" answers for them.
 
-Deploy. Pull request #PRNUM, the ordinary pull on production, wsgi touched.
+Deploy. Pull request #1413, the ordinary pull on production, wsgi touched.
 
 After. Files with no credit row under the displayed title 29 before, 2 after (the interpolated Bertharius poem and Athanasius's fourth oration against the Arians). A visitor sees "Anthologia Palatina" where the Greek Anthology's books showed "Unknown", a credit line and license on those 16 books and on Lucan's 11, and the Bertharius poem's license changed from public domain to noncommercial. No text file and no search behavior changed.
 

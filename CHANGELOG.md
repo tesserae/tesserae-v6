@@ -9,7 +9,7 @@ behind each, are in docs/DECISIONS.md.
 
 ## 2026-12-27
 
-- **Records of the texts, the owner's decisions: Bertharius credited to Musisque Deoque, Lucan's row retitled to the Perseus edition the text matches, the Greek Anthology's 16 books titled "Anthologia Palatina"** (#PRNUM). Files with no credit row under the displayed title fall from 29 to 2 (docs/DATA_OPERATIONS.md, second entry of 2026-12-27).
+- **Records of the texts, the owner's decisions: Bertharius credited to Musisque Deoque, Lucan's row retitled to the Perseus edition the text matches, the Greek Anthology's 16 books titled "Anthologia Palatina"** (#1413). Files with no credit row under the displayed title fall from 29 to 2 (docs/DATA_OPERATIONS.md, second entry of 2026-12-27).
 - **Records of the texts: 61 more identifiers, 286 files matched to their credit rows, 190 files given a source, 56 licenses read** (#1411). The URN table gains 61 works read against the Perseus Catalog and 27 reasoned "none" entries (2,725 entries, check clean). In the credit file, 42 rows are retitled to the author and title the site displays, 7 are added, 8 placeholders are filled, 7 Carolingian rows name Musisque Deoque after their text was compared with its pages, and 41 licenses are read from the sources' terms, leaving 26 rows "unknown" with the reason in each. The Reader's About panel and the Credits page now show a credit and a license for 286 files that showed none (docs/DATA_OPERATIONS.md, entry of 2026-12-27).
 
 ## 2026-12-26
