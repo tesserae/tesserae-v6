@@ -1,6 +1,6 @@
 {
   "_description": "Per-text metadata overrides. Keyed by text filename (e.g. 'eobanus.heroidum.tess'). Fields: text_type (poetry/prose), display_author, display_work, year, era, notes. Only include fields you want to override.",
-  "_last_updated": "2026-11-09",
+  "_last_updated": "2026-12-27",
   "bohairic.abdias.tess": {
     "display_author": "Bohairic Coptic",
     "display_work": "Obadiah"
@@ -3191,5 +3191,69 @@
   },
   "terentianus_maurus.de_litteris_syllabis_metris.tess": {
     "display_work": "De litteris, de syllabis, de metris"
+  },
+  "anthologia_graeca.part.1.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.10.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.11.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.12.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.13.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.14.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.15.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.16.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.2.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.3.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.4.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.5.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.6.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.7.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.8.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
+  },
+  "anthologia_graeca.part.9.tess": {
+    "display_work": "Anthologia Palatina",
+    "notes": "Display title given 2026-12-27 at the owner's word; the file has no work name and showed \"Unknown\" (coordination issue 17, decision 4)."
   }
 }
