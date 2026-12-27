@@ -106,58 +106,75 @@ def _embeddings_license(language):
     )
 
 
+class _StreamBuffer:
+    """A write-only sink for zipfile: what ZipFile writes is handed out in chunks by drain()."""
+
+    def __init__(self):
+        self._chunks = []
+        self._pos = 0
+
+    def write(self, data):
+        self._chunks.append(bytes(data))
+        self._pos += len(data)
+        return len(data)
+
+    def tell(self):
+        return self._pos
+
+    def flush(self):
+        pass
+
+    def drain(self):
+        out = b''.join(self._chunks)
+        self._chunks = []
+        return out
+
+
+def _iter_embeddings_zip(language, lang_dir):
+    """Yield the ZIP of a language's line vectors as it is written.
+
+    The route used to build the whole archive in a temporary file before sending a byte, which took
+    longer than the proxy allows (the Latin archive, 4,003 files and 3.3 GB, answered 504 after 300 s
+    on 27 December 2026). Streaming sends the first bytes at once. The .npy arrays are stored without
+    compression, since float32 vectors compress poorly and deflating them costs minutes of CPU; the
+    .meta.json files are deflated.
+    """
+    buf = _StreamBuffer()
+    prefix = f'embeddings_{language}'
+    with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(f'{prefix}/LICENSE.txt', _embeddings_license(language))
+        yield buf.drain()
+        for root, dirs, files in os.walk(lang_dir):
+            dirs.sort()
+            for file in sorted(files):
+                file_path = os.path.join(root, file)
+                arcname = os.path.relpath(file_path, lang_dir)
+                # Under the web server's C locale a Greek-lettered file name arrives with surrogate
+                # escapes, which the ZIP writer cannot encode; restore the real UTF-8 name first.
+                arcname = arcname.encode('utf-8', 'surrogateescape').decode('utf-8', 'replace')
+                arcname = os.path.join(prefix, arcname)
+                ctype = zipfile.ZIP_STORED if file.endswith('.npy') else zipfile.ZIP_DEFLATED
+                zf.write(file_path, arcname, compress_type=ctype)
+                yield buf.drain()
+    yield buf.drain()
+
+
 @downloads_bp.route('/downloads/embeddings/<language>')
 def download_embeddings(language):
-    """Download all embeddings for a language as a zip file.
-    
-    Streams to a temp file instead of building in memory,
-    because embedding directories can be multiple GB.
-    """
+    """Download all line vectors of a language as a ZIP, streamed as it is written."""
     if language not in ['la', 'grc']:
         return jsonify({'error': 'Invalid language. Use: la, grc'}), 400
-    
+
     lang_dir = os.path.join(EMBEDDINGS_DIR, language)
     if not os.path.exists(lang_dir):
         return jsonify({'error': f'No embeddings found for {language}'}), 404
-    
-    try:
-        tmp = tempfile.NamedTemporaryFile(delete=False, suffix='.zip')
-        tmp_path = tmp.name
-        with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zf:
-            prefix = f'embeddings_{language}'
-            for root, dirs, files in os.walk(lang_dir):
-                for file in files:
-                    file_path = os.path.join(root, file)
-                    arcname = os.path.relpath(file_path, lang_dir)
-                    # Under the web server's C locale a Greek-lettered file name
-                    # arrives with surrogate escapes, which the ZIP writer cannot
-                    # encode; restore the real UTF-8 name first.
-                    arcname = arcname.encode('utf-8', 'surrogateescape').decode('utf-8', 'replace')
-                    arcname = os.path.join(prefix, arcname)
-                    zf.write(file_path, arcname)
-            zf.writestr(f'{prefix}/LICENSE.txt', _embeddings_license(language))
-        
-        @after_this_request
-        def cleanup(response):
-            try:
-                os.unlink(tmp_path)
-            except OSError:
-                pass
-            return response
-        
-        return send_file(
-            tmp_path,
-            mimetype='application/zip',
-            as_attachment=True,
-            download_name=f'tesserae_embeddings_{language}.zip'
-        )
-    except Exception as e:
-        # Clean up temp file on error too
-        try:
-            os.unlink(tmp_path)
-        except (OSError, UnboundLocalError):
-            pass
-        return jsonify({'error': str(e)}), 500
+
+    headers = {
+        'Content-Disposition': f'attachment; filename="tesserae_embeddings_{language}.zip"',
+        'Cache-Control': 'no-store',
+    }
+    return Response(_iter_embeddings_zip(language, lang_dir), mimetype='application/zip', headers=headers)
+
 
 @downloads_bp.route('/downloads/dictionary')
 def download_dictionary():

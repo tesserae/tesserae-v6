@@ -1,4 +1,3 @@
-import { useState } from 'react';
 
 const DEVELOPER_FILES = [
   { file: 'la_index.db.tar.gz', name: 'Latin Search Index', note: '1,783 texts (archive of 25 October 2026), the works from Musisque Deoque, Corpus Thomisticum and augustinus.it left out, each work under its own license, noncommercial as a whole because of the digilibLT works, 548 MB packed, 2.0 GB unpacked' },
@@ -36,34 +35,6 @@ const DEVELOPER_TOOLS = [
 ];
 
 const DownloadsPage = () => {
-  const [downloading, setDownloading] = useState({});
-
-  const handleDownload = async (type, language) => {
-    const key = `${type}-${language}`;
-    setDownloading(prev => ({ ...prev, [key]: true }));
-    
-    try {
-      const url = `/api/downloads/${type}/${language}`;
-      const response = await fetch(url);
-      
-      if (!response.ok) {
-        throw new Error('Download failed');
-      }
-      
-      const blob = await response.blob();
-      const downloadUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = downloadUrl;
-      a.download = `tesserae_${type}_${language}.zip`;
-      a.click();
-      URL.revokeObjectURL(downloadUrl);
-    } catch (err) {
-      alert('Download failed: ' + err.message);
-    }
-    
-    setDownloading(prev => ({ ...prev, [key]: false }));
-  };
-
   const languages = [
     { code: 'la', name: 'Latin', texts: '1,643', size: 'about 65 MB', embeddings: true },
     { code: 'grc', name: 'Greek', texts: '3,024', size: 'about 124 MB', embeddings: true },
@@ -142,13 +113,14 @@ const DownloadsPage = () => {
                   <span className="font-medium">{lang.name}</span>
                   <span className="text-sm text-gray-500 ml-2">(embeddings)</span>
                 </div>
-                <button
-                  onClick={() => handleDownload('embeddings', lang.code)}
-                  disabled={downloading[`embeddings-${lang.code}`]}
-                  className="px-4 py-2 bg-amber-600 text-white rounded hover:bg-amber-700 disabled:opacity-50 text-sm"
+                <a
+                  href={`/api/downloads/embeddings/${lang.code}`}
+                  download={`tesserae_embeddings_${lang.code}.zip`}
+                  className="px-4 py-2 bg-amber-600 text-white rounded hover:bg-amber-700 text-sm"
+                  aria-label={`Download the ${lang.name} line vectors as a ZIP`}
                 >
-                  {downloading[`embeddings-${lang.code}`] ? 'Downloading...' : 'Download ZIP'}
-                </button>
+                  Download ZIP
+                </a>
               </div>
             ))}
           </div>
