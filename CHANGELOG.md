@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-26
+
+- **Coverage gaps closed where the record allowed** (#1409). The coverage check of 26 December reported 1,273 of 5,406 live files short of a required store. After this change 233 remain, all of them Latin and Greek works whose CTS URN the inventories lack or leave doubtful. The URN table gains 119 works read against the Perseus and Open Greek and Latin inventories and 187 reasoned "none" entries (2,637 entries, check clean), the author dates of the comic poet Alcaeus and the historian Theognis are keyed to their display names so the browser shows their era, and 52 short Greek and Coptic texts that name nobody are exempted from the name-store columns. Data operations the same evening: the Coptic rare-phrase table rebuilt and Sappho's line vectors recomputed to the current text (docs/DATA_OPERATIONS.md, entry of 2026-12-26).
+
 ## 2026-12-21
 
 - **Search One Text: highlight timer cancelled on leaving the page**. Jumping to a result card lit the card for 1.6 seconds with a timer that kept running after the page was left. The Frontend Build check on main failed once (commit 09cb6f56, 21 December 01:40 UTC) when that timer fired after a test had finished, with all 1,983 tests passed. The page now cancels the timer when it unmounts.
