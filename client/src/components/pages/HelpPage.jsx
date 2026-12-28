@@ -3791,6 +3791,12 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 lyric, argument, description, catalog, prayer, prophecy, dialogue). The others
                 are written freely in English: the setting, who is present, what happens step by
                 step, the objects in it, two to five <strong>theme words</strong>, the dominant imagery and tone, and a one-sentence gist.
+                The instruction the model follows is public: it is the text named SYS at the top of{' '}
+                <a href="https://github.com/tesserae/tesserae-v6/blob/main/scripts/corpus/describe_windows.py" className="text-red-700 hover:underline" target="_blank" rel="noopener noreferrer">
+                  scripts/corpus/describe_windows.py
+                </a>{' '}
+                in the project&rsquo;s repository, with the two rules about names beside it, unchanged since 30 August 2026.
+                Each slice of the passage index on the Downloads page carries a manifest that names the model behind every description.
                 Your query is compared against the whole description, all eight fields joined,
                 not against the original words. Under each result the site shows the gist sentence as the summary and
                 the theme words as tags. The tags are the model&rsquo;s own words for that window,
