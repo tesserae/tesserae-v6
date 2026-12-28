@@ -266,7 +266,11 @@ export default function ReaderHeader({
           <h2 className="text-base font-semibold text-gray-900">{aboutTitle}</h2>
         )}
         {about && (
-          <p className="mt-2 text-[15px] leading-relaxed text-gray-700">{about}</p>
+          <>
+            <p className="mt-2 text-[15px] leading-relaxed text-gray-700">{about}</p>
+            {/* Owner's word of 27 December 2026 (coordination #22): the mark every model-made input carries. */}
+            <p className="mt-1 text-xs text-gray-500">Description written by a language model.</p>
+          </>
         )}
       </div>
       {showBox && (
