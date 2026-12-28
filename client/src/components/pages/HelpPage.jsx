@@ -1736,7 +1736,9 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 For works that have one, an <strong>About</strong> button in the header opens a
                 short orientation note saying what the text is, who wrote it and when, and why a
                 reader might care. The same notes appear behind the small ⓘ buttons in{' '}
-                <a href="/corpus" className="text-red-600 hover:underline">Browse Corpus</a>. The box beside the note names the text&rsquo;s license in words, such as CC BY-SA 4.0 or Public domain, with a link to its full credits. <strong>Go to line</strong> takes a reference as the margin shows it: a line
+                <a href="/corpus" className="text-red-600 hover:underline">Browse Corpus</a>. Each note ends with
+                the line &ldquo;Description written by a language model&rdquo;, since 27 December 2026, as the passage summaries
+                and machine translations are marked. The box beside the note names the text&rsquo;s license in words, such as CC BY-SA 4.0 or Public domain, with a link to its full credits. <strong>Go to line</strong> takes a reference as the margin shows it: a line
                 number, book and line such as 6.851, or, in a work divided into stories, the story,
                 couplet and hemistich such as 151.1.1. The margin numbers every fifth line, or in such a
                 work every fifth couplet. A work divided into stories rather than books, such as the

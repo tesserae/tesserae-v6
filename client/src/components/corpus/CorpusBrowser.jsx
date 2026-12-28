@@ -572,9 +572,12 @@ export default function CorpusBrowser() {
                         )}
                       </div>
                       {blurb && openDescs.has(text.id) && (
-                        <p className="max-w-prose px-3 pb-3 pl-8 pr-4 text-sm leading-relaxed text-gray-700">
-                          {blurb}
-                        </p>
+                        <div className="max-w-prose px-3 pb-3 pl-8 pr-4">
+                          <p className="text-sm leading-relaxed text-gray-700">{blurb}</p>
+                          {/* Owner's word of 27 December 2026 (coordination #22): every model-made
+                              input is marked, in the wording the passage summaries use. */}
+                          <p className="mt-1 text-xs text-gray-500">Description written by a language model.</p>
+                        </div>
                       )}
                       </div>
                     );
