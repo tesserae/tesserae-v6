@@ -687,8 +687,14 @@ def ask_scholarship():
         if c.get('kind') == 'recent':
             venue = f", {c['venue']}" if c.get('venue') else ''
             year = f" ({c['year']})" if c.get('year') else ''
+            # The author's name comes first, as a reader cites an article, so the
+            # summary names the author as the author and the title as the title
+            # (2026-12-27, coordination #23: without it the model wrote "the
+            # article by <title>").
+            by = ', '.join(a for a in (c.get('authors') or []) if a)
+            who = f"{by}, " if by else ''
             lines.append(f"[{i}] Article found online, known from its abstract or an excerpt: "
-                         f"{c.get('title')}{year}{venue}: {c.get('excerpt') or ''}")
+                         f"{who}\"{c.get('title')}\"{year}{venue}: {c.get('excerpt') or ''}")
         else:
             lines.append(f"[{i}] {_scholarship_label(c)}: {c.get('snippet') or ''}")
     system = _SCHOL_SYSTEM.format(limit=150 if recent else 120) + (_SCHOL_RECENT_NOTE if recent else '')

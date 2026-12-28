@@ -166,7 +166,8 @@ def test_recent_alone_writes_the_paragraph_and_names_the_count(monkeypatch):
     assert len(out['recent']) == 1
     system, user = calls[0]
     assert 'at most 150 words' in system and 'abstract' in system
-    assert '[1] Article found online, known from its abstract or an excerpt: Dido and the Politics of Love (2015), Classical Quarterly: Dido yields to desire.' in user
+    # The authors come first and the title is quoted (coordination #23, 2026-12-27).
+    assert '[1] Article found online, known from its abstract or an excerpt: A. Scholar, "Dido and the Politics of Love" (2015), Classical Quarterly: Dido yields to desire.' in user
     assert 'articles found online, known from abstracts' in user
 
 
