@@ -35,6 +35,19 @@ Conventions
   hand and are the models the helper matches.
 
 
+## 2026-12-28 Release files: the describing model named in the manifest of each passage-index slice (RUN 14:22 to 14:24 EST, by hand, at the owner's word; a first run of 14:19 to 14:21 was undone and redone so that the August model is named once)
+
+Why. The `MANIFEST.json` inside every released passage-index slice carried `describer_model: Qwen/Qwen2.5-32B-Instruct`, the model of the first run of August 2026, because `scripts/build_passage_index_release.py` wrote that fixed value into every manifest. The slices of 19 and 25 October 2026 hold the descriptions of the whole-corpus run of 30 September to 3 October (GLM 5.3 Flash on the campus gateway) and of the later imports (Qwen 3.8 27B), as each record's `described_by` stamp shows. The fault was found on 28 December while answering a question about the public instruction behind the descriptions (coordination issue 29), and the owner asked for the correction the same day.
+
+Done, in /var/www/tesseraev6_flask/public_data, every replaced archive kept beside the new one as `*.bak-describer-20261228`.
+- `passage_index_la.tar.gz`, `passage_index_grc.tar.gz`, `passage_index_en.tar.gz`, `passage_index_cop.tar.gz`, `passage_index_he.tar.gz`: unpacked, the descriptions counted by `described_by` with the release builder's new `describer_summary`, `MANIFEST.json` given `describer_model` (a sentence naming each model with its count of windows), `describer_runs` (one row per run stamp with its model and count) and a `describer_changed` note, repacked with gzip level 6 in the original member order (`tar --no-recursion` over the recorded list), and checked: the member list of each new archive equals the old one, and `ids.json`, `embeddings.npy`, `descriptions.jsonl`, `LICENCE.txt` and `README.txt` have the same SHA-256 before and after. Counts: Latin 226,480 descriptions, 150,344 by GLM 5.3 Flash, 76,069 by Qwen 3.8 27B (the prose windows of 11 October, the 13 October tail, 148 of 8 October), 67 by Qwen2.5-32B-Instruct (August); Greek 164,266, 82,080 GLM 5.3 Flash, 82,185 Qwen 3.8 27B, 1 August; English 27,973, 27,965 GLM 5.3 Flash, 8 August; Coptic 11,400, 11,399 GLM 5.3 Flash, 1 August; Hebrew 5,372, all GLM 5.3 Flash. The archives grew by 3 to 200 bytes each.
+- `index.json`: the unpacked byte count of each slice refreshed and a `describer_changed` date added.
+- `SHA256SUMS.txt`: every digest recomputed (34 lines). `sha256sum -c` passes.
+- `index.html`: "Last updated 2026-12-28".
+- Script: `~/tesserae-backups/public_data_20261228/fix_manifest_describer.py` (kept with the private records; it imports the release builder), logs `apply2.log`, counts `results.json`.
+
+After. The data folder serves the new archives (206 on a range request, index.json 200). The release builder writes the same two fields at the next build, so a rebuilt slice carries the right models without this step.
+
 ## 2026-12-28 Latin passage descriptions: names of people and places put into the nominative, with new vectors, word index and vocabulary (RUN 10:38:51 to 10:39:32 EST, by hand, at the owner's word through the coordination mailbox)
 
 Why. The Latin descriptions copied names in the case form the passage uses ("Haterio Rufo", "Syracusis"), which read wrongly on the page and in the results. The owner asked on 27 December 2026 for the full fix before the demo of 9 January 2027: the names in the nominative, and as little else as possible changed.

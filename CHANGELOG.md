@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-28
+
+- **Passage descriptions: the instruction named in Help, the describing model named in each release manifest.** Help's section How the system is built now points to the public instruction the describing model follows (the text named SYS in scripts/corpus/describe_windows.py, unchanged since 30 August 2026). The release builder (scripts/build_passage_index_release.py) no longer stamps every slice manifest with the August model, Qwen2.5-32B-Instruct. It counts each slice's descriptions by the run that wrote them (the `described_by` field) and names the model behind each run, GLM 5.3 Flash for the whole-corpus run of 30 September to 3 October 2026 and Qwen 3.8 27B for the later imports, in `describer_model` and `describer_runs`. Data operation: the manifests inside the five released slices corrected the same day (docs/DATA_OPERATIONS.md).
+
 ## 2026-12-27
 
 - **Theme Search, two faults seen in the SCS demo rehearsal** (#1421). A passage reference whose locus carries a labeled level (Valerius Maximus "1.7(ext).10", a preface "1.pr.1", Euclid "1.Def.1") showed only its last number; the short-locus rule keeps such levels now (11,850 reference ends in 136 works on 27 December 2026). The scholarship summary named an article's title as its author, because the article line given to the model carried no author; the line now begins with the authors.

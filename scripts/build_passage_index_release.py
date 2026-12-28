@@ -112,8 +112,68 @@ LICENCES = {
            'Attribute the ETCBC, Vrije Universiteit Amsterdam.'),
 }
 
+# Every description record carries `described_by`, the stamp of the run that
+# wrote it (a run that only edited names appends `+names-nominative-20261228`).
+# The manifest names the model behind each stamp and counts the windows, so a
+# slice says which model wrote what. Stamps whose name carries no model are
+# listed here from docs/DATA_OPERATIONS.md; a stamp not covered is reported as
+# such instead of being guessed.
+GLM = 'GLM 5.3 Flash (zai-org/GLM-5.3-Flash) on the campus gateway'
+QWEN38 = 'Qwen 3.8 27B (Qwen/Qwen3.8-27B-FP8) on the campus gateway'
+QWEN25 = 'Qwen2.5-32B-Instruct (AWQ) on a rented GPU'
+DESCRIBERS = {
+    None: QWEN25,
+    'prose-all-20261011': QWEN38,
+    'prose-fine-20261011': QWEN38,
+    'corpus904-20261013': QWEN38,
+    'legibus-20261019': QWEN38,
+    'import-la-20261024': QWEN38,
+    'grc-tranche-20261024': QWEN38,
+    'grc-cleanup-20261025': QWEN38,
+    'undescribed-windows-20261025': QWEN38,
+    'by-hand-20261025': 'written by hand',
+    'cllg-tier1-gpu-20261109': 'Qwen 3.8 27B (Qwen/Qwen3.8-27B-FP8) on a campus GPU',
+    'cllg-tier1-gw-fill-20261109': QWEN38,
+}
+NAMES_PASS = '+names-nominative-20261228'
+
+
+def describer_of(stamp):
+    """The model behind a description's `described_by` stamp."""
+    base = (stamp or '').replace(NAMES_PASS, '') or None
+    if base in DESCRIBERS:
+        return DESCRIBERS[base]
+    low = base.lower()
+    if 'glm53flash' in low or 'glm-5.3' in low:
+        return GLM
+    if 'qwen3.8' in low or 'qwen38' in low:
+        return QWEN38
+    if 'qwen2.5-32b' in low:
+        return QWEN25
+    return f'run {base}, model not recorded in this script'
+
+
+def describer_summary(records):
+    """Counts of windows by describing run, with the model behind each, and a
+    sentence that names every model with its count."""
+    runs = Counter(r.get('described_by') for r in records)
+    rows = []
+    for stamp, n in runs.most_common():
+        rows.append({'stamp': stamp, 'windows': n, 'model': describer_of(stamp),
+                     'names_pass': bool(stamp and NAMES_PASS in stamp)})
+    by_model = Counter()
+    for row in rows:
+        by_model[row['model']] += row['windows']
+    sentence = ', '.join(f"{m} for {n:,} window{'' if n == 1 else 's'}" for m, n in by_model.most_common())
+    renamed = sum(row['windows'] for row in rows if row['names_pass'])
+    if renamed:
+        sentence += (f'. In {renamed:,} Latin windows the names of people and places were '
+                     f'put into the nominative on 28 December 2026 by a pass that edited the '
+                     f'finished descriptions (Qwen 3.8 27B proposed the forms)')
+    return sentence, rows
+
+
 BUILD = {
-    'describer_model': 'Qwen/Qwen2.5-32B-Instruct (Apache-2.0)',
     'embedding_model': 'intfloat/multilingual-e5-large',
     'embedding_prefix': 'query: ',
     'window_geometry': {'fine': '12 lines, step 6', 'coarse': '30 lines, step 15',
@@ -227,10 +287,13 @@ def main():
 
         flagged = sum(1 for i in slice_ids
                       if (recs[i].get('desc') or {}).get('names_in_text') is False)
+        describer_model, describer_runs = describer_summary(recs[i] for i in slice_ids)
         manifest = dict(BUILD)
         manifest.update({
             'language': lang,
             'windows': len(v_ids),
+            'describer_model': describer_model,
+            'describer_runs': describer_runs,
             'embedding_dim': int(v_emb.shape[1]),
             'licence': short,
             'descriptions_with_unverified_names': flagged,
