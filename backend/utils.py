@@ -478,7 +478,8 @@ def _format_short_locus(raw_ref):
     # .34.11" -> "34.11"). If every segment is numeric it is already a bare locus.
     segs = tail.split('.')
     numeric = []
-    for s in reversed(segs):
+    for i in range(len(segs) - 1, -1, -1):
+        s = segs[i]
         if s and re.match(r'^\d+[a-z]?$', s):
             numeric.insert(0, s)
         elif numeric and re.match(r'^[IVXLCDM]{1,5}$', s):
@@ -486,6 +487,21 @@ def _format_short_locus(raw_ref):
             # (the plays: "hamlet III.1.66" is act, scene and line), not a
             # text-id prefix. It used to be cut, so the card read "1.66"
             # (2026-10-18).
+            numeric.insert(0, s)
+        elif numeric and re.search(r'\d', s):
+            # A level that carries a digit with letters or marks around it is
+            # part of the locus too: Valerius Maximus "1.7(ext).10" (the
+            # external examples of a chapter), Alcaeus "306(1).2", Porphyry
+            # "3.284col1.4". It used to be cut, so the page read "10"
+            # (2026-12-27, coordination #23).
+            numeric.insert(0, s)
+        elif (numeric and i > 0 and re.match(r'^[A-Za-z*]{1,10}$', s)
+              and re.match(r'^\d+[a-z]?$', segs[i - 1])):
+            # A short word between two numbered levels is a label inside the
+            # locus, not a text id: "1.pr.1" (a preface), "1.Def.1" (Euclid's
+            # definitions), "1.prologus.1" (Phaedrus), "7.fragments.3"
+            # (Strabo). A word with no numbered level before it stays a text
+            # id and is cut ("hebrew_bible.isaiah.34.11" -> "34.11").
             numeric.insert(0, s)
         else:
             break

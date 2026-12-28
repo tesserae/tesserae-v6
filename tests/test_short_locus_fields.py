@@ -71,3 +71,18 @@ def test_a_roman_numeral_act_is_part_of_the_locus():
     assert format_short_locus('hebrew_bible.isaiah.34.11') == '34.11'
     assert format_short_locus('CIL VI 1234') == '1234'
     assert format_short_locus('thuc. pele. 2.57.1') == '2.57.1'
+
+
+def test_short_locus_keeps_inner_labels_and_marked_levels():
+    """A level with a digit and marks around it, or a short word between two
+    numbered levels, is part of the locus (coordination #23, 2026-12-27):
+    Valerius Maximus's external examples and prefaces, Euclid's definitions."""
+    from backend.utils import format_short_locus
+    assert format_short_locus('v. max. 1.7(ext).10') == '1.7(ext).10'
+    assert format_short_locus('v. max. 1.pr.1') == '1.pr.1'
+    assert format_short_locus('euc. 1.Def.1') == '1.Def.1'
+    assert format_short_locus('alc. frag. 306(1).2') == '306(1).2'
+    assert format_short_locus('porphy. zete. codi. 3.284col1.4') == '3.284col1.4'
+    # a text id ahead of the locus is still cut
+    assert format_short_locus('hebrew_bible.isaiah.34.11') == '34.11'
+    assert format_short_locus('novum_testamentum.lucas.1.1') == '1.1'
