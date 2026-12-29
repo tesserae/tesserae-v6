@@ -1843,7 +1843,9 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
               <p className="text-gray-700 mb-3">
                   Verbal parallels lists corpus lines that share your
                   selection&rsquo;s wording. A passage-sized selection is searched on its most distinctive
-                  words, and the panel names which words those were. Matches that share nothing but very
+                  words, and the panel names which words those were. When more lines qualify than the
+                  panel shows, it keeps the lines that share the most of those words, the rarest words
+                  first, and lists them by date. Matches that share nothing but very
                   common words (quid, ipse, varius) are hidden, with a note saying how many. The
                   full <a href="/line-search" className="text-red-600 hover:underline">Line Search</a> page applies no such filter. When Inscriptions or Papyri is
                   on, the same search also lists the inscriptions and papyri under the literary

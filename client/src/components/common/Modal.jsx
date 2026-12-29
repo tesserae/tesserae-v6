@@ -7,6 +7,15 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-2xl' }) => 
   const titleId = useId();
   const dialogRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
+  // The latest onClose lives in a ref so that the effect below depends on
+  // isOpen alone. Callers pass onClose as an inline function, which is a new
+  // function on every render; with onClose in the dependency list the effect
+  // re-ran on every keystroke typed into the dialog (each keystroke updates
+  // state and renders again) and moved the focus to the first focusable
+  // element, the Close button, so the next space bar closed the dialog and
+  // threw away the annotation being typed (reported by a user, 2026-12-28).
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -20,7 +29,7 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-2xl' }) => 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose?.();
+        onCloseRef.current?.();
         return;
       }
 
@@ -53,7 +62,7 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-2xl' }) => 
       }
       previouslyFocusedRef.current = null;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
