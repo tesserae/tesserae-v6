@@ -135,7 +135,7 @@ describe('the list', () => {
     const calls = mockApi();
     render(<EventList openEvent={() => {}} />);
     await screen.findByText('Battle of Marathon');
-    await userEvent.type(screen.getByLabelText(/Search by name/), 'mara');
+    await userEvent.type(screen.getByLabelText(/Search by event/), 'mara');
     await userEvent.click(screen.getByRole('button', { name: 'Search' }));
     await waitFor(() => expect(calls.some((c) => c.includes('q=mara'))).toBe(true));
     await userEvent.selectOptions(screen.getByLabelText('Type'), 'siege');
@@ -167,7 +167,7 @@ describe('the list', () => {
 describe('the name box suggestions', () => {
   const suggestions = () => within(screen.getByRole('listbox', { hidden: true })).queryAllByRole('option');
   async function typeInto(text) {
-    const box = screen.getByLabelText(/Search by name/);
+    const box = screen.getByLabelText(/Search by event/);
     await userEvent.click(box);
     await userEvent.type(box, text);
     return box;
@@ -194,7 +194,7 @@ describe('the name box suggestions', () => {
     mockApi();
     render(<EventList openEvent={() => {}} />);
     await screen.findByText('Battle of Marathon');
-    await userEvent.click(screen.getByLabelText(/Search by name/));
+    await userEvent.click(screen.getByLabelText(/Search by event/));
     await waitFor(() => expect(suggestions()).toHaveLength(4));
     expect(suggestions().map((o) => o.querySelector('.font-bold').textContent)).toEqual(
       ['Battle of Cannae', 'Battle of Marathon', 'Marathon Campaign', 'Siege of Syracuse']);
@@ -216,8 +216,8 @@ describe('the name box suggestions', () => {
     await screen.findByText('Battle of Marathon');
     await typeInto('á');
     expect(await within(screen.getByRole('listbox')).findByRole('option', { name: /Battle of Cannae/ })).toBeTruthy();
-    await userEvent.clear(screen.getByLabelText(/Search by name/));
-    await userEvent.type(screen.getByLabelText(/Search by name/), 'apul');
+    await userEvent.clear(screen.getByLabelText(/Search by event/));
+    await userEvent.type(screen.getByLabelText(/Search by event/), 'apul');
     expect(await within(screen.getByRole('listbox')).findByRole('option', { name: /Battle of Cannae/ })).toBeTruthy();
   });
 

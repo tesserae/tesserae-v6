@@ -704,13 +704,14 @@ def list_events():
             # The name of the place in the time of the event counts too, so
             # "Perusia" finds the Battle of Perugia (Tessa's lookup, 2026-10-21).
             # A store from before the Pleiades names has no such column.
-            if 'place_ancient' in _columns(c, 'events'):
-                where.append("(label LIKE ? ESCAPE '\\' OR place LIKE ? ESCAPE '\\' "
-                             "OR place_ancient LIKE ? ESCAPE '\\')")
-                args += [f'%{esc}%', f'%{esc}%', f'%{esc}%']
-            else:
-                where.append("(label LIKE ? ESCAPE '\\' OR place LIKE ? ESCAPE '\\')")
-                args += [f'%{esc}%', f'%{esc}%']
+            # The participants Wikidata lists (a JSON list of names, mostly
+            # states and peoples) count as well since 2026-12-29, so "Augustus"
+            # finds the Battle of Actium beside the two campaigns named for him
+            # (a user's report of 28 December 2026).
+            cols = _columns(c, 'events')
+            fields = ['label', 'place'] + [f for f in ('place_ancient', 'participants') if f in cols]
+            where.append('(' + ' OR '.join(f"{f} LIKE ? ESCAPE '\\'" for f in fields) + ')')
+            args += [f'%{esc}%'] * len(fields)
         if typ:
             where.append('type = ?')
             args.append(typ)
@@ -779,21 +780,35 @@ def event_names():
             body = '[]'
         else:
             try:
+                # The participants ride along (2026-12-29) so the name box's
+                # dropdown can match them as the list route does.
+                has_participants = 'participants' in _columns(c, 'events')
+                participants_col = ', e.participants' if has_participants else ''
                 rows = c.execute(
-                    """SELECT e.id, e.label, e.place, e.date_start, e.date_end, e.type,
+                    f"""SELECT e.id, e.label, e.place, e.date_start, e.date_end, e.type{participants_col},
                        (SELECT COUNT(*) FROM passages p WHERE p.event_id = e.id
                             AND COALESCE(p.llm_label, '') IN ('yes', 'mention')) AS n_passages,
                        (SELECT COUNT(*) FROM documents d WHERE d.event_id = e.id) AS n_documents
                        FROM events e WHERE NOT (e.label GLOB 'Q[0-9]*')
-                       ORDER BY (n_passages + n_documents) DESC, n_passages DESC, e.date_start, e.label"""
+                       ORDER BY (n_passages + n_documents) DESC, n_passages DESC, e.date_start, e.label"""  # nosec B608 -- the one variable fragment is a fixed column name
                 ).fetchall()
             finally:
                 c.close()
+
+            def _participants(r):
+                if not has_participants:
+                    return []
+                try:
+                    v = json.loads(r['participants'] or '[]')
+                except (TypeError, ValueError):
+                    return []
+                return [str(x) for x in v] if isinstance(v, list) else []
             body = json.dumps([
                 {'id': r['id'], 'label': r['label'], 'place': r['place'],
                  'year_start': r['date_start'], 'year_end': r['date_end'],
                  'type': r['type'], 'n_passages': r['n_passages'],
-                 'n_documents': r['n_documents']} for r in rows], separators=(',', ':'))
+                 'n_documents': r['n_documents'],
+                 'participants': _participants(r)} for r in rows], separators=(',', ':'))
             _NAMES_CACHE[path] = body
     resp = current_app.response_class(body, mimetype='application/json')
     resp.headers['Cache-Control'] = 'public, max-age=3600'

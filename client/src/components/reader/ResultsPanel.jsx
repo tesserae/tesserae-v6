@@ -735,6 +735,19 @@ export default function ResultsPanel({ selection, focus, language, work, units, 
                 Aeneid, then Ovid reworking it, then Silius after him. Ranking
                 by score put Statius (96 CE) above Ovid (17 CE) and told the
                 reader nothing about the line of descent. */}
+            {!loading && similar?.results?.length > 0
+              && (!namesFlag || !similar?.same_names || sceneOpen) && (
+              /* How strong the list is. The route marks a result strong when its
+                 score stands STRONG_LIFT (0.090) above the median score of the
+                 whole index, and most selections have no such result (every one of
+                 ten Pliny and Aeneid passages checked on 2026-12-28 lifted 0.05 to
+                 0.08), so the list said nothing about its own weight and read as a
+                 list of parallels. This line says how many are strong, how far the
+                 closest stands above the typical score, and where strong begins. */
+              <p className="text-xs text-gray-600 mb-2" data-testid="similar-strength">
+                {similarStrengthText(similar)}
+              </p>
+            )}
             {!loading && (!namesFlag || !similar?.same_names || sceneOpen)
               && chronological(similar?.results)?.map((r) => (
                 <SimilarResultCard key={r.id} r={r} onOpenPassage={onOpenPassage} />
@@ -1217,6 +1230,32 @@ export default function ResultsPanel({ selection, focus, language, work, units, 
       </div>
     </aside>
   );
+}
+
+/** The sentence above the Similar Passages list that says how strong it is:
+ *  how many of the listed passages carry the route's strong mark (a score at
+ *  least `confidence.strong_lift` above the median score of the index), how far
+ *  the closest stands above that median (`confidence.lift`), and, when none is
+ *  strong, that the list is the nearest passages in content and not a list of
+ *  parallels. A response from before 2026-12-29 carries no strong_lift, so
+ *  that clause is left out. */
+export function similarStrengthText(similar) {
+  const rows = similar?.results || [];
+  const n = rows.length;
+  const nStrong = rows.filter((r) => r.strong).length;
+  const lift = Number(similar?.confidence?.lift);
+  const strongAt = Number(similar?.confidence?.strong_lift);
+  const liftClause = Number.isFinite(lift)
+    ? ` The closest stands ${lift.toFixed(3)} above the typical score of the index${
+        Number.isFinite(strongAt) ? `, and strong begins at ${strongAt.toFixed(3)}` : ''}.`
+    : '';
+  if (nStrong === 0) {
+    const none = n === 1 ? 'This one passage is not a strong match.' : `None of these ${n} passages is a strong match.`;
+    const what = n === 1 ? 'It is the nearest passage in content, not a recorded parallel.'
+      : 'They are the nearest passages in content, not recorded parallels.';
+    return `${none}${liftClause} ${what}`;
+  }
+  return `${nStrong} of these ${n} passages ${nStrong === 1 ? 'is a strong match' : 'are strong matches'}, marked "strong".${liftClause}`;
 }
 
 /** One Similar Passages result card: content tab and, behind ?names=1, both

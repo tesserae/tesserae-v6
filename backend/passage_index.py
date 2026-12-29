@@ -2734,7 +2734,12 @@ def find_similar_to_window(window_id, limit=15, languages=None,
         'source': _result(row, 1.0, strong=True),
         'results': results,
         'confidence': {'top': round(float(top), 4), 'baseline': round(baseline, 4),
-                       'lift': round(float(top) - baseline, 4)},
+                       'lift': round(float(top) - baseline, 4),
+                       # The lift at which a result is marked strong, so the
+                       # Reader's panel can say how far the list stands from
+                       # it (2026-12-29, after a user found the lists for
+                       # Pliny's Letters weak with nothing saying so).
+                       'strong_lift': STRONG_LIFT},
     }
 
 

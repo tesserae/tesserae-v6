@@ -246,10 +246,12 @@ def test_score_rejects_a_reader_url_without_an_http_scheme(monkeypatch):
     assert called == []
 
 
-def test_strong_marks_follow_the_reader_order_and_keep_their_count(monkeypatch, _no_lookups):
-    """Strong was set from the index score before the re-order, so a strong
-    result could sit below unmarked ones (Hamlet, 2026-10-18). The marks move
-    to the head of the reader's order, as many as the band gave."""
+def test_strong_marks_stay_with_the_passages_that_earned_them(monkeypatch, _no_lookups):
+    """Strong was set from the index score before the re-order. The marks stay
+    with their passages, so a marked result can stand below unmarked ones in
+    the reader's order (owner's decision of 2026-12-29; from 2026-10-18 the
+    marks had moved to the head of the reader's order, which put a mark on a
+    passage that had not earned it)."""
     results = [_result('w0', 0.90), _result('w1', 0.80), _result('w2', 0.70), _result('w3', 0.60)]
     for r, strong in zip(results, (True, True, False, False)):
         r['strong'] = strong
@@ -258,7 +260,7 @@ def test_strong_marks_follow_the_reader_order_and_keep_their_count(monkeypatch, 
                         {'w0': 0.2, 'w1': 0.9, 'w2': 0.9, 'w3': 0.1})
     out, meta = reader_rerank.apply('a query', results, k=4)
     assert [r['id'] for r in out] == ['w1', 'w2', 'w0', 'w3']
-    assert [r['strong'] for r in out] == [True, True, False, False]
+    assert [r['strong'] for r in out] == [True, False, True, False]
 
 
 def test_results_without_strong_marks_gain_none(monkeypatch, _no_lookups):
@@ -270,13 +272,13 @@ def test_results_without_strong_marks_gain_none(monkeypatch, _no_lookups):
     assert all('strong' not in r for r in out)
 
 
-def test_marks_past_the_re_scored_head_move_up_to_the_head(monkeypatch, _no_lookups):
-    """A mark in the tail (past k) counts, and the marks still go to the head of the
-    reader's order, so the badges never sit below unmarked rows."""
+def test_marks_past_the_re_scored_head_stay_put(monkeypatch, _no_lookups):
+    """A mark in the tail (past k) stays on its passage, and the marks of the
+    head stay with theirs."""
     results = [_result('w0', 0.90), _result('w1', 0.80), _result('w2', 0.70), _result('w3', 0.60)]
     for r, strong in zip(results, (True, False, True, False)):
         r['strong'] = strong
     monkeypatch.setattr(reader_client, 'score', lambda query, passages, timeout=6.0: {'w0': 0.1, 'w1': 0.9})
     out, _meta = reader_rerank.apply('a query', results, k=2)
     assert [r['id'] for r in out] == ['w1', 'w0', 'w2', 'w3']
-    assert [r['strong'] for r in out] == [True, True, False, False]
+    assert [r['strong'] for r in out] == [False, True, True, False]

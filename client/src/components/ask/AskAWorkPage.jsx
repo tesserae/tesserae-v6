@@ -853,6 +853,16 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
           {!noKnownWords && !emptyList && fitted && BANDS[level] && (
             <div className={`rounded border px-3 py-2 text-sm ${noteUnrated ? NEUTRAL_BAND : BANDS[level].className}`} data-testid="ask-band">
               {!noteUnrated && <><strong className="font-semibold">{BANDS[level].label}.</strong>{' '}</>}{data.note}
+              {/* A user took the gray banner and the missing summary for an empty
+                  result (a report of 24 December 2026, Lucretius on "teach"), so the
+                  lowest level says that the list follows and that no summary is
+                  written for it. The line and the ranking are unchanged. */}
+              {!noteUnrated && weakVerdict && (
+                <span data-testid="ask-low-list-note">
+                  {' '}The {results.length} closest {results.length === 1 ? 'passage is' : 'passages are'} listed
+                  below. No summary is written at this level.
+                </span>
+              )}
             </div>
           )}
           {!noKnownWords && !emptyList && !weakVerdict && !fitted && (

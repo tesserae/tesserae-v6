@@ -85,6 +85,16 @@ def test_search_label_and_place(client):
     assert client.get('/api/events?q=%25').get_json()['total'] == 0  # % is literal
 
 
+def test_search_reads_the_participants_too(client):
+    """A participant Wikidata lists counts as a match (2026-12-29): a user typed
+    Augustus and saw only the two campaigns named for him, not Actium."""
+    d = client.get('/api/events?q=optimates').get_json()
+    assert d['total'] == 1 and d['events'][0]['label'] == 'Battle of Pharsalus'
+    names = client.get('/api/events/names').get_json()
+    pharsalus = next(n for n in names if n['label'] == 'Battle of Pharsalus')
+    assert pharsalus['participants'] == ['populares', 'optimates']
+
+
 def test_filter_century_and_type(client):
     d = client.get('/api/events?century=-5').get_json()
     assert {e['label'] for e in d['events']} == {'Battle of Marathon', 'Battle of Salamis'}
@@ -320,7 +330,7 @@ def test_names_route_lists_every_event_once(client, db):
         listing = client.get('/api/events?show=all&per_page=100').get_json()
         assert len(names) == listing['total'] == len({n['id'] for n in names})
         assert set(names[0]) == {'id', 'label', 'place', 'year_start', 'year_end', 'type',
-                                 'n_passages', 'n_documents'}
+                                 'n_passages', 'n_documents', 'participants'}
         assert 'Q911' not in {n['id'] for n in names}
         empty = next(n for n in names if n['id'] == 'Q910')
         assert (empty['n_passages'], empty['n_documents'], empty['year_start']) == (0, 0, -300)

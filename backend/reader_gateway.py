@@ -142,12 +142,8 @@ def apply(query, results, texts=None, gateway=None):
         return (-(s if s is not None else -1.0), -(r.get('score') or 0.0))
 
     out = sorted(results, key=sort_key)
-    # As in reader_rerank.apply: keep the band's count of strong results and
-    # give the marks to the head of the new order.
-    if any('strong' in r for r in out):
-        n_strong = sum(1 for r in out if r.get('strong') is True)
-        for i, r in enumerate(out):
-            if 'strong' in r:
-                r['strong'] = i < n_strong
+    # As in reader_rerank.apply: the strong marks stay with the passages that
+    # earned them (owner's decision of 2026-12-29; until then they were handed
+    # to the head of the new order).
     meta = {'applied': True, 'k': len(out), 'ms': ms, 'model': MODEL_ID, 'kind': 'gateway', 'unscored': unscored}
     return out, meta

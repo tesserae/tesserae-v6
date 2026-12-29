@@ -111,7 +111,9 @@ def test_gateway_reader_reorders_by_score_with_similarity_as_tiebreak_and_unscor
     out, meta = reader_gateway.apply('q', results, texts=texts, gateway=g)
     assert [r['id'] for r in out] == ['b', 'c', 'a', 'd']
     assert meta['applied'] is True and meta['unscored'] == 1
-    assert [r.get('strong') for r in out] == [True, False, False, False]
+    # The strong mark stays with 'a', the passage that earned it from the index
+    # score, after the reader puts it third (owner's decision of 2026-12-29).
+    assert [r.get('strong') for r in out] == [False, False, True, False]
     # the second call for the same query comes from the cache
     g.asked.clear()
     reader_gateway.apply('q', [dict(r) for r in results], texts=texts, gateway=g)
