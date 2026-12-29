@@ -30,7 +30,6 @@ HTML_DIR holds 36.html to 80.html. Rights: Thayer's page states the Loeb
 volumes are now in the public domain (the earlier volumes lapsed, the later
 ones were not renewed); volumes 3 to 9 appeared 1914 to 1927.
 """
-import json
 import os
 import re
 import sys
@@ -175,7 +174,7 @@ def resolve_runs(runs, rows, page_book, greek):
         if bk is not None:
             chosen[ri] = bk
             continue
-        best, best_hit, best_n = str(page_book), -1.0, 0
+        best, best_hit = str(page_book), -1.0
         for cand in (page_book - 2, page_book - 1, page_book, page_book + 1):
             pairs = []
             for r_ri, ch, sc, text in rows:
@@ -189,7 +188,7 @@ def resolve_runs(runs, rows, page_book, greek):
             hit, n = V.score(pairs, 'grc')
             hit = hit or 0.0
             if n >= 3 and (hit > best_hit + 0.05 or (abs(hit - best_hit) <= 0.05 and cand == page_book)):
-                best, best_hit, best_n = str(cand), hit, n
+                best, best_hit = str(cand), hit
         chosen[ri] = best
         runs[ri][0] = best
     secs = OrderedDict()
