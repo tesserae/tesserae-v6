@@ -25,9 +25,11 @@ export function fold(s) {
 /**
  * The events the list shows. With nothing typed, every event that has passages or
  * documents, in alphabetical order, so the list can be browsed like a dropdown.
- * With text typed, the events whose label or place contains it: matches at the
- * start of the label first, then at the start of a word of the label, then the
- * rest, each group in the list's own order.
+ * With text typed, the events whose label, place or listed participants contain
+ * it: matches at the start of the label first, then at the start of a word of
+ * the label, then the rest, each group in the list's own order. The participants
+ * (Wikidata's list, mostly states and peoples) count since 2026-12-29, so
+ * "Augustus" finds the Battle of Actium beside the campaigns named for him.
  */
 export function suggestEvents(names, typed, limit = Infinity) {
   const t = fold(typed.trim());
@@ -42,7 +44,8 @@ export function suggestEvents(names, typed, limit = Infinity) {
   for (const n of names) {
     const label = fold(n.label);
     const place = fold(n.place);
-    if (!label.includes(t) && !place.includes(t)) continue;
+    const participants = fold((n.participants || []).join(' | '));
+    if (!label.includes(t) && !place.includes(t) && !participants.includes(t)) continue;
     if (label.startsWith(t)) groups[0].push(n);
     else if (label.split(/[^a-z0-9]+/).some((w) => w.startsWith(t))) groups[1].push(n);
     else groups[2].push(n);
@@ -51,7 +54,7 @@ export function suggestEvents(names, typed, limit = Infinity) {
 }
 
 /**
- * The "Search by name or place" box of the Events page, a dropdown you can type
+ * The "Search by event, place or participant" box of the Events page, a dropdown you can type
  * into. A click opens the list of every event with passages or documents, in
  * alphabetical order, and typing narrows it. The arrow button opens and closes
  * the list. Enter with nothing highlighted submits the surrounding form.
@@ -96,9 +99,9 @@ export default function EventNameBox({ value, onChange, openEvent }) {
   return (
     <div ref={boxRef} className="relative">
       <label className="block text-xs text-gray-600">
-        Search by name or place
+        Search by event, place or participant
         <span className="relative mt-1 block">
-        <input value={value} placeholder="Choose an event or type a name" autoComplete="off"
+        <input value={value} placeholder="Choose an event, or type an event, a place or a participant" autoComplete="off"
                role="combobox" aria-autocomplete="list" aria-expanded={expanded}
                aria-controls={listId}
                aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}

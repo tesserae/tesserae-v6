@@ -1444,7 +1444,16 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 </li>
                 <li>
                   <strong>Several passages from one work are grouped under it.</strong> The work is
-                  named once. Each passage keeps its own reference and summary.
+                  named once. Each passage keeps its own reference and summary. Under the Best match
+                  order the works stand in the order of their best-scoring passage, each work&rsquo;s
+                  passages kept together, so the page&rsquo;s order is by work and the connector&rsquo;s
+                  answer, which lists passages one by one, can differ from it.
+                </li>
+                <li>
+                  <strong>A strong mark stays with the passage that earned it.</strong> The mark means
+                  that the passage&rsquo;s own score stands far above the corpus average. The list is
+                  then reordered by a second reading of the top passages, so a marked passage can stand
+                  below unmarked ones.
                 </li>
                 <li>
                   <strong>Click a reference</strong> to open the passage in the Reader, with the
@@ -1704,7 +1713,10 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 passages hang together, because a subject the work treats pulls a group of
                 passages well above the rest. The lowest level, &ldquo;Closest passages&rdquo;, is a
                 caution that the order is less certain than usual. It does not say the work
-                lacks the subject, and the list is shown under every level. A passage is marked
+                lacks the subject, and the list is shown under every level. At that level the
+                banner says that the closest passages are listed below it and that no summary is
+                written, since the written summary is made only when the search rates moderate or
+                strong. A passage is marked
                 strong when it stands far above the work&rsquo;s typical score. The band was first
                 fitted in October 2026 on three works and refitted the same month on eleven, from
                 Sappho&rsquo;s fragments to the Shahnameh, with 55 subjects the works treat and 86
@@ -1837,7 +1849,11 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                   Celaenae appears beside Curtius'. <strong>Same kind of scene</strong> follows, ranked on
                   content alone. Fifteen passages show at first, and <strong>Show more matches</strong> extends
                   the list. Below it, <strong>In other languages</strong> offers a button for each language with few
-                  matches in the list, which opens that language's five closest passages.
+                  matches in the list, which opens that language's five closest passages. A line above the
+                  list says how many of the passages are strong matches, how far the closest stands above the
+                  typical score of the index, and where strong begins (0.090 above it). Most selections have no
+                  strong match, and the line then says so: the list is the nearest passages in content, not a
+                  list of recorded parallels.
               </p>
               <h5 className="text-base font-semibold text-gray-900 mt-4 mb-1">Verbal parallels tab</h5>
               <p className="text-gray-700 mb-3">
@@ -2115,7 +2131,12 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 or by the number of passages and documents. Type, century and a box for including events
                 with no passages or documents narrow it. The name box works as a dropdown. A click opens
                 every event with passages or documents in alphabetical order, typing narrows the list from
-                the first letter, and Enter opens the one highlighted.
+                the first letter, and Enter opens the one highlighted. The box searches the names of the
+                events, their places and the participants Wikidata lists for them, which are mostly states
+                and peoples with a few persons, so it is not a search for a person: &ldquo;Augustus&rdquo;
+                finds the two campaigns named for him and the Battle of Actium, where he is listed as a
+                participant, and &ldquo;Cicero&rdquo; finds nothing. The passages that name a person are
+                in <a href="/mentions" className="text-red-600 hover:underline">People &amp; Places</a>.
               </p>
               <h4 className="text-lg font-semibold text-gray-900 mt-6 mb-2">Passages</h4>
               <p className="text-gray-700 mb-4">

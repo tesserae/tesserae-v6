@@ -1326,7 +1326,11 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
             <span>
               {order === 'date'
                 ? 'Oldest first. Undated authors are listed last.'
-                : 'Strongest matches first.'}
+                /* The list is grouped by work, so this order is by the best
+                   passage of each work, not passage by passage; a user who
+                   compared the page with the route's own order found them
+                   different with nothing saying so (2026-12-28). */
+                : 'Works in the order of their best-scoring passage, each work\u2019s passages kept together.'}
             </span>
           </div>
           )}

@@ -200,13 +200,12 @@ def apply(query, results, k=None, timeout=None):
     head_sorted = sorted(head, key=sort_key)
     out = head_sorted + tail
     # The strong marks were set before this re-order, from the index score
-    # against the work's band, so a marked result could stand below unmarked
-    # ones in the list the reader orders (Hamlet, 2026-10-18: the soliloquy
-    # marked strong at place six). Keep the band's count of strong results and
-    # give the marks to the head of the reader's order.
-    if any('strong' in r for r in out):
-        n_strong = sum(1 for r in out if r.get('strong') is True)
-        for i, r in enumerate(out):
-            if 'strong' in r:
-                r['strong'] = i < n_strong
+    # against the band, and they stay with the passages that earned them, so
+    # a marked result can stand below unmarked ones in the list the reader
+    # orders. From 2026-10-18 to 2026-12-29 the marks were handed to the head
+    # of the reader's order instead (the Hamlet soliloquy marked strong at
+    # place six), which put a mark on whatever the reader ranked high: the
+    # canal letter in a search for Pliny's wife carried a mark earned by
+    # another letter (a user's report of 28 December 2026, owner's decision
+    # of 29 December).
     return out, {'applied': True, 'k': k, 'ms': ms, 'model': MODEL_ID}

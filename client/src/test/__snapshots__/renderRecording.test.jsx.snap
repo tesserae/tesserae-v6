@@ -3388,8 +3388,8 @@ exports[`App render recording > page /events 1`] = `
 <form class="bg-white border border-gray-200 rounded-lg p-3 flex flex-wrap gap-2 items-end">
 <div class="flex-1 min-w-[12rem]">
 <div class="relative">
-<label class="block text-xs text-gray-600">Search by name or place<span class="relative mt-1 block">
-<input placeholder="Choose an event or type a name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls=":rID:" class="block w-full border border-gray-300 rounded pl-2 pr-8 py-1.5 text-sm text-gray-900" value="">
+<label class="block text-xs text-gray-600">Search by event, place or participant<span class="relative mt-1 block">
+<input placeholder="Choose an event, or type an event, a place or a participant" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls=":rID:" class="block w-full border border-gray-300 rounded pl-2 pr-8 py-1.5 text-sm text-gray-900" value="">
 <button type="button" tabindex="-1" aria-label="Show the list of events" class="absolute inset-y-0 right-0 px-2 text-gray-500 hover:text-gray-800">
 <span aria-hidden="true">▾</span>
 </button>
