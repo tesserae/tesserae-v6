@@ -14249,6 +14249,106 @@
   "xenophanes.fragmenta_silli.tess": {
    "source": "line_length",
    "text_type": "poetry"
+  },
+  "cassius_dio.roman_history.part.56.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.57.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.58.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.59.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.60.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.61.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.62.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.63.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.64.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.65.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.66.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.67.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.68.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.69.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.70.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.71.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.72.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.73.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.74.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.75.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.76.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.77.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.78.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.79.tess": {
+   "source": "line_length",
+   "text_type": "prose"
+  },
+  "cassius_dio.roman_history.part.80.tess": {
+   "source": "line_length",
+   "text_type": "prose"
   }
  },
  "he": {
@@ -22262,105 +22362,5 @@
    "source": "line_length",
    "text_type": "poetry"
   }
- },
- "cassius_dio.roman_history.part.56.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.57.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.58.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.59.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.60.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.61.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.62.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.63.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.64.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.65.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.66.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.67.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.68.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.69.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.70.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.71.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.72.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.73.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.74.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.75.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.76.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.77.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.78.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.79.tess": {
-  "source": "line_length",
-  "text_type": "prose"
- },
- "cassius_dio.roman_history.part.80.tess": {
-  "source": "line_length",
-  "text_type": "prose"
  }
 }
