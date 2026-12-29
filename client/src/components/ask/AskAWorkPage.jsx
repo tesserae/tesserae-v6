@@ -3,7 +3,7 @@ import SearchProgress from '../common/SearchProgress';
 import SearchableSelect from '../common/SearchableSelect';
 import ScopeBox from '../common/ScopeBox';
 import DownloadResults from '../passages/DownloadResults';
-import { resultsHead } from '../passages/ThemeSearchPage';
+import { resultsHead, withoutLine } from '../passages/ThemeSearchPage';
 import { buildResultsCsv, confidenceText, fileStem, passageRow, PASSAGE_COLUMNS } from '../../utils/themeResultsCsv';
 import { LANGUAGE_NAMES } from '../../utils/languageNames';
 import { useIsPhone } from '../../hooks/useIsPhone';
@@ -308,7 +308,7 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
   const phone = useIsPhone();
   const initial = useMemo(() => {
     const p = new URLSearchParams(window.location.search);
-    return { work: (p.get('work') || '').trim(), lang: (p.get('lang') || '').trim(), q: (p.get('q') || '').trim(), books: (p.get('books') || '').trim() };
+    return { work: (p.get('work') || '').trim(), lang: (p.get('lang') || '').trim(), q: (p.get('q') || '').trim(), books: (p.get('books') || '').trim(), without: (p.get('without') || '').trim() };
   }, []);
   const viewDefault = defaultWorkFor(getView());
   const startWork = initial.work || viewDefault.work;
@@ -394,7 +394,10 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
   const [exhausted, setExhausted] = useState(false);
   const [showWeak, setShowWeak] = useState(false);
   const [error, setError] = useState(null);
-  const [asked, setAsked] = useState({ q: '', work: '', lang: '', books: '' });
+  const [asked, setAsked] = useState({ q: '', work: '', lang: '', books: '', without: '' });
+  // The "Without" field (2026-12-29): terms whose passages the reader does not
+  // want, applied by the route after ranking, so the rating and the scores stay.
+  const [without, setWithout] = useState(initial.without);
   const [flash, setFlash] = useState(null);
   const cards = useRef({});
   const nameCards = useRef({});
@@ -448,8 +451,9 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
     } catch (e) { /* the loaded passages stay */ } finally { setLoadingNames(false); }
   };
 
-  const run = useCallback(async (text, workId, code, more = false, books = '') => {
+  const run = useCallback(async (text, workId, code, more = false, books = '', withoutText = '') => {
     const query = (text || '').trim();
+    const leaveOut = (withoutText || '').trim();
     if (!query || !workId) return;
     if (more) setLoadingMore(true);
     else {
@@ -465,15 +469,17 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
       const json = await getJson(
         `/api/passages/theme-search?q=${encodeURIComponent(query)}&works=${encodeURIComponent(workId)}`
         + (books ? `&books=${encodeURIComponent(books)}` : '')
-        + `&limit=${PAGE}&offset=${offset}&languages=${encodeURIComponent(code)}`);
+        + `&limit=${PAGE}&offset=${offset}&languages=${encodeURIComponent(code)}`
+        + (leaveOut ? `&without=${encodeURIComponent(leaveOut)}` : ''));
       if (json.error) { setError(json.error); return; }
       const got = json.results || [];
       setData(json);
-      setAsked({ q: query, work: workId, lang: code, books });
+      setAsked({ q: query, work: workId, lang: code, books, without: leaveOut });
       setResults((prev) => (more ? [...prev, ...got] : got));
       if (got.length < PAGE) setExhausted(true);
       const p = new URLSearchParams({ scope: 'one', work: workId, lang: code, q: query });
       if (books) p.set('books', books);
+      if (leaveOut) p.set('without', leaveOut);
       window.history.replaceState({}, '', `/theme-search?${p.toString()}`);
       if (!more && got.length) {
         const w = (catalogueRef.current[code] || []).find((x) => x.id === workId);
@@ -557,12 +563,12 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
   useEffect(() => {
     if (autoRan.current || !initial.work || !initial.q) return;
     autoRan.current = true;
-    run(initial.q, initial.work, initial.lang || 'la', false, initialRange ? initial.books : '');
+    run(initial.q, initial.work, initial.lang || 'la', false, initialRange ? initial.books : '', initial.without);
   }, [initial, initialRange, run]);
 
   const go = (e) => {
     if (e) e.preventDefault();
-    run(q, work, lang, false, booksParam);
+    run(q, work, lang, false, booksParam, without);
   };
 
   const example = (ex) => {
@@ -815,6 +821,17 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
             Go
           </button>
         </div>
+        <label className="flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+          <span className="whitespace-nowrap">Without</span>
+          <input
+            type="text"
+            value={without}
+            onChange={(e) => setWithout(e.target.value)}
+            placeholder="terms or names to leave out, separated by commas (Trajan, wife)"
+            aria-label="Without"
+            className="flex-1 border rounded px-3 py-1.5 text-base sm:text-sm"
+          />
+        </label>
       </form>
 
       {!!shownExamples.length && (
@@ -872,6 +889,9 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
           {!noKnownWords && !emptyList && !weakVerdict && !fitted && (
             <div className="rounded border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-600" data-testid="ask-unrated">{UNRATED_NOTE}</div>
           )}
+          {data?.without?.terms?.length > 0 && (
+            <p className="mt-2 text-xs text-gray-600" data-testid="ask-without">{withoutLine(data.without)}</p>
+          )}
           {!noKnownWords && weakVerdict && !fitted && results.length > 0 && !showWeak && (
             <div className="mt-4">
               <button type="button" onClick={() => setShowWeak(true)}
@@ -904,6 +924,7 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
                       confidence: noteUnrated || !fitted ? 'not rated' : confidenceText(level, BANDS[level]?.label),
                       note: data?.note || '',
                       shown: results.length,
+                      without: data?.without,
                     }),
                     columns: PASSAGE_COLUMNS,
                     rows: results.map((r, i) => passageRow(r, i + 1)),
@@ -1034,7 +1055,7 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
                     <div className="mt-4 text-center">
                       <button
                         type="button"
-                        onClick={() => run(asked.q, asked.work, asked.lang, true, asked.books || '')}
+                        onClick={() => run(asked.q, asked.work, asked.lang, true, asked.books || '', asked.without || '')}
                         disabled={loadingMore}
                         className="rounded border border-gray-300 bg-white px-4 py-1.5 text-sm text-gray-700 hover:border-gray-400 disabled:text-gray-500"
                       >

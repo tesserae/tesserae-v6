@@ -307,9 +307,18 @@ function CompareWorkPicker({ label, langChoices, language, setLanguage,
   );
 }
 
+/** The sentence that says what the "Without" field dropped from this page. */
+export function withoutLine(without) {
+  const terms = (without?.terms || []).join(', ');
+  const n = without?.dropped || 0;
+  if (!terms) return '';
+  if (!n) return `No passage left out by Without: ${terms}.`;
+  return `${n} ${n === 1 ? 'passage' : 'passages'} left out by Without: ${terms}.`;
+}
+
 /** The opening block every results file shares: what was asked, where, when,
  *  on which index, the link that reruns it, and the rating. */
-export function resultsHead({ question, scope, language, texts, corpusVersion, ranking, order, confidence, note, shown }) {
+export function resultsHead({ question, scope, language, texts, corpusVersion, ranking, order, confidence, note, shown, without }) {
   const head = [
     ['Tesserae Theme Search', ''],
     ['Question', question || ''],
@@ -325,6 +334,10 @@ export function resultsHead({ question, scope, language, texts, corpusVersion, r
   head.push(['Confidence', confidence]);
   head.push(['Note', note || '']);
   head.push([scope === 'Two texts' ? 'Pairs shown' : 'Passages shown', shown]);
+  if (without?.terms?.length) {
+    head.push(['Without', without.terms.join(', ')]);
+    head.push(['Left out by Without', without.dropped || 0]);
+  }
   return head;
 }
 
@@ -347,6 +360,7 @@ export function comparePairsCsv(data) {
     confidence: confidenceText(level, (BAND[level] || {}).label),
     note: level ? (COMPARE_LEVEL_TEXT[level] || '') : '',
     shown: pairs.length,
+    without: data.without,
   });
   const columns = ['position', 'score', 'strong',
     'author A', 'work A', 'reference start A', 'reference end A', 'description A',
@@ -375,6 +389,7 @@ export function corpusResultsCsv({ data, query, language, scopeLabel, order, sho
     confidence: confidenceText(level, (BAND[level] || {}).label),
     note: data.note || '',
     shown: shownRows.length,
+    without: data.without,
   });
   return buildResultsCsv({ head, columns: PASSAGE_COLUMNS, rows: shownRows.map((r, i) => passageRow(r, i + 1)) });
 }
@@ -441,6 +456,9 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
   // covered language) would see the pre-deep-link '' for one extra render
   // and fetch coverage for all four languages even when the link was
   // headed straight for one of them.
+  // The "Without" field (2026-12-29): terms whose passages the reader does not
+  // want, applied by the route after ranking, so the rating and scores stay.
+  const [without, setWithout] = useState(() => (new URLSearchParams(window.location.search).get('without') || '').trim());
   const [language, setLanguage] = useState(() => {
     const p = new URLSearchParams(window.location.search);
     // The language carries over whether or not a query does: Browse Corpus's
@@ -660,7 +678,8 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
       const json = await getJson(
         `/api/passages/theme-search?query=${encodeURIComponent(text)}&limit=${wanted}`
         + (langParam ? `&languages=${encodeURIComponent(langParam)}` : '')
-        + scopeQuery(scope));
+        + scopeQuery(scope)
+        + (without.trim() ? `&without=${encodeURIComponent(without.trim())}` : ''));
       // The API reports trouble in the body rather than by status, so that a
       // missing index degrades this panel instead of breaking the page.
       if (json.error) setError(json.error);
@@ -677,6 +696,7 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
         if (langParam) p.set('languages', langParam);
         if (scope.work) p.set('works', scope.work);
         else if (scope.author) p.set('author', scope.author);
+        if (without.trim()) p.set('without', without.trim());
         window.history.replaceState({}, '', `/theme-search?${p.toString()}`);
       }
     } catch (e) {
@@ -685,7 +705,7 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
       setRunning(false);
       setLoadingMore(false);
     }
-  }, [running, loadingMore, data, language, scopeAuthor, scopeWork]);
+  }, [running, loadingMore, data, language, scopeAuthor, scopeWork, without]);
 
   // Show More past `limit`'s cap of 100: fetches the next 100 ranked results
   // (offset+1 .. offset+100) and appends them. Grouping and ordering are
@@ -802,6 +822,7 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
   // lookup per distinct book pair, not a fresh search).
   const [showPhrases, setShowPhrases] = useState(true);
 
+  const [cmpWithout, setCmpWithout] = useState(() => (new URLSearchParams(window.location.search).get('without') || '').trim());
   const runCompare = useCallback(async (workA, workB) => {
     const a = (workA || '').trim();
     const b = (workB || '').trim();
@@ -812,11 +833,13 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
     try {
       const params = new URLSearchParams({ work_a: a, work_b: b });
       if (showPhrases) params.set('with_phrases', '1');
+      if (cmpWithout.trim()) params.set('without', cmpWithout.trim());
       const json = await getJson(`/api/passages/compare?${params.toString()}`);
       if (json.error) setCmpError(json.error);
       else {
         setCmpData(json);
         const p = new URLSearchParams({ scope: 'two', compare: a, with: b, tab: 'compare' });
+        if (cmpWithout.trim()) p.set('without', cmpWithout.trim());
         window.history.replaceState({}, '', `/theme-search?${p.toString()}`);
       }
     } catch (e) {
@@ -824,7 +847,7 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
     } finally {
       setCmpRunning(false);
     }
-  }, [cmpRunning, showPhrases]);
+  }, [cmpRunning, showPhrases, cmpWithout]);
 
   // Arriving from a link that already names both works (Tessa, a bookmark, a
   // colleague): run the comparison rather than making the reader repick both
@@ -911,6 +934,16 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
             />
             Show shared wording inside pairs
           </label>
+          <label className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+            <span className="whitespace-nowrap">Without</span>
+            <input
+              value={cmpWithout}
+              onChange={(e) => setCmpWithout(e.target.value)}
+              placeholder="terms or names to leave out, separated by commas"
+              aria-label="Without"
+              className="flex-1 border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-red-600"
+            />
+          </label>
 
           <button
             onClick={() => runCompare(cmpTextA, cmpTextB)}
@@ -950,6 +983,9 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
                   {COMPARE_LEVEL_TEXT[cmpData.confidence.level]
                     || 'The corpus holds passages of this kind.'}
                 </div>
+              )}
+              {cmpData.without?.terms?.length > 0 && (
+                <p className="mt-2 text-xs text-gray-600" data-testid="compare-without">{withoutLine(cmpData.without)}</p>
               )}
 
               <p className="mt-2 text-xs text-gray-500">
@@ -1062,6 +1098,18 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
           {!catalogueMode && running ? 'Searching…' : 'Search'}
         </button>
       </form>
+      {!coinsMode && !objectsMode && !scholarshipMode && !catalogueMode && (
+        <label className="mt-2 flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+          <span className="whitespace-nowrap">Without</span>
+          <input
+            value={without}
+            onChange={(e) => setWithout(e.target.value)}
+            placeholder="terms or names to leave out, separated by commas (Trajan, wife)"
+            aria-label="Without"
+            className="flex-1 border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-red-600"
+          />
+        </label>
+      )}
 
       {/* WHY THIS IS HERE
         *
@@ -1289,6 +1337,9 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
               <strong className="font-semibold">{band.label}.</strong>{' '}
               {data.note || 'The corpus holds passages of this kind.'}
             </div>
+          )}
+          {data.without?.terms?.length > 0 && (
+            <p className="mt-2 text-xs text-gray-600" data-testid="theme-without">{withoutLine(data.without)}</p>
           )}
 
           {data.restricted && (

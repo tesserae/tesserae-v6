@@ -1333,7 +1333,12 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 corpus version, the link that reruns the search, and the confidence rating with its note, and
                 then holds one row per passage shown, in the order shown, with its position, author, work,
                 first and last reference, score, strong mark and description, so that a search can be kept
-                as it stood on the day.
+                as it stood on the day. Each scope also has a <strong>Without</strong> field under the search
+                box: type one or more terms or names, separated by commas, and every passage whose description,
+                theme labels or recorded names carry one of them is left out of the list after the ranking is
+                made, so the confidence rating and the scores are unchanged, the page says how many it left out,
+                the link in the address bar carries the field, and the results file records it. Terms match as
+                the word index matches them, so &ldquo;teach&rdquo; also leaves out &ldquo;teaching&rdquo;.
               </p>
               <h4 className="text-lg font-semibold text-gray-900 mt-6 mb-2" id="theme-scope-one">One text</h4>
               <p className="text-gray-700 mb-4">
