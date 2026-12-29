@@ -893,6 +893,53 @@ def _single_word_count(params: LineSearchParams, content_lemmas: set, n_query_wo
     return None
 
 
+def _rank_candidates(text_candidates, language):
+    """Every candidate line of the index, in the order the result cap should keep them.
+
+    The key is what the index already knows before a row is built: the number of
+    distinct query lemmas the line shares (more first), the rarity of those lemmas
+    (the sum of log((max df + 1) / (df + 1)) over the shared lemmas, from the
+    index's lemma_doc_freq table, rarer first), and the span of their positions
+    in the line (tighter first), then the file name and the reference so the
+    order is the same on every run. Without a document-frequency table (or on
+    any failure reading it) rarity is 0 for every lemma and the count decides.
+    Returns a list of (filename, ref, matching_lemmas, positions).
+    """
+    lemmas_seen = set()
+    for matches in text_candidates.values():
+        for _, ml, _ in matches:
+            lemmas_seen.update(ml)
+    df = {}
+    max_df = 0
+    try:
+        import sqlite3 as _sq
+        from backend.lexical_density import _index_path
+        conn = _sq.connect(f'file:{_index_path(language)}?mode=ro', uri=True)
+        try:
+            max_df = conn.execute('SELECT MAX(df) FROM lemma_doc_freq').fetchone()[0] or 0
+            for lem in lemmas_seen:
+                row = conn.execute('SELECT df FROM lemma_doc_freq WHERE lemma = ?', (lem,)).fetchone()
+                df[lem] = row[0] if row else 0
+        finally:
+            conn.close()
+    except Exception:
+        df, max_df = {}, 0
+    ranked = []
+    for filename, matches in text_candidates.items():
+        for ref, ml, pos in matches:
+            lemmas = set(ml)
+            rarity = sum(math.log((max_df + 1.0) / (df.get(l, 0) + 1.0)) for l in lemmas) if max_df else 0.0
+            if isinstance(pos, dict):
+                flat = [p for ps in pos.values() for p in (ps if isinstance(ps, (list, tuple)) else [ps])]
+            else:
+                flat = list(pos or [])
+            flat = [p for p in flat if isinstance(p, int)]
+            span = (max(flat) - min(flat)) if flat else 0
+            ranked.append((-len(lemmas), -rarity, span, filename, str(ref), ref, ml, pos))
+    ranked.sort(key=lambda t: t[:5])
+    return [(fn, ref, ml, pos) for _, _, _, fn, _, ref, ml, pos in ranked]
+
+
 def _indexed_candidates(params: LineSearchParams, lang_dates: dict, filtered_query_lemmas: set,
                         query_fallback_forms, univ_forward: dict, univ_sequences: dict,
                         univ_active: bool, n_query_words: int):
@@ -964,7 +1011,8 @@ def _indexed_candidates(params: LineSearchParams, lang_dates: dict, filtered_que
                 del text_candidates[_fn]
 
     # EVERY WORK'S COUNT, NOT JUST THE FIRST 500 LINES (2026-10-07).
-    # The line list stops at max_results in index order, so for a
+    # The line list stops at max_results (since 2026-12-28 in ranked order,
+    # before that in index order), so for a
     # common pair (Persian "man ast") it held lines from two or three
     # poets and the corpus chart left out the very authors compared.
     # The index already returned every co-occurring line, so counting
@@ -976,157 +1024,178 @@ def _indexed_candidates(params: LineSearchParams, lang_dates: dict, filtered_que
     # and then list none for a prose chapter with the words far apart.
     by_work_all = _count_candidates_by_work(text_candidates, language, lang_dates)
     
-    for filename, matches in text_candidates.items():
+    # RANK BEFORE THE CUT (2026-12-28, after a user found the Reader's Verbal
+    # parallels for Pliny "random"). Until today the loop below walked the
+    # candidates in index order, which is the order of the text files, and
+    # stopped at max_results, so a passage with 926 candidate lines in 224
+    # works showed 48 lines from six works beginning with A, and Aeneid 1.1
+    # showed three lines of Augustine and none of the imitations of "arma
+    # virumque". Now every candidate line is ranked first on what the index
+    # already knows about it (how many of the query's lemmas it shares, how
+    # rare those lemmas are, how close together they stand), and the rows are
+    # built in that order until the cap, so the cut keeps the closest lines.
+    # The display order (by era and year, in _sort) is unchanged.
+    ranked = _rank_candidates(text_candidates, language)
+    contexts = {}
+
+    def _work_context(filename):
+        """The metadata and line texts of one work, loaded once; None when a filter drops the work."""
+        if filename in contexts:
+            return contexts[filename]
+        ctx = None
         filepath = resolve_text_path(TEXTS_DIR, language, filename)
-        if not filepath:
-            continue
-        
-        metadata = get_text_metadata(filepath)
-        if author_filter and metadata['author'] != author_filter:
-            continue
-        if work_filter and filename != work_filter and metadata['title'] != work_filter:
-            continue
-        
-        author_key = filename.split('.')[0].lower()
-        author_info = lang_dates.get(author_key, {})
-        era = author_info.get('era', 'Unknown')
-        # None (not the 9999 sentinel) for an unknown year, so it does
-        # not leak into output and plot as year 9999 on a timeline.
-        year = author_info.get('year')
+        if filepath:
+            metadata = get_text_metadata(filepath)
+            dropped = ((author_filter and metadata['author'] != author_filter)
+                       or (work_filter and filename != work_filter and metadata['title'] != work_filter))
+            if not dropped:
+                author_key = filename.split('.')[0].lower()
+                author_info = lang_dates.get(author_key, {})
+                era = author_info.get('era', 'Unknown')
+                # None (not the 9999 sentinel) for an unknown year, so it does
+                # not leak into output and plot as year 9999 on a timeline.
+                year = author_info.get('year')
+                # Get line data from index
+                refs_needed = [ref for ref, _, _ in text_candidates[filename]]
+                lines_data = {}
+                if use_indexed_lines:
+                    lines_data = (prefetched_lines.get(filename)
+                                  or get_lines_batch(filename, refs_needed, language) or {})
+                # Fallback: build a lookup from the actual file if lines_data is empty
+                file_lines_lookup = {}
+                if not lines_data:
+                    try:
+                        with fspaths.open_text(filepath, 'r', encoding='utf-8', errors='replace') as f:
+                            for line in f:
+                                line = line.strip()
+                                if line.startswith('<') and '>' in line:
+                                    tag_end = line.index('>')
+                                    line_ref = line[1:tag_end]
+                                    line_text = line[tag_end+1:].strip()
+                                    file_lines_lookup[line_ref] = line_text
+                    except Exception:
+                        app_logger.exception(f"Error loading lines for {filename}")
+                ctx = (metadata, era, year, lines_data, file_lines_lookup)
+        contexts[filename] = ctx
+        return ctx
 
-        # Get line data from index
-        refs_needed = [ref for ref, _, _ in matches]
-        lines_data = {}
-        if use_indexed_lines:
-            lines_data = (prefetched_lines.get(filename)
-                          or get_lines_batch(filename, refs_needed, language) or {})
+    for filename, ref, matching_lemmas, positions in ranked:
+        ctx = _work_context(filename)
+        if ctx is None:
+            continue
+        metadata, era, year, lines_data, file_lines_lookup = ctx
+        result_key = (filename, ref)
+        if result_key in seen_results:
+            continue
         
-        # Fallback: build a lookup from the actual file if lines_data is empty
-        file_lines_lookup = {}
-        if not lines_data:
-            try:
-                with fspaths.open_text(filepath, 'r', encoding='utf-8', errors='replace') as f:
-                    for line in f:
-                        line = line.strip()
-                        if line.startswith('<') and '>' in line:
-                            tag_end = line.index('>')
-                            line_ref = line[1:tag_end]
-                            line_text = line[tag_end+1:].strip()
-                            file_lines_lookup[line_ref] = line_text
-            except Exception:
-                app_logger.exception(f"Error loading lines for {filename}")
+        # Get text from index or fallback to file lookup
+        line_info = lines_data.get(ref)
+        if line_info:
+            text = line_info.get('text', '')
+        elif ref in file_lines_lookup:
+            text = file_lines_lookup[ref]
+            line_info = None  # Mark as file fallback
+        else:
+            continue  # Skip if no text available
         
-        for ref, matching_lemmas, positions in matches:
-            result_key = (filename, ref)
-            if result_key in seen_results:
-                continue
-            
-            # Get text from index or fallback to file lookup
-            line_info = lines_data.get(ref)
-            if line_info:
-                text = line_info.get('text', '')
-            elif ref in file_lines_lookup:
-                text = file_lines_lookup[ref]
-                line_info = None  # Mark as file fallback
-            else:
-                continue  # Skip if no text available
-            
-            # Canonical short locus: strips CTS URNs and text-id
-            # prefixes (Hebrew "hebrew_bible.isaiah.34.11" -> "34.11").
-            locus = format_short_locus(ref)
-            
-            # Find matched words in text using pre-indexed lemmas
-            matched_words = []
-            matched_lemma_set = set()
-            matched_positions = []
-            indexed_lemmas = set(line_info.get('lemmas', [])) if line_info else set()
-            indexed_tokens = line_info.get('tokens', []) if line_info else []
+        # Canonical short locus: strips CTS URNs and text-id
+        # prefixes (Hebrew "hebrew_bible.isaiah.34.11" -> "34.11").
+        locus = format_short_locus(ref)
+        
+        # Find matched words in text using pre-indexed lemmas
+        matched_words = []
+        matched_lemma_set = set()
+        matched_positions = []
+        indexed_lemmas = set(line_info.get('lemmas', [])) if line_info else set()
+        indexed_tokens = line_info.get('tokens', []) if line_info else []
 
-            # Use indexed data if available, otherwise fallback to quick token matching
-            if indexed_lemmas and univ_active:
-                # Joined words count as the parts they stand for,
-                # and parts printed apart as the joined word.
-                matched_lemma_set, matched_words, matched_positions = _univ.match_line(
-                    [[_l] for _l in line_info.get('lemmas', [])], indexed_tokens,
-                    filtered_query_lemmas, univ_forward, univ_sequences, answers=_univ_answers)
-            elif indexed_lemmas:
-                # Match query lemmas (and a bare Hebrew word's
-                # other readings) against indexed lemmas
-                matching_query_lemmas = _line_lemmas_matching_query(
-                    indexed_lemmas, filtered_query_lemmas, query_fallback_forms)
-                if matching_query_lemmas:
-                    matched_lemma_set = set(matching_query_lemmas)
-                    # Find the actual words that correspond to matching lemmas
-                    for i, lemma in enumerate(line_info.get('lemmas', [])):
-                        if lemma in matching_query_lemmas and i < len(indexed_tokens):
-                            matched_words.append(indexed_tokens[i])
-                            matched_positions.append(i)
-            else:
-                # Quick fallback: just check token overlap without full lemmatization
-                text_tokens = set(re.sub(r'[^\w\s]', '', text.lower()).split())
-                for token in text_tokens:
-                    if token in filtered_query_lemmas:
-                        matched_words.append(token)
-                        matched_lemma_set.add(token)
-            
-            if univ_active and indexed_lemmas:
-                # one joined word can stand for two query words
-                if len(matched_lemma_set) < min_matched:
-                    continue
-            elif len(set(matched_words)) < min_matched:
+        # Use indexed data if available, otherwise fallback to quick token matching
+        if indexed_lemmas and univ_active:
+            # Joined words count as the parts they stand for,
+            # and parts printed apart as the joined word.
+            matched_lemma_set, matched_words, matched_positions = _univ.match_line(
+                [[_l] for _l in line_info.get('lemmas', [])], indexed_tokens,
+                filtered_query_lemmas, univ_forward, univ_sequences, answers=_univ_answers)
+        elif indexed_lemmas:
+            # Match query lemmas (and a bare Hebrew word's
+            # other readings) against indexed lemmas
+            matching_query_lemmas = _line_lemmas_matching_query(
+                indexed_lemmas, filtered_query_lemmas, query_fallback_forms)
+            if matching_query_lemmas:
+                matched_lemma_set = set(matching_query_lemmas)
+                # Find the actual words that correspond to matching lemmas
+                for i, lemma in enumerate(line_info.get('lemmas', [])):
+                    if lemma in matching_query_lemmas and i < len(indexed_tokens):
+                        matched_words.append(indexed_tokens[i])
+                        matched_positions.append(i)
+        else:
+            # Quick fallback: just check token overlap without full lemmatization
+            text_tokens = set(re.sub(r'[^\w\s]', '', text.lower()).split())
+            for token in text_tokens:
+                if token in filtered_query_lemmas:
+                    matched_words.append(token)
+                    matched_lemma_set.add(token)
+        
+        if univ_active and indexed_lemmas:
+            # one joined word can stand for two query words
+            if len(matched_lemma_set) < min_matched:
                 continue
-            
-            # Exclude source line if specified (normalize both sides for robust matching)
-            if exclude_text_id and exclude_locus:
-                # Normalize text_id comparison (handle with/without .tess, case-insensitive)
-                exclude_text_normalized = exclude_text_id.replace('.tess', '').lower()
-                filename_normalized = filename.replace('.tess', '').lower()
-                # Normalize locus comparison (clean CTS format on both sides)
-                exclude_locus_clean = clean_cts_reference(exclude_locus) if exclude_locus else ''
-                locus_clean = clean_cts_reference(locus) if locus else ''
-                if filename_normalized == exclude_text_normalized and locus_clean == exclude_locus_clean:
-                    continue
-            
-            # Distance filter
-            if not passes_distance_filter(text, matched_words, filename, language):
+        elif len(set(matched_words)) < min_matched:
+            continue
+        
+        # Exclude source line if specified (normalize both sides for robust matching)
+        if exclude_text_id and exclude_locus:
+            # Normalize text_id comparison (handle with/without .tess, case-insensitive).
+            # A work held whole and in book files (vergil.aeneid.tess and
+            # vergil.aeneid.part.1.tess) is one work: the Reader excludes the
+            # selected line by the whole-work id, and the book file's copy of the
+            # same line must not slip through (2026-12-28, seen once the cut
+            # kept the closest lines, where the selected line itself ranks first).
+            exclude_text_normalized = re.sub(r'\.part\.\d+$', '', exclude_text_id.replace('.tess', '').lower())
+            filename_normalized = re.sub(r'\.part\.\d+$', '', filename.replace('.tess', '').lower())
+            # Normalize locus comparison (clean CTS format on both sides)
+            exclude_locus_clean = clean_cts_reference(exclude_locus) if exclude_locus else ''
+            locus_clean = clean_cts_reference(locus) if locus else ''
+            if filename_normalized == exclude_text_normalized and locus_clean == exclude_locus_clean:
                 continue
-            
-            seen_results.add(result_key)
-            _line_tokens = indexed_tokens or text.split()
-            _n_surface = _surface_hits(query, _line_tokens, language)
-            _n_surface_near = _surface_hits(
-                query, _line_tokens, language, window=n_query_words + 2)
-            results.append({
-                'text_id': filename,
-                'author': metadata['author'],
-                'work': metadata['title'],
-                'locus': locus,
-                'text': text,
-                'era': era,
-                'year': year,
-                'is_poetry': not is_prose_text_unified(filename, language),
-                'matched_words': matched_words,
-                # Distinct query lemmas this line shares, for
-                # rarity-aware filtering downstream (rare_focus).
-                # The scan path below sets the same field.
-                'matched_lemmas': sorted(matched_lemma_set),
-                # Closeness to the query (owner's review
-                # 2026-10-10: a four-word query put lines
-                # sharing one word on top). n_matched counts the
-                # query's content lemmas this line shares;
-                # `quotation` is true when it shares all of them
-                # within a window of two tokens more than the
-                # query's own length, which is a near quotation.
-                'n_matched': len(matched_lemma_set),
-                'n_surface': _n_surface,
-                'span': _span(matched_positions),
-                'quotation': _is_near_quotation(
-                    matched_lemma_set, filtered_query_lemmas, matched_positions, query,
-                    surface_hits=_n_surface_near),
-            })
-            
-            if len(results) >= max_results:
-                break
+        
+        # Distance filter
+        if not passes_distance_filter(text, matched_words, filename, language):
+            continue
+        
+        seen_results.add(result_key)
+        _line_tokens = indexed_tokens or text.split()
+        _n_surface = _surface_hits(query, _line_tokens, language)
+        _n_surface_near = _surface_hits(
+            query, _line_tokens, language, window=n_query_words + 2)
+        results.append({
+            'text_id': filename,
+            'author': metadata['author'],
+            'work': metadata['title'],
+            'locus': locus,
+            'text': text,
+            'era': era,
+            'year': year,
+            'is_poetry': not is_prose_text_unified(filename, language),
+            'matched_words': matched_words,
+            # Distinct query lemmas this line shares, for
+            # rarity-aware filtering downstream (rare_focus).
+            # The scan path below sets the same field.
+            'matched_lemmas': sorted(matched_lemma_set),
+            # Closeness to the query (owner's review
+            # 2026-10-10: a four-word query put lines
+            # sharing one word on top). n_matched counts the
+            # query's content lemmas this line shares;
+            # `quotation` is true when it shares all of them
+            # within a window of two tokens more than the
+            # query's own length, which is a near quotation.
+            'n_matched': len(matched_lemma_set),
+            'n_surface': _n_surface,
+            'span': _span(matched_positions),
+            'quotation': _is_near_quotation(
+                matched_lemma_set, filtered_query_lemmas, matched_positions, query,
+                surface_hits=_n_surface_near),
+        })
         
         if len(results) >= max_results:
             break

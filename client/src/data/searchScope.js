@@ -221,7 +221,7 @@ export const SEARCH_SCOPE = {
     id: 'reader_parallels',
     name: 'Parallels (Reader)',
     does: 'Lines anywhere in the corpus that share words with the selected line.',
-    scope: 'The selected line is sent to Line Search as a query: every line that carries two or more of its words, the lines quoting the whole line first.',
+    scope: 'The selected line is sent to Line Search as a query: every line that carries two or more of its words. When more lines qualify than the panel shows, it keeps the lines that share the most of those words, the rarest words first, and lists them by date.',
     covers: 'The literary corpus, by language.',
     liveOnly: true,
     limits: 'It matches dictionary forms, so an inflected form is found but a misspelling is not. Common words are dropped unless that would leave fewer than two words, and a query of more than twelve words is cut to its twelve rarest. It searches one language at a time.',
