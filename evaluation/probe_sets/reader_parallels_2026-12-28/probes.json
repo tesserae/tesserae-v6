@@ -1,0 +1,7971 @@
+{
+ "name": "Reader parallels: ten passages from a user of 28 December 2026 (fifteen selectable units)",
+ "created": "2026-12-29",
+ "purpose": "Standing test of the Reader's side panel. For each unit the Similar passages list and the Verbal parallels list of 28 December 2026 are the baseline, and the Verbal parallels list after pull request 1424 (which ranks candidate lines before the cut) stands beside it. A later change is run against the same requests and the differences listed; the measure proposed is the share of expected parallels among the first 15 Similar passages and the first 50 Verbal parallels.",
+ "passages": "Pliny, Letters 1.1, 4.19, 6.16, 8.8 and 10.96 (two units each: the salutation .0 and the first section .1) and Aeneid 1.1, 2.1, 4.1, 6.1 and 12.1.",
+ "baseline_conditions": {
+  "date": "2026-12-28 23:03 to 23:07 EST",
+  "code": "c0f17318",
+  "corpus_version": "2026-12-27"
+ },
+ "after_conditions": {
+  "date": "2026-12-29 13:3x EST",
+  "code": "e8c0fb2d (pull request 1424 merged 2026-12-28 23:55)",
+  "corpus_version": "2026-12-27"
+ },
+ "grading": "No grades yet. The expected list of each unit is empty until a reader names the parallels a commentary or their own reading would expect; grades then record, per listed result, yes, partly or no with initials and date.",
+ "probes": [
+  {
+   "id": "pliny_the_younger.letters.part.10_10.96.0",
+   "work": "pliny_the_younger.letters.part.10",
+   "ref": "pliny_the_younger. Letters 10.96.0",
+   "text": "C. Plinius Traiano Imperatori",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8542,
+      "lift": 0.0812,
+      "top": 0.9354
+     },
+     "results": [
+      {
+       "work": "tertullian.apologeticum",
+       "ref_start": "tert. apol. 2.6",
+       "ref_end": "tert. apol. 2.8",
+       "score": 0.9354,
+       "strong": false
+      },
+      {
+       "work": "audradus_modicus.carmina",
+       "ref_start": "audrad. carm. 3.4.97",
+       "ref_end": "audrad. carm. 3.4.108",
+       "score": 0.9276,
+       "strong": false
+      },
+      {
+       "work": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum",
+       "ref_start": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 2a.2",
+       "ref_end": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 2a.3",
+       "score": 0.9274,
+       "strong": false
+      },
+      {
+       "work": "audradus_modicus.carmina",
+       "ref_start": "audrad. carm. 3.3.68",
+       "ref_end": "audrad. carm. 3.3.79",
+       "score": 0.925,
+       "strong": false
+      },
+      {
+       "work": "prudentius.peristephanon.part.10",
+       "ref_start": "prud. peristeph. 10.415",
+       "ref_end": "prud. peristeph. 10.426",
+       "score": 0.9237,
+       "strong": false
+      },
+      {
+       "work": "martyrdom.victor",
+       "ref_start": "martyrdom.victor.457",
+       "ref_end": "martyrdom.victor.468",
+       "score": 0.9221,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 1.11.13",
+       "ref_end": "sidon. epist. 1.11.13",
+       "score": 0.9217,
+       "strong": false
+      },
+      {
+       "work": "audradus_modicus.carmina",
+       "ref_start": "audrad. carm. 3.4.157",
+       "ref_end": "audrad. carm. 3.4.168",
+       "score": 0.9212,
+       "strong": false
+      },
+      {
+       "work": "constantine_porphyrogenitus.de_virtutibus_et_vitiis",
+       "ref_start": "consta. virt. viti. 1.14.186.27",
+       "ref_end": "consta. virt. viti. 1.14.188.3",
+       "score": 0.9211,
+       "strong": false
+      },
+      {
+       "work": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum",
+       "ref_start": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 241.1",
+       "ref_end": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 241.2",
+       "score": 0.9199,
+       "strong": false
+      },
+      {
+       "work": "ambrose.epistulae_variae",
+       "ref_start": "ambrose. epistolae_variae. 17.3",
+       "ref_end": "ambrose. epistolae_variae. 17.4",
+       "score": 0.9199,
+       "strong": false
+      },
+      {
+       "work": "novum_testamentum.actus_apostolorum",
+       "ref_start": "novum_testamentum.actus_apostolorum.23.33",
+       "ref_end": "novum_testamentum.actus_apostolorum.25.1",
+       "score": 0.9194,
+       "strong": false
+      },
+      {
+       "work": "carmina_burana.carmina_burana",
+       "ref_start": "carmina_burana. cb. s16.108.1",
+       "ref_end": "carmina_burana. cb. s16.118.1",
+       "score": 0.9192,
+       "strong": false
+      },
+      {
+       "work": "petrus_riga.aurora.part.21",
+       "ref_start": "petr_riga. aur. act. 954",
+       "ref_end": "petr_riga. aur. act. 965",
+       "score": 0.919,
+       "strong": false
+      },
+      {
+       "work": "sozomen.historia_ecclesiastica.part.3",
+       "ref_start": "soz. hist. eccl. 3.8.7",
+       "ref_end": "soz. hist. eccl. 3.9.1",
+       "score": 0.9185,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 41,
+     "results": [
+      {
+       "author": "Caesar",
+       "work": "De Bello Civili",
+       "locus": "1.13.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "81",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Officiis",
+       "locus": "2.40",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Philippicae",
+       "locus": "11.20",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Philippicae",
+       "locus": "11.35",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Philippicae",
+       "locus": "14.36",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Pro Milone",
+       "locus": "9",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Pro Publio Quinctio",
+       "locus": "28",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "9.1.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Frontinus",
+       "work": "De Aquis",
+       "locus": "2.93",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.1.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.2.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.3.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.4.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.5.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.6.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.7.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.8.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.9.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.10.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.11.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.12.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.13.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.14.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.15.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.16.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.17.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.18.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.19.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.20.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.21.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.22.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.23.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Pliny the Younger",
+       "work": "Letters, Book 1",
+       "locus": "1.24.0",
+       "n_matched": 2
+      },
+      {
+       "author": "Gellius",
+       "work": "Attic Nights",
+       "locus": "1.14.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ammianus Marcellinus",
+       "work": "Res Gestae",
+       "locus": "14.8.13",
+       "n_matched": 2
+      },
+      {
+       "author": "Ammianus Marcellinus",
+       "work": "Res Gestae",
+       "locus": "31.5.16",
+       "n_matched": 2
+      },
+      {
+       "author": "Paulus Orosius",
+       "work": "Historiae Adversum Paganos",
+       "locus": "7.11.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Macrobius",
+       "work": "Saturnalia",
+       "locus": "3.15.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Macrobius",
+       "work": "Saturnalia",
+       "locus": "3.16.7",
+       "n_matched": 3
+      },
+      {
+       "author": "Macrobius",
+       "work": "Saturnalia",
+       "locus": "1.22.14",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 50,
+    "results": [
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.1.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.10.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.100.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.102.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.106.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.108.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.11.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.110.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.112.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.114.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.116.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.118.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.12.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.120.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.13.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.15.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.17A.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.17B.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.19.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.2.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.21.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.23.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.25.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.26.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.27.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.29.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.31.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.33.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.35.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.37.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.39.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.3A.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.4.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.41.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.43.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.45.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.47.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.49.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.5.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.51.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.52.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.54.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.56.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.58.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.59.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.6.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.61.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.63.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.64.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 10",
+      "locus": "10.65.0",
+      "n_matched": 4
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.10_10.96.1",
+   "work": "pliny_the_younger.letters.part.10",
+   "ref": "pliny_the_younger. Letters 10.96.1",
+   "text": "Sollemne est mihi, domine, omnia de quibus dubito ad te referre. Quis enim potest melius vel cunctationem meam regere vel ignorantiam instruere? Cognitionibus de Christianis interfui numquam: ideo nescio quid et quatenus aut puniri soleat aut quaeri.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8542,
+      "lift": 0.0812,
+      "top": 0.9354
+     },
+     "results": [
+      {
+       "work": "tertullian.apologeticum",
+       "ref_start": "tert. apol. 2.6",
+       "ref_end": "tert. apol. 2.8",
+       "score": 0.9354,
+       "strong": false
+      },
+      {
+       "work": "audradus_modicus.carmina",
+       "ref_start": "audrad. carm. 3.4.97",
+       "ref_end": "audrad. carm. 3.4.108",
+       "score": 0.9276,
+       "strong": false
+      },
+      {
+       "work": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum",
+       "ref_start": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 2a.2",
+       "ref_end": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 2a.3",
+       "score": 0.9274,
+       "strong": false
+      },
+      {
+       "work": "audradus_modicus.carmina",
+       "ref_start": "audrad. carm. 3.3.68",
+       "ref_end": "audrad. carm. 3.3.79",
+       "score": 0.925,
+       "strong": false
+      },
+      {
+       "work": "prudentius.peristephanon.part.10",
+       "ref_start": "prud. peristeph. 10.415",
+       "ref_end": "prud. peristeph. 10.426",
+       "score": 0.9237,
+       "strong": false
+      },
+      {
+       "work": "martyrdom.victor",
+       "ref_start": "martyrdom.victor.457",
+       "ref_end": "martyrdom.victor.468",
+       "score": 0.9221,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 1.11.13",
+       "ref_end": "sidon. epist. 1.11.13",
+       "score": 0.9217,
+       "strong": false
+      },
+      {
+       "work": "audradus_modicus.carmina",
+       "ref_start": "audrad. carm. 3.4.157",
+       "ref_end": "audrad. carm. 3.4.168",
+       "score": 0.9212,
+       "strong": false
+      },
+      {
+       "work": "constantine_porphyrogenitus.de_virtutibus_et_vitiis",
+       "ref_start": "consta. virt. viti. 1.14.186.27",
+       "ref_end": "consta. virt. viti. 1.14.188.3",
+       "score": 0.9211,
+       "strong": false
+      },
+      {
+       "work": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum",
+       "ref_start": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 241.1",
+       "ref_end": "catholic_church_pope.epistulae_imperatorum_pontificum_aliorum 241.2",
+       "score": 0.9199,
+       "strong": false
+      },
+      {
+       "work": "ambrose.epistulae_variae",
+       "ref_start": "ambrose. epistolae_variae. 17.3",
+       "ref_end": "ambrose. epistolae_variae. 17.4",
+       "score": 0.9199,
+       "strong": false
+      },
+      {
+       "work": "novum_testamentum.actus_apostolorum",
+       "ref_start": "novum_testamentum.actus_apostolorum.23.33",
+       "ref_end": "novum_testamentum.actus_apostolorum.25.1",
+       "score": 0.9194,
+       "strong": false
+      },
+      {
+       "work": "carmina_burana.carmina_burana",
+       "ref_start": "carmina_burana. cb. s16.108.1",
+       "ref_end": "carmina_burana. cb. s16.118.1",
+       "score": 0.9192,
+       "strong": false
+      },
+      {
+       "work": "petrus_riga.aurora.part.21",
+       "ref_start": "petr_riga. aur. act. 954",
+       "ref_end": "petr_riga. aur. act. 965",
+       "score": 0.919,
+       "strong": false
+      },
+      {
+       "work": "sozomen.historia_ecclesiastica.part.3",
+       "ref_start": "soz. hist. eccl. 3.8.7",
+       "ref_end": "soz. hist. eccl. 3.9.1",
+       "score": 0.9185,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 42,
+     "results": [
+      {
+       "author": "Arnobius",
+       "work": "Adversus Nationes",
+       "locus": "2.12",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "81.1.2",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "126.16",
+       "n_matched": 3
+      },
+      {
+       "author": "Ammianus Marcellinus",
+       "work": "Res Gestae",
+       "locus": "31.7.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Apologia Altera Prophetae David",
+       "locus": "5",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "De Paradiso",
+       "locus": "36",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "De Paradiso",
+       "locus": "58",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Epistulae Variae",
+       "locus": "17.16",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Epistulae Variae",
+       "locus": "18.31",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "38.24.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Evangelii Secundum Lucan",
+       "locus": "7.239",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Evangelii Secundum Lucan",
+       "locus": "8.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Evangelii Secundum Lucan",
+       "locus": "2.9",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "5.16.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "12.19.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "5.39.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "15.4.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Breviculus Collationis cum Donatistis",
+       "locus": "3.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Cresconium Grammaticum et Donatistam",
+       "locus": "1.4",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Cresconium Grammaticum et Donatistam",
+       "locus": "2.12",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Cresconium Grammaticum et Donatistam",
+       "locus": "3.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Cresconium Grammaticum et Donatistam",
+       "locus": "4.23",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Duas Epistulas Pelagianorum",
+       "locus": "2.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Duas Epistulas Pelegianorum",
+       "locus": "4.23",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Duas Epistulas Pelegianorum",
+       "locus": "2.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "110.4.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "1.6.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "3.3.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "14.11.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "14.12.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "58.2.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "58.7.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "64.1.7",
+       "n_matched": 3
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "64.1.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "82.4.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "84.6.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "86.4.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "87.1.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "94.3.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "108.6.9",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "109.3.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "103.8.6",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 46,
+    "results": [
+     {
+      "author": "Seneca the Elder",
+      "work": "Controversiae",
+      "locus": "2.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Tertullian",
+      "work": "Ad Nationes Libri Duo",
+      "locus": "1.6",
+      "n_matched": 4
+     },
+     {
+      "author": "Tertullian",
+      "work": "Apologeticum",
+      "locus": "2.19",
+      "n_matched": 3
+     },
+     {
+      "author": "Tertullian",
+      "work": "Ad Nationes Libri Duo",
+      "locus": "1.4",
+      "n_matched": 3
+     },
+     {
+      "author": "Optatus Saint Bishop of Mileve",
+      "work": "Appendix Decem Monumentorum Veterum",
+      "locus": "2.10",
+      "n_matched": 3
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "5.19.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Ambrosiaster",
+      "work": "Pseudo Augustini Quaestiones Veteris Et",
+      "locus": "81.1.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Ambrosiaster",
+      "work": "Pseudo Augustini Quaestiones Veteris Et",
+      "locus": "126.16",
+      "n_matched": 3
+     },
+     {
+      "author": "Ambrose",
+      "work": "De Interpellatione Iob et David",
+      "locus": "3.19",
+      "n_matched": 3
+     },
+     {
+      "author": "Ambrose",
+      "work": "De Paradiso",
+      "locus": "58",
+      "n_matched": 3
+     },
+     {
+      "author": "Ambrose",
+      "work": "Expositio Psalmi CXVIII",
+      "locus": "5.39.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "De Mendacio",
+      "locus": "9",
+      "n_matched": 5
+     },
+     {
+      "author": "Augustine",
+      "work": "De Conjugiis Adulterinis",
+      "locus": "2.7",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Natura et Origine Animae",
+      "locus": "2.21",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "De Genesi ad Litteram",
+      "locus": "4.23.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "93.15",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Contra Faustum",
+      "locus": "31.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "156.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "De Peccatorum Meritis et Remissione et de Baptismo Parvulorum",
+      "locus": "1.67",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "De Spiritu et Littera",
+      "locus": "21",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "134.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "93.17",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "1.8.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Contra Duas Epistulas Pelagianorum",
+      "locus": "2.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Contra Duas Epistulas Pelegianorum",
+      "locus": "2.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Contra Cresconium Grammaticum et Donatistam",
+      "locus": "1.4",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "De Baptismo",
+      "locus": "7.101",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "186.30",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "De Peccato Originali",
+      "locus": "31",
+      "n_matched": 3
+     },
+     {
+      "author": "Catholic Church Pope",
+      "work": "Epistulae Imperatorum Pontificum Aliorum",
+      "locus": "157.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Salvianus",
+      "work": "De Gubernatione Dei",
+      "locus": "4.92",
+      "n_matched": 3
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "328",
+      "n_matched": 6
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "269",
+      "n_matched": 4
+     },
+     {
+      "author": "Cassiodorus",
+      "work": "Variae",
+      "locus": "7.33.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Cassiodorus",
+      "work": "Variae",
+      "locus": "1.27.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Paschasius Radbertus",
+      "work": "Epitaphium Arsenii, Book 2",
+      "locus": "2.23",
+      "n_matched": 4
+     },
+     {
+      "author": "Geoffrey of Monmouth",
+      "work": "Historia Regum Britanniae",
+      "locus": "10.4.1",
+      "n_matched": 4
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "17.9",
+      "n_matched": 4
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 2",
+      "locus": "7.2.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 2",
+      "locus": "6.8.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 2",
+      "locus": "76.3.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 1",
+      "locus": "64.1.7",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 1",
+      "locus": "94.3.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 3",
+      "locus": "174.6.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 4",
+      "locus": "19.1.7",
+      "n_matched": 3
+     },
+     {
+      "author": "Gesta Romanorum",
+      "work": "Gesta Romanorum Oesterley",
+      "locus": "16.2",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.1_1.1.0",
+   "work": "pliny_the_younger.letters.part.1",
+   "ref": "pliny_the_younger. Letters 1.1.0",
+   "text": "C. Plinius Septicio Claro suo s.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8726,
+      "lift": 0.0624,
+      "top": 0.935
+     },
+     "results": [
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 8.1.1",
+       "ref_end": "sidon. epist. 8.1.2",
+       "score": 0.935,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_quintus",
+       "ref_start": "cic. quint. 3.1.11",
+       "ref_end": "cic. quint. 3.1.12",
+       "score": 0.9341,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 47.3.2.3",
+       "ref_end": "jer. ep. 48.2.3.2",
+       "score": 0.9293,
+       "strong": false
+      },
+      {
+       "work": "quintilian.institutio_oratoria.part.10",
+       "ref_start": "Quint. Inst. 10.1.39",
+       "ref_end": "Quint. Inst. 10.1.42",
+       "score": 0.9284,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 1.1.1",
+       "ref_end": "sidon. epist. 1.1.3",
+       "score": 0.9277,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 69.7.6.2",
+       "ref_end": "jer. ep. 69.8.4.2",
+       "score": 0.9265,
+       "strong": false
+      },
+      {
+       "work": "quintilian.institutio_oratoria.part.12",
+       "ref_start": "Quint. Inst. 12.1.22",
+       "ref_end": "Quint. Inst. 12.1.24",
+       "score": 0.9265,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 144.1.2.4",
+       "ref_end": "jer. ep. 144.3.2.3",
+       "score": 0.9263,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_atticus.part.2",
+       "ref_start": "cic. att. 2.1.10",
+       "ref_end": "cic. att. 2.1.12",
+       "score": 0.926,
+       "strong": false
+      },
+      {
+       "work": "ausonius.epistularum",
+       "ref_start": "aus. ep. 1.1",
+       "ref_end": "aus. ep. 1.30",
+       "score": 0.9258,
+       "strong": false
+      },
+      {
+       "work": "fronto.epistulae",
+       "ref_start": "front. epist. amic1.14.2",
+       "ref_end": "front. epist. amic1.15.1",
+       "score": 0.9253,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 8.1.3",
+       "ref_end": "sidon. epist. 8.2.2",
+       "score": 0.9251,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 42.3.1.2",
+       "ref_end": "jer. ep. 43.2.2.4",
+       "score": 0.9248,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 50.5.3.3",
+       "ref_end": "jer. ep. 51.1.5.3",
+       "score": 0.9246,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_atticus.part.15",
+       "ref_start": "cic. att. 15.26.5",
+       "ref_end": "cic. att. 15.27.2",
+       "score": 0.9241,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 37,
+     "results": [
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "45",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "60",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Divinatione",
+       "locus": "1.45",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Natura Deorum",
+       "locus": "2.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Officiis",
+       "locus": "1.40",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Oratore",
+       "locus": "1.181",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Provinciis Consularibus",
+       "locus": "39",
+       "n_matched": 3
+      },
+      {
+       "author": "Cicero",
+       "work": "De Senectute",
+       "locus": "77",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.13.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.16.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Plancum et Ceteros",
+       "locus": "10.22.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Plancum et Ceteros",
+       "locus": "10.33.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.25.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.28.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.29.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.30.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Memmium et Ceteros",
+       "locus": "13.72.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Senatum et Ceteros",
+       "locus": "15.4.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Senatum et Ceteros",
+       "locus": "15.9.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Senatum et Ceteros",
+       "locus": "15.9.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.6.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.9",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "9.15.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Caesar Augustus",
+       "work": "Res Gestae Divi Augusti",
+       "locus": "1.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.45.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.77.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "43.2.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Gratia",
+       "locus": "80",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Origine Animae",
+       "locus": "1.29",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "35",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "46",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Quaestiones in Heptateuchum",
+       "locus": "5.15",
+       "n_matched": 2
+      },
+      {
+       "author": "Abelard",
+       "work": "Epistolae",
+       "locus": "7.2.429",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 47,
+    "results": [
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "1.15.0",
+      "n_matched": 5
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "7.28.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "8.1.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 1",
+      "locus": "1.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.12.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.15.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.18.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.19.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.20.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.3.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.4.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.5.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.6.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.7.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.8.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.9.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.1.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.15.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.18.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.19.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.20.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.21.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.22.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.24.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.25.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.26.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.27.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.28.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.29.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.3.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.31.0",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.1_1.1.1",
+   "work": "pliny_the_younger.letters.part.1",
+   "ref": "pliny_the_younger. Letters 1.1.1",
+   "text": "Frequenter hortatus es, ut epistulas, si quas paulo curatius scripsissem, colligerem publicaremque. Collegi non servato temporis ordine - neque enim historiam componebam -, sed ut quaeque in manus venerat.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8726,
+      "lift": 0.0624,
+      "top": 0.935
+     },
+     "results": [
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 8.1.1",
+       "ref_end": "sidon. epist. 8.1.2",
+       "score": 0.935,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_quintus",
+       "ref_start": "cic. quint. 3.1.11",
+       "ref_end": "cic. quint. 3.1.12",
+       "score": 0.9341,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 47.3.2.3",
+       "ref_end": "jer. ep. 48.2.3.2",
+       "score": 0.9293,
+       "strong": false
+      },
+      {
+       "work": "quintilian.institutio_oratoria.part.10",
+       "ref_start": "Quint. Inst. 10.1.39",
+       "ref_end": "Quint. Inst. 10.1.42",
+       "score": 0.9284,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 1.1.1",
+       "ref_end": "sidon. epist. 1.1.3",
+       "score": 0.9277,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 69.7.6.2",
+       "ref_end": "jer. ep. 69.8.4.2",
+       "score": 0.9265,
+       "strong": false
+      },
+      {
+       "work": "quintilian.institutio_oratoria.part.12",
+       "ref_start": "Quint. Inst. 12.1.22",
+       "ref_end": "Quint. Inst. 12.1.24",
+       "score": 0.9265,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 144.1.2.4",
+       "ref_end": "jer. ep. 144.3.2.3",
+       "score": 0.9263,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_atticus.part.2",
+       "ref_start": "cic. att. 2.1.10",
+       "ref_end": "cic. att. 2.1.12",
+       "score": 0.926,
+       "strong": false
+      },
+      {
+       "work": "ausonius.epistularum",
+       "ref_start": "aus. ep. 1.1",
+       "ref_end": "aus. ep. 1.30",
+       "score": 0.9258,
+       "strong": false
+      },
+      {
+       "work": "fronto.epistulae",
+       "ref_start": "front. epist. amic1.14.2",
+       "ref_end": "front. epist. amic1.15.1",
+       "score": 0.9253,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 8.1.3",
+       "ref_end": "sidon. epist. 8.2.2",
+       "score": 0.9251,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 42.3.1.2",
+       "ref_end": "jer. ep. 43.2.2.4",
+       "score": 0.9248,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 50.5.3.3",
+       "ref_end": "jer. ep. 51.1.5.3",
+       "score": 0.9246,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_atticus.part.15",
+       "ref_start": "cic. att. 15.26.5",
+       "ref_end": "cic. att. 15.27.2",
+       "score": 0.9241,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 48,
+     "results": [
+      {
+       "author": "Apuleius",
+       "work": "Apologia",
+       "locus": "27",
+       "n_matched": 2
+      },
+      {
+       "author": "Apuleius",
+       "work": "Apologia",
+       "locus": "66",
+       "n_matched": 3
+      },
+      {
+       "author": "Apuleius",
+       "work": "Apologia",
+       "locus": "82",
+       "n_matched": 3
+      },
+      {
+       "author": "Apuleius",
+       "work": "Apologia",
+       "locus": "87",
+       "n_matched": 2
+      },
+      {
+       "author": "Ammianus Marcellinus",
+       "work": "Res Gestae",
+       "locus": "28.5.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Ammianus Marcellinus",
+       "work": "Res Gestae",
+       "locus": "30.8.13",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Epistulam Parmeniani",
+       "locus": "3.14",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Epistulam Parmeniani",
+       "locus": "1.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Epistulam Parmeniani",
+       "locus": "3.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Epistulam Parmeniani",
+       "locus": "3.9",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Contra Epistulam Parmeniani",
+       "locus": "3.12",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Baptismo",
+       "locus": "6.10",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "De Baptismo",
+       "locus": "2.2",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "De Baptismo",
+       "locus": "3.28",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Baptismo",
+       "locus": "4.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Baptismo",
+       "locus": "5.33",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Baptismo",
+       "locus": "7.97",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "93.41",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "209.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "93.31",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "121.12",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "75.4",
+       "n_matched": 5
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "3.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "12.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "13.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "15.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "23.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "27.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "28.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "31.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "36.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "36.20",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "40.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "49.2",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "53.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "53.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "53.4",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "54.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "59.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "68.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "71.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "72.3",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "73.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "75.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "75.8",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "75.12",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "75.14",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "113.2.6",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 40,
+    "results": [
+     {
+      "author": "Cicero",
+      "work": "Brutus",
+      "locus": "21",
+      "n_matched": 4
+     },
+     {
+      "author": "Cicero",
+      "work": "Letters to Atticus",
+      "locus": "14.14.5",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Elder",
+      "work": "Naturalis Historia",
+      "locus": "6",
+      "n_matched": 4
+     },
+     {
+      "author": "Tacitus",
+      "work": "Historiae",
+      "locus": "2.82",
+      "n_matched": 4
+     },
+     {
+      "author": "Tacitus",
+      "work": "Annales",
+      "locus": "2.27",
+      "n_matched": 3
+     },
+     {
+      "author": "Fronto",
+      "work": "Epistulae",
+      "locus": "verimp2.2.15",
+      "n_matched": 4
+     },
+     {
+      "author": "Tertullian",
+      "work": "Adversus Marcionem",
+      "locus": "5.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Cyprian",
+      "work": "Epistulae",
+      "locus": "59.13",
+      "n_matched": 4
+     },
+     {
+      "author": "Cyprian",
+      "work": "Epistulae",
+      "locus": "74.10",
+      "n_matched": 4
+     },
+     {
+      "author": "Nonius Marcellus",
+      "work": "De Compendiosa Doctrina",
+      "locus": "4.3.6",
+      "n_matched": 3
+     },
+     {
+      "author": "Hilary of Poitiers",
+      "work": "Tractatus super Psalmos",
+      "locus": "118.1.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Optatus Saint Bishop of Mileve",
+      "work": "S Optati Milevitani Libri VII",
+      "locus": "7.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Lucifer Bishop of Cagliari",
+      "work": "Epistulae",
+      "locus": "6.2",
+      "n_matched": 5
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "3",
+      "n_matched": 5
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "2",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "75.4",
+      "n_matched": 5
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "72.3",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "93.41",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Baptismo",
+      "locus": "6.10",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Utilitate Credendi",
+      "locus": "8",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Doctrina Christiana",
+      "locus": "2.13",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Contra Cresconium Grammaticum et Donatistam",
+      "locus": "3.17",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Opere Monachorum",
+      "locus": "31",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "14.2.2",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Liber Qui Appellatur Speculum",
+      "locus": "31.2",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Breviculus Collationis cum Donatistis",
+      "locus": "3.32",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "53.4",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "139.3",
+      "n_matched": 4
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "4",
+      "n_matched": 6
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "5",
+      "n_matched": 5
+     },
+     {
+      "author": "Boethius",
+      "work": "Commentaria in Porphyrium a Se Translatu",
+      "locus": "1.5",
+      "n_matched": 4
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "121",
+      "n_matched": 4
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "299",
+      "n_matched": 4
+     },
+     {
+      "author": "Cassiodorus",
+      "work": "Variae",
+      "locus": "1.1.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Erasmus",
+      "work": "Colloquia",
+      "locus": "5.38",
+      "n_matched": 3
+     },
+     {
+      "author": "Gregory of Tours",
+      "work": "Historiarum Libri X",
+      "locus": "1.pr.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "1.27",
+      "n_matched": 6
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "0",
+      "n_matched": 4
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "5.19",
+      "n_matched": 4
+     },
+     {
+      "author": "Remigius of Auxerre",
+      "work": "Expositione in Paschale Carmen",
+      "locus": "5",
+      "n_matched": 4
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.4_4.19.0",
+   "work": "pliny_the_younger.letters.part.4",
+   "ref": "pliny_the_younger. Letters 4.19.0",
+   "text": "C. Plinius Calpurniae Hispullae suae s.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8722,
+      "lift": 0.0611,
+      "top": 0.9333
+     },
+     "results": [
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 56.5.3.5",
+       "ref_end": "jer. ep. 57.3.2.3",
+       "score": 0.9333,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 6.2.2",
+       "ref_end": "sidon. epist. 6.2.4",
+       "score": 0.9278,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 116.29.2.2",
+       "ref_end": "jer. ep. 116.30.2.4",
+       "score": 0.9262,
+       "strong": false
+      },
+      {
+       "work": "servius_honoratus.in_virgilii_aeneidos_libros_commentarius.part.8",
+       "ref_start": "serv. a. 8.646",
+       "ref_end": "serv. a. 8.646",
+       "score": 0.9261,
+       "strong": false
+      },
+      {
+       "work": "cicero.pro_murena",
+       "ref_start": "cic. mur. 67",
+       "ref_end": "cic. mur. 67",
+       "score": 0.9249,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_atticus.part.1",
+       "ref_start": "cic. att. 1.19.10",
+       "ref_end": "cic. att. 1.19.11",
+       "score": 0.9243,
+       "strong": false
+      },
+      {
+       "work": "suetonius.de_vita_caesarum.part.2.augustus",
+       "ref_start": "suet. vit. aug. 86.3",
+       "ref_end": "suet. vit. aug. 87.2",
+       "score": 0.9243,
+       "strong": false
+      },
+      {
+       "work": "cicero.epistulae_ad_familiares.part.16.ad_tironem",
+       "ref_start": "cic. fam. 16.26.2",
+       "ref_end": "cic. fam. 16.27.2",
+       "score": 0.9243,
+       "strong": false
+      },
+      {
+       "work": "paulinus_of_nola.carmina",
+       "ref_start": "paulinus_of_nola. carmina. 10.190",
+       "ref_end": "paulinus_of_nola. carmina. 10.219",
+       "score": 0.924,
+       "strong": false
+      },
+      {
+       "work": "apuleius.apologia",
+       "ref_start": "apul.apol. 66",
+       "ref_end": "apul.apol. 66",
+       "score": 0.9236,
+       "strong": false
+      },
+      {
+       "work": "salutati.de_laboribus_herculis",
+       "ref_start": "sal. lab. 1.12.11",
+       "ref_end": "sal. lab. 1.12.11",
+       "score": 0.9231,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 6.1.2.1",
+       "ref_end": "jer. ep. 6.2.2.4",
+       "score": 0.923,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_quintus",
+       "ref_start": "cic. quint. 1.3.7",
+       "ref_end": "cic. quint. 1.3.8",
+       "score": 0.9227,
+       "strong": false
+      },
+      {
+       "work": "cicero.letters_to_atticus.part.12",
+       "ref_start": "cic. att. 12.18.2",
+       "ref_end": "cic. att. 12.18A.1",
+       "score": 0.9225,
+       "strong": false
+      },
+      {
+       "work": "servius_honoratus.in_virgilii_bucolicon_librum_commentarius.part.2",
+       "ref_start": "serv. ecl. 2.52",
+       "ref_end": "serv. ecl. 2.57",
+       "score": 0.9224,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 35,
+     "results": [
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "45",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "60",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Divinatione",
+       "locus": "1.45",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Natura Deorum",
+       "locus": "2.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Officiis",
+       "locus": "1.40",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Oratore",
+       "locus": "1.181",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Provinciis Consularibus",
+       "locus": "39",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.13.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.16.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.22.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.33.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "12.25.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.28.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.29.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.30.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Memmium et Ceteros",
+       "locus": "13.72.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Senatum et Ceteros",
+       "locus": "15.4.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Senatum et Ceteros",
+       "locus": "15.9.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.6.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.9",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "9.15.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Caesar Augustus",
+       "work": "Res Gestae Divi Augusti",
+       "locus": "1.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.45.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.77.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "43.2.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Gratia",
+       "locus": "80",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Origine Animae",
+       "locus": "1.29",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "35",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "46",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Quaestiones in Heptateuchum",
+       "locus": "5.15",
+       "n_matched": 2
+      },
+      {
+       "author": "Abelard",
+       "work": "Epistolae",
+       "locus": "7.2.429",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 45,
+    "results": [
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "8.11.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "3.3.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "6.4.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "6.7.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "7.5.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 1",
+      "locus": "1.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.12.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.15.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.18.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.19.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.20.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.3.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.4.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.5.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.6.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.7.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.8.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.9.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.1.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.15.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.18.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.19.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.20.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.21.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.22.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.24.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.25.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.26.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.27.0",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.4_4.19.1",
+   "work": "pliny_the_younger.letters.part.4",
+   "ref": "pliny_the_younger. Letters 4.19.1",
+   "text": "Cum sis pietatis exemplum, fratremque optimum et amantissimum tui pari caritate dilexeris, filiamque eius ut tuam diligas, nec tantum amitae ei affectum verum etiam patris amissi repraesentes, non dubito maximo tibi gaudio fore cum cognoveris dignam patre dignam te dignam avo evadere.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8916,
+      "lift": 0.0627,
+      "top": 0.9543
+     },
+     "results": [
+      {
+       "work": "venantius_fortunatus.carmina",
+       "ref_start": "venant. carm. 7.6.13",
+       "ref_end": "venant. carm. 7.6.24",
+       "score": 0.9543,
+       "strong": false
+      },
+      {
+       "work": "statius.silvae.part.3",
+       "ref_start": "stat. silv. 3.5.28",
+       "ref_end": "stat. silv. 3.5.39",
+       "score": 0.947,
+       "strong": false
+      },
+      {
+       "work": "ovid.ex_ponto.part.1",
+       "ref_start": "ov. pont. 1.2.132",
+       "ref_end": "ov. pont. 1.2.143",
+       "score": 0.9458,
+       "strong": false
+      },
+      {
+       "work": "septuaginta.sapientia_salomonis",
+       "ref_start": "septuaginta.sapientia_salomonis 8.7",
+       "ref_end": "septuaginta.sapientia_salomonis 8.18",
+       "score": 0.9452,
+       "strong": false
+      },
+      {
+       "work": "ovid.tristia.part.5",
+       "ref_start": "ov. tr. 5.13.27",
+       "ref_end": "ov. tr. 5.14.4",
+       "score": 0.945,
+       "strong": false
+      },
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 79.8.1.1",
+       "ref_end": "jer. ep. 79.9.1.2",
+       "score": 0.9447,
+       "strong": false
+      },
+      {
+       "work": "ferdowsi.shahnameh",
+       "ref_start": "ferdowsi.shahnameh.802.33.1",
+       "ref_end": "ferdowsi.shahnameh.802.38.2",
+       "score": 0.944,
+       "strong": false
+      },
+      {
+       "work": "shakespeare.sonnets",
+       "ref_start": "shake. son. 23.5",
+       "ref_end": "shake. son. 24.2",
+       "score": 0.9429,
+       "strong": false
+      },
+      {
+       "work": "euripides.iphigenia_aulis",
+       "ref_start": "eur. ia. 1154",
+       "ref_end": "eur. ia. 1183",
+       "score": 0.9429,
+       "strong": false
+      },
+      {
+       "work": "sidonius.epistulae",
+       "ref_start": "sidon. epist. 4.9.4",
+       "ref_end": "sidon. epist. 4.9.5",
+       "score": 0.9428,
+       "strong": false
+      },
+      {
+       "work": "gregory_of_nazianzus.christus_patiens",
+       "ref_start": "gregory_of_naz. christus_patiens. 588",
+       "ref_end": "gregory_of_naz. christus_patiens. 599",
+       "score": 0.9428,
+       "strong": false
+      },
+      {
+       "work": "euripides.trojan_women",
+       "ref_start": "eur. tro. 645",
+       "ref_end": "eur. tro. 656",
+       "score": 0.9425,
+       "strong": false
+      },
+      {
+       "work": "milton.paradise_lost.part.9",
+       "ref_start": "Milton P.L. 9.301",
+       "ref_end": "Milton P.L. 9.330",
+       "score": 0.9424,
+       "strong": false
+      },
+      {
+       "work": "spenser.faerie_queene.part.3",
+       "ref_start": "Spenser F.Q. 3.7.525",
+       "ref_end": "Spenser F.Q. 3.7.536",
+       "score": 0.9424,
+       "strong": false
+      },
+      {
+       "work": "jami.diwan",
+       "ref_start": "jami.diwan.6649",
+       "ref_end": "jami.diwan.6660",
+       "score": 0.9424,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 43,
+     "results": [
+      {
+       "author": "Apuleius",
+       "work": "Metamorphoses",
+       "locus": "1.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Apuleius",
+       "work": "Metamorphoses",
+       "locus": "8.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Arnobius",
+       "work": "Adversus Nationes",
+       "locus": "7.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "118.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "77.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "De Fuga Saeculi",
+       "locus": "31",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "De Paradiso",
+       "locus": "64",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "1.31.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "38.12.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "47.5.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.12.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.66.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Evangelii Secundum Lucan",
+       "locus": "10.175",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "3.3.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "10.28.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "12.52.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "13.3.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "20.54.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "2.11.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "2.11.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Psalmi CXVIII",
+       "locus": "6.36.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Adnotationes in Iob",
+       "locus": "38",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "City of God",
+       "locus": "14.9.6",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "City of God",
+       "locus": "14.9.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "City of God",
+       "locus": "16.40.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "City of God",
+       "locus": "15.22.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Origine Animae",
+       "locus": "4.22",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Trinitate",
+       "locus": "6.11",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Trinitate",
+       "locus": "9.17.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "21.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "25.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "30.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "82.30",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "94.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "122.1",
+       "n_matched": 5
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "142.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "155.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "167.14",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "263.2",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "140.53",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "185.47",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "25.4.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Aquinas",
+       "work": "Summa Theologiae 1",
+       "locus": "25.4.8",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 42,
+    "results": [
+     {
+      "author": "Pontius Diaconus",
+      "work": "Vita Caecilii Cypriani",
+      "locus": "12",
+      "n_matched": 3
+     },
+     {
+      "author": "Tertullian",
+      "work": "De Anima",
+      "locus": "24",
+      "n_matched": 3
+     },
+     {
+      "author": "Cyprian",
+      "work": "Epistulae",
+      "locus": "37.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Cyprian",
+      "work": "Epistulae",
+      "locus": "61.4",
+      "n_matched": 3
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "5.16.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "1.39.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "5.41.2",
+      "n_matched": 4
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "1.43.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "1",
+      "n_matched": 3
+     },
+     {
+      "author": "Ambrose",
+      "work": "Expositio Evangelii Secundum Lucan",
+      "locus": "10.175",
+      "n_matched": 3
+     },
+     {
+      "author": "Scriptores Historiae Augustae",
+      "work": "Historia Augusta",
+      "locus": "3.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "122.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "30.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "263.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "82.30",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "14.9.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "De Patientia",
+      "locus": "22",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "14.9.6",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "244.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Adnotationes in Iob",
+      "locus": "38",
+      "n_matched": 3
+     },
+     {
+      "author": "Macrobius",
+      "work": "Saturnalia",
+      "locus": "2.5.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.13.21",
+      "n_matched": 5
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.20.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.6.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.38.11",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.14.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.15.1",
+      "n_matched": 3
+     },
+     {
+      "author": "John Cassian",
+      "work": "Conlationes",
+      "locus": "24.26.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "5",
+      "n_matched": 5
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "1",
+      "n_matched": 3
+     },
+     {
+      "author": "Sidonius",
+      "work": "Epistulae",
+      "locus": "2.8.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Ruricius I Bishop of Limoges",
+      "work": "Epistulae",
+      "locus": "2.4.2",
+      "n_matched": 5
+     },
+     {
+      "author": "Boethius",
+      "work": "Consolatio Philosophiae",
+      "locus": "4.P3",
+      "n_matched": 3
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "1",
+      "n_matched": 4
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "226",
+      "n_matched": 3
+     },
+     {
+      "author": "Geoffrey of Monmouth",
+      "work": "Historia Regum Britanniae, Book 2",
+      "locus": "2.5.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Saxo Grammaticus",
+      "work": "Gesta Danorum",
+      "locus": "11.7.18",
+      "n_matched": 3
+     },
+     {
+      "author": "Saxo Grammaticus",
+      "work": "Gesta Danorum",
+      "locus": "16.8.7",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 4",
+      "locus": "85.2.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Aquinas",
+      "work": "Summa Theologiae 3",
+      "locus": "24.12.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Gesta Romanorum",
+      "work": "Gesta Romanorum Oesterley",
+      "locus": "153.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "2.17",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.6_6.16.0",
+   "work": "pliny_the_younger.letters.part.6",
+   "ref": "pliny_the_younger. Letters 6.16.0",
+   "text": "C. Plinius Tacito suo s.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8695,
+      "lift": 0.0512,
+      "top": 0.9207
+     },
+     "results": [
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 108.26.5.5",
+       "ref_end": "jer. ep. 108.27.2.5",
+       "score": 0.9207,
+       "strong": false
+      },
+      {
+       "work": "vergil.aeneid.part.2",
+       "ref_start": "verg. aen. 2.631",
+       "ref_end": "verg. aen. 2.660",
+       "score": 0.9192,
+       "strong": false
+      },
+      {
+       "work": "vergil.aeneid.part.5",
+       "ref_start": "verg. aen. 5.25",
+       "ref_end": "verg. aen. 5.36",
+       "score": 0.9185,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.9",
+       "ref_start": "sil. 9.427",
+       "ref_end": "sil. 9.438",
+       "score": 0.9183,
+       "strong": false
+      },
+      {
+       "work": "corippus.johannis.part.1",
+       "ref_start": "coripp. johann. 1.199",
+       "ref_end": "coripp. johann. 1.210",
+       "score": 0.917,
+       "strong": false
+      },
+      {
+       "work": "horace.satires.part.1",
+       "ref_start": "hor. s. 1.5.97",
+       "ref_end": "hor. s. 1.6.4",
+       "score": 0.9166,
+       "strong": false
+      },
+      {
+       "work": "appian.civil_wars.part.5",
+       "ref_start": "app. bc. 5.9.84",
+       "ref_end": "app. bc. 5.9.84",
+       "score": 0.9158,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.17",
+       "ref_start": "sil. 17.211",
+       "ref_end": "sil. 17.240",
+       "score": 0.9157,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.15",
+       "ref_start": "sil. 15.145",
+       "ref_end": "sil. 15.156",
+       "score": 0.9157,
+       "strong": false
+      },
+      {
+       "work": "petrarch.africa",
+       "ref_start": "petr. afr. 7.753",
+       "ref_end": "petr. afr. 7.764",
+       "score": 0.9153,
+       "strong": false
+      },
+      {
+       "work": "petrarch.africa",
+       "ref_start": "petr. afr. 6.592",
+       "ref_end": "petr. afr. 6.603",
+       "score": 0.9153,
+       "strong": false
+      },
+      {
+       "work": "rutilius.de_reditu",
+       "ref_start": "rutil. de red. 1.166",
+       "ref_end": "rutil. de red. 1.195",
+       "score": 0.915,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.3",
+       "ref_start": "sil. 3.511",
+       "ref_end": "sil. 3.522",
+       "score": 0.915,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 35,
+     "results": [
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "45",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "60",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Divinatione",
+       "locus": "1.45",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Natura Deorum",
+       "locus": "2.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Officiis",
+       "locus": "1.40",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Oratore",
+       "locus": "1.181",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Provinciis Consularibus",
+       "locus": "39",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.13.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.16.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.22.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "10.33.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "12.25.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.28.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.29.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Cassium et Ceteros",
+       "locus": "12.30.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Memmium et Ceteros",
+       "locus": "13.72.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Senatum et Ceteros",
+       "locus": "15.4.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares, Ad Senatum et Ceteros",
+       "locus": "15.9.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.6.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.6",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "8.8.9",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Epistulae ad Familiares",
+       "locus": "9.15.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Caesar Augustus",
+       "work": "Res Gestae Divi Augusti",
+       "locus": "1.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.45.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.77.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "43.2.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Gratia",
+       "locus": "80",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Origine Animae",
+       "locus": "1.29",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "35",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "46",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Quaestiones in Heptateuchum",
+       "locus": "5.15",
+       "n_matched": 2
+      },
+      {
+       "author": "Abelard",
+       "work": "Epistolae",
+       "locus": "7.2.429",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 40,
+    "results": [
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "6.20.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "6.9.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "7.20.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "7.33.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "8.7.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "9.10.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "9.14.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "1.20.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "1.6.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "4.13.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 1",
+      "locus": "1.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.12.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.15.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.18.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.19.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.20.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.3.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.4.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.5.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.6.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.7.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.8.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.9.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.1.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.15.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.18.0",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.6_6.16.1",
+   "work": "pliny_the_younger.letters.part.6",
+   "ref": "pliny_the_younger. Letters 6.16.1",
+   "text": "Petis ut tibi avunculi mei exitum scribam, quo verius tradere posteris possis. Gratias ago; nam video morti eius si celebretur a te immortalem gloriam esse propositam.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8695,
+      "lift": 0.0512,
+      "top": 0.9207
+     },
+     "results": [
+      {
+       "work": "jerome.epistulae",
+       "ref_start": "jer. ep. 108.26.5.5",
+       "ref_end": "jer. ep. 108.27.2.5",
+       "score": 0.9207,
+       "strong": false
+      },
+      {
+       "work": "vergil.aeneid.part.2",
+       "ref_start": "verg. aen. 2.631",
+       "ref_end": "verg. aen. 2.660",
+       "score": 0.9192,
+       "strong": false
+      },
+      {
+       "work": "vergil.aeneid.part.5",
+       "ref_start": "verg. aen. 5.25",
+       "ref_end": "verg. aen. 5.36",
+       "score": 0.9185,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.9",
+       "ref_start": "sil. 9.427",
+       "ref_end": "sil. 9.438",
+       "score": 0.9183,
+       "strong": false
+      },
+      {
+       "work": "corippus.johannis.part.1",
+       "ref_start": "coripp. johann. 1.199",
+       "ref_end": "coripp. johann. 1.210",
+       "score": 0.917,
+       "strong": false
+      },
+      {
+       "work": "horace.satires.part.1",
+       "ref_start": "hor. s. 1.5.97",
+       "ref_end": "hor. s. 1.6.4",
+       "score": 0.9166,
+       "strong": false
+      },
+      {
+       "work": "appian.civil_wars.part.5",
+       "ref_start": "app. bc. 5.9.84",
+       "ref_end": "app. bc. 5.9.84",
+       "score": 0.9158,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.17",
+       "ref_start": "sil. 17.211",
+       "ref_end": "sil. 17.240",
+       "score": 0.9157,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.15",
+       "ref_start": "sil. 15.145",
+       "ref_end": "sil. 15.156",
+       "score": 0.9157,
+       "strong": false
+      },
+      {
+       "work": "petrarch.africa",
+       "ref_start": "petr. afr. 7.753",
+       "ref_end": "petr. afr. 7.764",
+       "score": 0.9153,
+       "strong": false
+      },
+      {
+       "work": "petrarch.africa",
+       "ref_start": "petr. afr. 6.592",
+       "ref_end": "petr. afr. 6.603",
+       "score": 0.9153,
+       "strong": false
+      },
+      {
+       "work": "rutilius.de_reditu",
+       "ref_start": "rutil. de red. 1.166",
+       "ref_end": "rutil. de red. 1.195",
+       "score": 0.915,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.3",
+       "ref_start": "sil. 3.511",
+       "ref_end": "sil. 3.522",
+       "score": 0.915,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 29,
+     "results": [
+      {
+       "author": "Apuleius",
+       "work": "Apologia",
+       "locus": "78",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "15.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "54.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "55.23",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "111.7",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "140.28",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "179.4",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "94.6",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "147.51",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "166.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "194.35",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "218.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "230.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "240.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "71.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "82.33",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "126.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "145.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "157.16",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "157.20",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "158.12",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "175.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "177.14",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "177.16",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "179.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "190.8",
+       "n_matched": 4
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "194.19",
+       "n_matched": 3
+      },
+      {
+       "author": "Angilbertus Miles",
+       "work": "Versus de Fontaneto",
+       "locus": "2.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Abelard",
+       "work": "Historia Calamitatum",
+       "locus": "8.47",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 38,
+    "results": [
+     {
+      "author": "Cicero",
+      "work": "Epistulae ad Familiares",
+      "locus": "10.11.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Justin",
+      "work": "Epitome",
+      "locus": "14.2",
+      "n_matched": 5
+     },
+     {
+      "author": "Tertullian",
+      "work": "Adversus Marcionem",
+      "locus": "4.34",
+      "n_matched": 6
+     },
+     {
+      "author": "Tertullian",
+      "work": "De Anima",
+      "locus": "51",
+      "n_matched": 5
+     },
+     {
+      "author": "Lucifer Bishop of Cagliari",
+      "work": "Moriendum Esse pro Dei Filio",
+      "locus": "8",
+      "n_matched": 6
+     },
+     {
+      "author": "Lucifer Bishop of Cagliari",
+      "work": "De Non Conveniendo cum Haereticis",
+      "locus": "15",
+      "n_matched": 6
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "5.53.1",
+      "n_matched": 6
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "5.27.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "10",
+      "n_matched": 6
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "1",
+      "n_matched": 6
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "4",
+      "n_matched": 5
+     },
+     {
+      "author": "Augustine",
+      "work": "Quaestiones in Heptateuchum",
+      "locus": "7.49",
+      "n_matched": 8
+     },
+     {
+      "author": "Augustine",
+      "work": "Liber Qui Appellatur Speculum",
+      "locus": "23.1",
+      "n_matched": 6
+     },
+     {
+      "author": "Augustine",
+      "work": "De Gestis Pelagii",
+      "locus": "7",
+      "n_matched": 6
+     },
+     {
+      "author": "Augustine",
+      "work": "De Peccatorum Meritis et Remissione et de Baptismo Parvulorum",
+      "locus": "1.43",
+      "n_matched": 6
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.24.21",
+      "n_matched": 6
+     },
+     {
+      "author": "Paulinus of Nola",
+      "work": "Epistulae",
+      "locus": "1.23.16",
+      "n_matched": 6
+     },
+     {
+      "author": "Orientius Saint",
+      "work": "Commonitorium",
+      "locus": "1",
+      "n_matched": 7
+     },
+     {
+      "author": "Orientius Saint",
+      "work": "Commonitorium",
+      "locus": "2",
+      "n_matched": 6
+     },
+     {
+      "author": "Victor Claudius Marius",
+      "work": "Alethia",
+      "locus": "1",
+      "n_matched": 6
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "2",
+      "n_matched": 7
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "6",
+      "n_matched": 6
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "133",
+      "n_matched": 8
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "1.10",
+      "n_matched": 8
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "13.1",
+      "n_matched": 7
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "11.14",
+      "n_matched": 5
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "9.7",
+      "n_matched": 5
+     },
+     {
+      "author": "Gesta Romanorum",
+      "work": "Gesta Romanorum Oesterley",
+      "locus": "153.1",
+      "n_matched": 8
+     },
+     {
+      "author": "Glass",
+      "work": "Washingtonii Vita",
+      "locus": "21",
+      "n_matched": 7
+     },
+     {
+      "author": "Glass",
+      "work": "Washingtonii Vita",
+      "locus": "1",
+      "n_matched": 7
+     },
+     {
+      "author": "Glass",
+      "work": "Washingtonii Vita",
+      "locus": "13",
+      "n_matched": 6
+     },
+     {
+      "author": "Glass",
+      "work": "Washingtonii Vita",
+      "locus": "7",
+      "n_matched": 5
+     },
+     {
+      "author": "Gregory of Tours",
+      "work": "Historiarum Libri X",
+      "locus": "10.13.1",
+      "n_matched": 6
+     },
+     {
+      "author": "Gregory of Tours",
+      "work": "Historiarum Libri X",
+      "locus": "5.5.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "2.1",
+      "n_matched": 9
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "5.19",
+      "n_matched": 7
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "3.8",
+      "n_matched": 6
+     },
+     {
+      "author": "Remigius of Auxerre",
+      "work": "Expositione in Paschale Carmen",
+      "locus": "1",
+      "n_matched": 6
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.8_8.8.0",
+   "work": "pliny_the_younger.letters.part.8",
+   "ref": "pliny_the_younger. Letters 8.8.0",
+   "text": "C. Plinius Romano suo s.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8813,
+      "lift": 0.066,
+      "top": 0.9473
+     },
+     "results": [
+      {
+       "work": "sidonius.carmina",
+       "ref_start": "sidon. carm. 22.122",
+       "ref_end": "sidon. carm. 22.133",
+       "score": 0.942,
+       "strong": false
+      },
+      {
+       "work": "nonnus_of_panopolis.dionysiaca.part.1.books_1-10",
+       "ref_start": "nonn. d. 10.156",
+       "ref_end": "nonn. d. 10.185",
+       "score": 0.9368,
+       "strong": false
+      },
+      {
+       "work": "ausonius.mosella",
+       "ref_start": "aus. mos. 283",
+       "ref_end": "aus. mos. 294",
+       "score": 0.9357,
+       "strong": false
+      },
+      {
+       "work": "venantius_fortunatus.carmina",
+       "ref_start": "venant. carm. 10.9.22",
+       "ref_end": "venant. carm. 10.9.33",
+       "score": 0.9354,
+       "strong": false
+      },
+      {
+       "work": "claudian.de_raptu_proserpinae.part.2",
+       "ref_start": "claud. rapt. pros 2.93",
+       "ref_end": "claud. rapt. pros 2.104",
+       "score": 0.9341,
+       "strong": false
+      },
+      {
+       "work": "keats.lamia",
+       "ref_start": "Keats Lamia 1.175",
+       "ref_end": "Keats Lamia 1.186",
+       "score": 0.9337,
+       "strong": false
+      },
+      {
+       "work": "nonnus_of_panopolis.dionysiaca.part.4.books_31-40",
+       "ref_start": "nonn. d. 40.422",
+       "ref_end": "nonn. d. 40.433",
+       "score": 0.9322,
+       "strong": false
+      },
+      {
+       "work": "petrus_riga.de_ornatu_mundi",
+       "ref_start": "petr_riga. ornat. 37",
+       "ref_end": "petr_riga. ornat. 48",
+       "score": 0.9316,
+       "strong": false
+      },
+      {
+       "work": "carmina_burana.carmina_burana",
+       "ref_start": "carmina_burana. cb. 132.8.10",
+       "ref_end": "carmina_burana. cb. 133.1.1",
+       "score": 0.9314,
+       "strong": false
+      },
+      {
+       "work": "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.1",
+       "ref_start": "mart. cap. 1.14",
+       "ref_end": "mart. cap. 1.14",
+       "score": 0.9313,
+       "strong": false
+      },
+      {
+       "work": "statius.silvae.part.2",
+       "ref_start": "stat. silv. 2.2.37",
+       "ref_end": "stat. silv. 2.2.48",
+       "score": 0.9309,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 24,
+     "results": [
+      {
+       "author": "Caesar Pseudo",
+       "work": "De Bello Africo",
+       "locus": "68",
+       "n_matched": 2
+      },
+      {
+       "author": "Caesar Pseudo",
+       "work": "De Bello Africo",
+       "locus": "97",
+       "n_matched": 3
+      },
+      {
+       "author": "Caesar Pseudo",
+       "work": "De Bello Alexandrino",
+       "locus": "34",
+       "n_matched": 2
+      },
+      {
+       "author": "Caesar Pseudo",
+       "work": "De Bello Alexandrino",
+       "locus": "68",
+       "n_matched": 3
+      },
+      {
+       "author": "Caesar Pseudo",
+       "work": "De Bello Hispaniensi",
+       "locus": "11",
+       "n_matched": 2
+      },
+      {
+       "author": "Caesar",
+       "work": "De Bello Civili",
+       "locus": "3.10.5",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "45",
+       "n_matched": 3
+      },
+      {
+       "author": "Cicero",
+       "work": "Brutus",
+       "locus": "60",
+       "n_matched": 2
+      },
+      {
+       "author": "Cicero",
+       "work": "De Divinatione",
+       "locus": "1.45",
+       "n_matched": 3
+      },
+      {
+       "author": "Cicero",
+       "work": "De Domo Sua",
+       "locus": "82",
+       "n_matched": 3
+      },
+      {
+       "author": "Cicero",
+       "work": "De Domo Sua",
+       "locus": "102",
+       "n_matched": 3
+      },
+      {
+       "author": "Cicero",
+       "work": "De Domo Sua",
+       "locus": "130",
+       "n_matched": 3
+      },
+      {
+       "author": "Caesar Augustus",
+       "work": "Res Gestae Divi Augusti",
+       "locus": "1.8",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.45.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.77.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "43.2.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Gratia",
+       "locus": "80",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Origine Animae",
+       "locus": "1.29",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "35",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "46",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "De Spiritu et Littera",
+       "locus": "63",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Quaestiones in Heptateuchum",
+       "locus": "5.15",
+       "n_matched": 2
+      },
+      {
+       "author": "Abelard",
+       "work": "Epistolae",
+       "locus": "7.2.429",
+       "n_matched": 2
+      },
+      {
+       "author": "Bede",
+       "work": "Historiam Ecclesiasticam Gentis Anglorum",
+       "locus": "2.2",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 43,
+    "results": [
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "6.15.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "6.33.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "9.28.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "9.7.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "1.5.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "2.1.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters",
+      "locus": "3.13.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 1",
+      "locus": "1.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.12.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.15.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.18.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.19.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.20.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.3.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.4.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.5.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.6.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.7.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.8.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 2",
+      "locus": "2.9.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 3",
+      "locus": "3.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.1.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.10.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.11.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.13.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.14.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.16.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.17.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.18.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.19.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.2.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.20.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.21.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.22.0",
+      "n_matched": 3
+     },
+     {
+      "author": "Pliny the Younger",
+      "work": "Letters, Book 6",
+      "locus": "6.24.0",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "pliny_the_younger.letters.part.8_8.8.1",
+   "work": "pliny_the_younger.letters.part.8",
+   "ref": "pliny_the_younger. Letters 8.8.1",
+   "text": "Vidistine aliquando Clitumnum fontem? Si nondum - et puto nondum: alioqui narrasses mihi -, vide; quem ego - paenitet tarditatis - proxime vidi.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8813,
+      "lift": 0.066,
+      "top": 0.9473
+     },
+     "results": [
+      {
+       "work": "sidonius.carmina",
+       "ref_start": "sidon. carm. 22.122",
+       "ref_end": "sidon. carm. 22.133",
+       "score": 0.942,
+       "strong": false
+      },
+      {
+       "work": "nonnus_of_panopolis.dionysiaca.part.1.books_1-10",
+       "ref_start": "nonn. d. 10.156",
+       "ref_end": "nonn. d. 10.185",
+       "score": 0.9368,
+       "strong": false
+      },
+      {
+       "work": "ausonius.mosella",
+       "ref_start": "aus. mos. 283",
+       "ref_end": "aus. mos. 294",
+       "score": 0.9357,
+       "strong": false
+      },
+      {
+       "work": "venantius_fortunatus.carmina",
+       "ref_start": "venant. carm. 10.9.22",
+       "ref_end": "venant. carm. 10.9.33",
+       "score": 0.9354,
+       "strong": false
+      },
+      {
+       "work": "claudian.de_raptu_proserpinae.part.2",
+       "ref_start": "claud. rapt. pros 2.93",
+       "ref_end": "claud. rapt. pros 2.104",
+       "score": 0.9341,
+       "strong": false
+      },
+      {
+       "work": "keats.lamia",
+       "ref_start": "Keats Lamia 1.175",
+       "ref_end": "Keats Lamia 1.186",
+       "score": 0.9337,
+       "strong": false
+      },
+      {
+       "work": "nonnus_of_panopolis.dionysiaca.part.4.books_31-40",
+       "ref_start": "nonn. d. 40.422",
+       "ref_end": "nonn. d. 40.433",
+       "score": 0.9322,
+       "strong": false
+      },
+      {
+       "work": "petrus_riga.de_ornatu_mundi",
+       "ref_start": "petr_riga. ornat. 37",
+       "ref_end": "petr_riga. ornat. 48",
+       "score": 0.9316,
+       "strong": false
+      },
+      {
+       "work": "carmina_burana.carmina_burana",
+       "ref_start": "carmina_burana. cb. 132.8.10",
+       "ref_end": "carmina_burana. cb. 133.1.1",
+       "score": 0.9314,
+       "strong": false
+      },
+      {
+       "work": "martianus_capella.de_nuptiis_philologiae_et_mercurii.part.1",
+       "ref_start": "mart. cap. 1.14",
+       "ref_end": "mart. cap. 1.14",
+       "score": 0.9313,
+       "strong": false
+      },
+      {
+       "work": "statius.silvae.part.2",
+       "ref_start": "stat. silv. 2.2.37",
+       "ref_end": "stat. silv. 2.2.48",
+       "score": 0.9309,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 11,
+     "results": [
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "102.2",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "91.13",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "appendix2.70b.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "126.3",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "23.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "77.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrosiaster",
+       "work": "Pseudo Augustini Quaestiones Veteris Et",
+       "locus": "109.11",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Epistulae Variae",
+       "locus": "18.32",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Epistulae Variae",
+       "locus": "14.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Evangelii Secundum Lucan",
+       "locus": "4.35",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Evangelii Secundum Lucan",
+       "locus": "1.25",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 41,
+    "results": [
+     {
+      "author": "Cicero",
+      "work": "In Verrem",
+      "locus": "2.4.41",
+      "n_matched": 5
+     },
+     {
+      "author": "Cicero",
+      "work": "Philippicae",
+      "locus": "2.118",
+      "n_matched": 4
+     },
+     {
+      "author": "Cicero",
+      "work": "Epistulae ad Familiares",
+      "locus": "2.16.3",
+      "n_matched": 4
+     },
+     {
+      "author": "Valerius Maximus",
+      "work": "Facta et Dicta Memorabilia",
+      "locus": "9.2.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Seneca the Elder",
+      "work": "Excerpta Controversiae",
+      "locus": "2.2.0",
+      "n_matched": 4
+     },
+     {
+      "author": "Pliny the Elder",
+      "work": "Naturalis Historia",
+      "locus": "37.25",
+      "n_matched": 4
+     },
+     {
+      "author": "Quintilian Pseudo",
+      "work": "Major Declamations",
+      "locus": "7.13",
+      "n_matched": 4
+     },
+     {
+      "author": "Quintilian Pseudo",
+      "work": "Major Declamations",
+      "locus": "15.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Apuleius",
+      "work": "Florida",
+      "locus": "16",
+      "n_matched": 4
+     },
+     {
+      "author": "Tertullian",
+      "work": "Ad Nationes Libri Duo",
+      "locus": "1.10",
+      "n_matched": 4
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "5.46.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "1",
+      "n_matched": 5
+     },
+     {
+      "author": "Augustine",
+      "work": "Adnotationes in Iob",
+      "locus": "38",
+      "n_matched": 7
+     },
+     {
+      "author": "Augustine",
+      "work": "Quaestiones in Heptateuchum",
+      "locus": "7.49",
+      "n_matched": 6
+     },
+     {
+      "author": "Augustine",
+      "work": "De Perfectione Iustitiae Hominis",
+      "locus": "18",
+      "n_matched": 5
+     },
+     {
+      "author": "Augustine",
+      "work": "De Consensu Evangelistarum",
+      "locus": "2.90",
+      "n_matched": 5
+     },
+     {
+      "author": "Augustine",
+      "work": "Liber Qui Appellatur Speculum",
+      "locus": "25",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Utilitate Credendi",
+      "locus": "22",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Cura pro Mortuis Gerenda",
+      "locus": "15",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "22.5.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Contra Academicos",
+      "locus": "3.7",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistula ad Catholicos de Secta Donatistarum",
+      "locus": "65",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "21.16.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Spiritu et Littera",
+      "locus": "64",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "159.5",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Consensu Evangelistarum",
+      "locus": "1.54",
+      "n_matched": 4
+     },
+     {
+      "author": "Augustine",
+      "work": "De Divinatione Daemonum",
+      "locus": "8",
+      "n_matched": 4
+     },
+     {
+      "author": "Victor Claudius Marius",
+      "work": "Alethia",
+      "locus": "1",
+      "n_matched": 5
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "1",
+      "n_matched": 5
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "4",
+      "n_matched": 5
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "269",
+      "n_matched": 5
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "309",
+      "n_matched": 5
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "1",
+      "n_matched": 5
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "325",
+      "n_matched": 5
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "140",
+      "n_matched": 4
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "312",
+      "n_matched": 4
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "38",
+      "n_matched": 4
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "11.29",
+      "n_matched": 4
+     },
+     {
+      "author": "Gesta Romanorum",
+      "work": "Gesta Romanorum Oesterley",
+      "locus": "172.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "4.22",
+      "n_matched": 4
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "5.13",
+      "n_matched": 4
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "vergil.aeneid.part.12_12.1",
+   "work": "vergil.aeneid.part.12",
+   "ref": "verg. aen. 12.1",
+   "text": "Turnus ut infractos adverso Marte Latinos",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8818,
+      "lift": 0.0648,
+      "top": 0.9466
+     },
+     "results": [
+      {
+       "work": "maffeo_veggio.supplementum",
+       "ref_start": "vegg. supp. 1.151",
+       "ref_end": "vegg. supp. 1.180",
+       "score": 0.9466,
+       "strong": false
+      },
+      {
+       "work": "macrobius.saturnalia.part.5",
+       "ref_start": "macro. sat. 5.10.8",
+       "ref_end": "macro. sat. 5.10.11",
+       "score": 0.946,
+       "strong": false
+      },
+      {
+       "work": "eobanus.iliad.part.20",
+       "ref_start": "eoban. il. 20.196",
+       "ref_end": "eoban. il. 20.225",
+       "score": 0.9424,
+       "strong": false
+      },
+      {
+       "work": "maffeo_veggio.supplementum",
+       "ref_start": "vegg. supp. 1.289",
+       "ref_end": "vegg. supp. 1.300",
+       "score": 0.9424,
+       "strong": false
+      },
+      {
+       "work": "carmina_burana.carmina_burana",
+       "ref_start": "carmina_burana. cb. 102.23.2",
+       "ref_end": "carmina_burana. cb. 103.1.3",
+       "score": 0.9422,
+       "strong": false
+      },
+      {
+       "work": "macrobius.saturnalia.part.5",
+       "ref_start": "macro. sat. 5.10.4",
+       "ref_end": "macro. sat. 5.10.5",
+       "score": 0.9413,
+       "strong": false
+      },
+      {
+       "work": "quintus_smyrnaeus.fall_of_troy.part.3",
+       "ref_start": "quint. smyrn. 3.139",
+       "ref_end": "quint. smyrn. 3.150",
+       "score": 0.9412,
+       "strong": false
+      },
+      {
+       "work": "eobanus.iliad.part.20",
+       "ref_start": "eoban. il. 20.373",
+       "ref_end": "eoban. il. 20.384",
+       "score": 0.9407,
+       "strong": false
+      },
+      {
+       "work": "maffeo_veggio.aeneid",
+       "ref_start": "vegg. aen. 13.289",
+       "ref_end": "vegg. aen. 13.318",
+       "score": 0.9398,
+       "strong": false
+      },
+      {
+       "work": "eobanus.iliad.part.5",
+       "ref_start": "eoban. il. 5.757",
+       "ref_end": "eoban. il. 5.768",
+       "score": 0.9394,
+       "strong": false
+      },
+      {
+       "work": "petrarch.africa",
+       "ref_start": "petr. afr. 7.1107",
+       "ref_end": "petr. afr. 7.1118",
+       "score": 0.939,
+       "strong": false
+      },
+      {
+       "work": "maffeo_veggio.aeneid",
+       "ref_start": "vegg. aen. 13.157",
+       "ref_end": "vegg. aen. 13.168",
+       "score": 0.9389,
+       "strong": false
+      },
+      {
+       "work": "valerius_flaccus.argonautica.part.7",
+       "ref_start": "valerius flaccus 7.642",
+       "ref_end": "valerius flaccus 7.653",
+       "score": 0.9389,
+       "strong": false
+      },
+      {
+       "work": "corippus.johannis.part.5",
+       "ref_start": "coripp. johann. 5.229",
+       "ref_end": "coripp. johann. 5.240",
+       "score": 0.9387,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 34,
+     "results": [
+      {
+       "author": "Vergil",
+       "work": "Aeneid, Book 12",
+       "locus": "12.1",
+       "n_matched": 5
+      },
+      {
+       "author": "Vergil",
+       "work": "Aeneid",
+       "locus": "12.446",
+       "n_matched": 2
+      },
+      {
+       "author": "Vergil",
+       "work": "Aeneid",
+       "locus": "8.17",
+       "n_matched": 2
+      },
+      {
+       "author": "Vergil",
+       "work": "Aeneid",
+       "locus": "9.717",
+       "n_matched": 2
+      },
+      {
+       "author": "Vergil",
+       "work": "Aeneid",
+       "locus": "10.237",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "1.32.13",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "6.15.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "6.32.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "7.28.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "8.6.15",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "8.12.12",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "1.51.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "1.52.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Livy",
+       "work": "Ab Urbe Condita",
+       "locus": "45.8.7",
+       "n_matched": 2
+      },
+      {
+       "author": "Lucan",
+       "work": "Bellum Civile (Pharsalia)",
+       "locus": "1.308",
+       "n_matched": 2
+      },
+      {
+       "author": "Lucan",
+       "work": "Bellum Civile (Pharsalia)",
+       "locus": "7.220",
+       "n_matched": 2
+      },
+      {
+       "author": "Statius",
+       "work": "Thebaid",
+       "locus": "11.287",
+       "n_matched": 2
+      },
+      {
+       "author": "Frontinus",
+       "work": "Strategemata",
+       "locus": "2.4.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Frontinus",
+       "work": "Strategemata",
+       "locus": "2.4.10",
+       "n_matched": 2
+      },
+      {
+       "author": "Gellius",
+       "work": "Attic Nights",
+       "locus": "9.13.20",
+       "n_matched": 2
+      },
+      {
+       "author": "Justin",
+       "work": "Epitome",
+       "locus": "43.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Tertullian",
+       "work": "De Anima",
+       "locus": "17",
+       "n_matched": 2
+      },
+      {
+       "author": "Minucius Felix",
+       "work": "Octavius",
+       "locus": "25.9",
+       "n_matched": 2
+      },
+      {
+       "author": "Hegesippus Pseudo",
+       "work": "De Excidio Hierosolymitano",
+       "locus": "1.36.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Pseudo Aurelius Victor",
+       "work": "Origo Gentis Romanae",
+       "locus": "13.5",
+       "n_matched": 3
+      },
+      {
+       "author": "Priscillian",
+       "work": "Tractatus Undecim",
+       "locus": "1",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Explanatio Psalmorum XII",
+       "locus": "36.56.1",
+       "n_matched": 2
+      },
+      {
+       "author": "Dracontius",
+       "work": "Satisfactio",
+       "locus": "207",
+       "n_matched": 2
+      },
+      {
+       "author": "Lactantius Placidus",
+       "work": "In Statii Thebaida Commentum",
+       "locus": "921",
+       "n_matched": 2
+      },
+      {
+       "author": "Lactantius Placidus",
+       "work": "In Statii Thebaida Commentum",
+       "locus": "2016",
+       "n_matched": 2
+      },
+      {
+       "author": "Petrarch",
+       "work": "Africa",
+       "locus": "4.311",
+       "n_matched": 2
+      },
+      {
+       "author": "Petrarch",
+       "work": "Africa",
+       "locus": "6.304",
+       "n_matched": 2
+      },
+      {
+       "author": "Eobanus",
+       "work": "Iliad",
+       "locus": "21.475",
+       "n_matched": 2
+      },
+      {
+       "author": "Isidore",
+       "work": "Etymologiae",
+       "locus": "17.9.29",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 30,
+    "results": [
+     {
+      "author": "Vergil",
+      "work": "Aeneid",
+      "locus": "8.17",
+      "n_matched": 2
+     },
+     {
+      "author": "Livy",
+      "work": "Ab Urbe Condita",
+      "locus": "1.52.1",
+      "n_matched": 2
+     },
+     {
+      "author": "Livy",
+      "work": "Ab Urbe Condita, Books 1-10",
+      "locus": "1.51.8",
+      "n_matched": 2
+     },
+     {
+      "author": "Justin",
+      "work": "Epitome",
+      "locus": "43.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Pseudo Aurelius Victor",
+      "work": "Origo Gentis Romanae",
+      "locus": "13.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Priscillian",
+      "work": "Tractatus Undecim",
+      "locus": "1",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "5.784",
+      "n_matched": 5
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "9.497",
+      "n_matched": 5
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "7.332",
+      "n_matched": 5
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "12.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "4.620",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "3.711",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "11.312",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "11.342",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "12.27",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "12.212",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "11.318",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "11.445",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "11.357",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "11.302",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "9.367",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "11.356",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "12.31",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "1.267",
+      "n_matched": 2
+     },
+     {
+      "author": "Maffeo Veggio",
+      "work": "Aeneid",
+      "locus": "13.303",
+      "n_matched": 3
+     },
+     {
+      "author": "Maffeo Veggio",
+      "work": "Supplementum",
+      "locus": "1.300",
+      "n_matched": 3
+     },
+     {
+      "author": "Maffeo Veggio",
+      "work": "Aeneid",
+      "locus": "13.1",
+      "n_matched": 2
+     },
+     {
+      "author": "Maffeo Veggio",
+      "work": "Supplementum",
+      "locus": "1.1",
+      "n_matched": 2
+     },
+     {
+      "author": "Maffeo Veggio",
+      "work": "Aeneid",
+      "locus": "1",
+      "n_matched": 2
+     },
+     {
+      "author": "Maffeo Veggio",
+      "work": "Aeneid",
+      "locus": "5",
+      "n_matched": 2
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "vergil.aeneid.part.1_1.1",
+   "work": "vergil.aeneid.part.1",
+   "ref": "verg. aen. 1.1",
+   "text": "Arma virumque cano, Troiae qui primus ab oris",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8863,
+      "lift": 0.0625,
+      "top": 0.9488
+     },
+     "results": [
+      {
+       "work": "paulinus_of_nola.carmina",
+       "ref_start": "paulinus_of_nola. carmina. 21.11",
+       "ref_end": "paulinus_of_nola. carmina. 21.22",
+       "score": 0.9436,
+       "strong": false
+      },
+      {
+       "work": "lucan.bellum_civile.part.8",
+       "ref_start": "luc. 8.133",
+       "ref_end": "luc. 8.144",
+       "score": 0.9427,
+       "strong": false
+      },
+      {
+       "work": "euripides.helen",
+       "ref_start": "eur. hel. 49",
+       "ref_end": "eur. hel. 60",
+       "score": 0.9422,
+       "strong": false
+      },
+      {
+       "work": "ovid.tristia.part.4",
+       "ref_start": "ov. tr. 4.2.60",
+       "ref_end": "ov. tr. 4.3.15",
+       "score": 0.9409,
+       "strong": false
+      },
+      {
+       "work": "rutilius.de_reditu",
+       "ref_start": "rutil. de red. 1.16",
+       "ref_end": "rutil. de red. 1.45",
+       "score": 0.9405,
+       "strong": false
+      },
+      {
+       "work": "homer.odyssey.part.1",
+       "ref_start": "hom.od 1.1",
+       "ref_end": "hom.od 1.12",
+       "score": 0.9395,
+       "strong": false
+      },
+      {
+       "work": "ennius.annales",
+       "ref_start": "ennius ann. sedinc.481",
+       "ref_end": "ennius ann. sedinc.510",
+       "score": 0.9394,
+       "strong": false
+      },
+      {
+       "work": "spenser.faerie_queene.part.3",
+       "ref_start": "Spenser F.Q. 3.9.359",
+       "ref_end": "Spenser F.Q. 3.9.370",
+       "score": 0.939,
+       "strong": false
+      },
+      {
+       "work": "homer.odyssey.part.13",
+       "ref_start": "hom.od 13.313",
+       "ref_end": "hom.od 13.324",
+       "score": 0.9389,
+       "strong": false
+      },
+      {
+       "work": "ovid.tristia.part.1",
+       "ref_start": "ov. tr. 1.5.65",
+       "ref_end": "ov. tr. 1.5.76",
+       "score": 0.9389,
+       "strong": false
+      },
+      {
+       "work": "ovid.heroides.part.2.16-21",
+       "ref_start": "ov. her. 18.51",
+       "ref_end": "ov. her. 18.62",
+       "score": 0.9388,
+       "strong": false
+      },
+      {
+       "work": "nonnus_of_panopolis.dionysiaca.part.5.books_41-48",
+       "ref_start": "nonn. d. 47.408",
+       "ref_end": "nonn. d. 47.419",
+       "score": 0.9387,
+       "strong": false
+      },
+      {
+       "work": "euripides.medea",
+       "ref_start": "eur. medea. 415",
+       "ref_end": "eur. medea. 449",
+       "score": 0.9386,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 3,
+     "results": [
+      {
+       "author": "Augustine",
+       "work": "City of God",
+       "locus": "3.7.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "City of God",
+       "locus": "3.14.2",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Liber de Divinis Scripturis sive Speculu",
+       "locus": "88.4",
+       "n_matched": 3
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 34,
+    "results": [
+     {
+      "author": "Vergil",
+      "work": "Aeneid",
+      "locus": "1.119",
+      "n_matched": 3
+     },
+     {
+      "author": "Vergil",
+      "work": "Aeneid",
+      "locus": "9.777",
+      "n_matched": 3
+     },
+     {
+      "author": "Vergil",
+      "work": "Aeneid",
+      "locus": "11.696",
+      "n_matched": 3
+     },
+     {
+      "author": "Seneca",
+      "work": "Ad Lucilium Epistulae Morales",
+      "locus": "113.25",
+      "n_matched": 3
+     },
+     {
+      "author": "Statius",
+      "work": "Thebaid",
+      "locus": "2.566",
+      "n_matched": 3
+     },
+     {
+      "author": "Hyginus",
+      "work": "Fabulae",
+      "locus": "68.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Quintilian",
+      "work": "Institutio Oratoria",
+      "locus": "11.3.36",
+      "n_matched": 5
+     },
+     {
+      "author": "Silius Italicus",
+      "work": "Punica",
+      "locus": "5.325",
+      "n_matched": 3
+     },
+     {
+      "author": "Terentianus Maurus",
+      "work": "De litteris, de syllabis, de metris",
+      "locus": "708",
+      "n_matched": 5
+     },
+     {
+      "author": "Terentianus Maurus",
+      "work": "De litteris, de syllabis, de metris",
+      "locus": "756",
+      "n_matched": 3
+     },
+     {
+      "author": "Aelius Donatus",
+      "work": "Ars Maior",
+      "locus": "15.17",
+      "n_matched": 3
+     },
+     {
+      "author": "Aelius Donatus",
+      "work": "Vita Vergilii",
+      "locus": "42.5",
+      "n_matched": 3
+     },
+     {
+      "author": "Dictys Cretensis",
+      "work": "Ephemeris Belli Troiani",
+      "locus": "5.11",
+      "n_matched": 3
+     },
+     {
+      "author": "Proba Active 4th Century",
+      "work": "Cento",
+      "locus": "1",
+      "n_matched": 4
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "4.7.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "5.16.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Martianus Capella",
+      "work": "De Nuptiis Philologiae et Mercurii",
+      "locus": "3.276",
+      "n_matched": 4
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "1.1",
+      "n_matched": 5
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "1.pr",
+      "n_matched": 4
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "1.248",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "1.119",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "2.16",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "3.7.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "3.14.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "6",
+      "n_matched": 4
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "1",
+      "n_matched": 4
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "2",
+      "n_matched": 4
+     },
+     {
+      "author": "Fulgentius",
+      "work": "Expositio Virgilianae Continentiae",
+      "locus": "1.16.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Eugippius",
+      "work": "Excerpta ex Operibus Augustini",
+      "locus": "56",
+      "n_matched": 3
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "13.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Geoffrey of Vinsauf",
+      "work": "Documentum",
+      "locus": "3.10.2",
+      "n_matched": 5
+     },
+     {
+      "author": "Salutati",
+      "work": "De Laboribus Herculis",
+      "locus": "1.6.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Salutati",
+      "work": "De Laboribus Herculis",
+      "locus": "1.6.4",
+      "n_matched": 3
+     },
+     {
+      "author": "Salutati",
+      "work": "De Laboribus Herculis",
+      "locus": "1.2.3",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "vergil.aeneid.part.2_2.1",
+   "work": "vergil.aeneid.part.2",
+   "ref": "verg. aen. 2.1",
+   "text": "Conticuere omnes, intentique ora tenebant.",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8901,
+      "lift": 0.0544,
+      "top": 0.9445
+     },
+     "results": [
+      {
+       "work": "homer.odyssey.part.11",
+       "ref_start": "hom.od 11.361",
+       "ref_end": "hom.od 11.390",
+       "score": 0.9445,
+       "strong": false
+      },
+      {
+       "work": "seneca.troades",
+       "ref_start": "sen. tro. 890-4",
+       "ref_end": "sen. tro. 900-4",
+       "score": 0.9437,
+       "strong": false
+      },
+      {
+       "work": "eobanus.iliad.part.7",
+       "ref_start": "eoban. il. 7.403",
+       "ref_end": "eoban. il. 7.414",
+       "score": 0.9427,
+       "strong": false
+      },
+      {
+       "work": "homer.odyssey.part.24",
+       "ref_start": "hom.od 24.37",
+       "ref_end": "hom.od 24.48",
+       "score": 0.9427,
+       "strong": false
+      },
+      {
+       "work": "libanius.declamations.part.1",
+       "ref_start": "libanius. decl. 6.19",
+       "ref_end": "libanius. decl. 6.20",
+       "score": 0.9426,
+       "strong": false
+      },
+      {
+       "work": "euripides.trojan_women",
+       "ref_start": "eur. tro. 868",
+       "ref_end": "eur. tro. 879",
+       "score": 0.9426,
+       "strong": false
+      },
+      {
+       "work": "eobanus.iliad.part.6",
+       "ref_start": "eoban. il. 6.589",
+       "ref_end": "eoban. il. 6.600",
+       "score": 0.9415,
+       "strong": false
+      },
+      {
+       "work": "quintus_smyrnaeus.fall_of_troy.part.3",
+       "ref_start": "quint. smyrn. 3.421",
+       "ref_end": "quint. smyrn. 3.450",
+       "score": 0.9412,
+       "strong": false
+      },
+      {
+       "work": "dracontius.orestes",
+       "ref_start": "drac. or. 379",
+       "ref_end": "drac. or. 390",
+       "score": 0.9409,
+       "strong": false
+      },
+      {
+       "work": "sophocles.ajax",
+       "ref_start": "soph. aj. 426",
+       "ref_end": "soph. aj. 437",
+       "score": 0.9407,
+       "strong": false
+      },
+      {
+       "work": "eobanus.iliad.part.6",
+       "ref_start": "eoban. il. 6.271",
+       "ref_end": "eoban. il. 6.282",
+       "score": 0.9403,
+       "strong": false
+      },
+      {
+       "work": "euripides.hecuba",
+       "ref_start": "eur. hec. 1144",
+       "ref_end": "eur. hec. 1155",
+       "score": 0.9402,
+       "strong": false
+      },
+      {
+       "work": "ferdowsi.shahnameh",
+       "ref_start": "ferdowsi.shahnameh.180.58.2",
+       "ref_end": "ferdowsi.shahnameh.180.73.1",
+       "score": 0.9402,
+       "strong": false
+      },
+      {
+       "work": "sophocles.ajax",
+       "ref_start": "soph. aj. 861",
+       "ref_end": "soph. aj. 872",
+       "score": 0.9402,
+       "strong": false
+      },
+      {
+       "work": "eobanus.iliad.part.16",
+       "ref_start": "eoban. il. 16.706",
+       "ref_end": "eoban. il. 16.735",
+       "score": 0.9402,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 7,
+     "results": [
+      {
+       "author": "Vergil",
+       "work": "Aeneid, Book 2",
+       "locus": "2.1",
+       "n_matched": 4
+      },
+      {
+       "author": "Celsus",
+       "work": "De Medicina",
+       "locus": "8.10",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "Adnotationes in Iob",
+       "locus": "39",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "City of God",
+       "locus": "18.32.2",
+       "n_matched": 3
+      },
+      {
+       "author": "Macrobius",
+       "work": "Saturnalia",
+       "locus": "5.5.1",
+       "n_matched": 4
+      },
+      {
+       "author": "Corippus",
+       "work": "Johannis",
+       "locus": "4.400",
+       "n_matched": 2
+      },
+      {
+       "author": "Bede",
+       "work": "Historiam Ecclesiasticam Gentis Anglorum",
+       "locus": "3.11",
+       "n_matched": 4
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 15,
+    "results": [
+     {
+      "author": "Celsus",
+      "work": "De Medicina",
+      "locus": "8.10",
+      "n_matched": 3
+     },
+     {
+      "author": "Martianus Capella",
+      "work": "De Nuptiis Philologiae et Mercurii",
+      "locus": "1.90",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "1.256",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "2.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "City of God",
+      "locus": "18.32.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Augustine",
+      "work": "Adnotationes in Iob",
+      "locus": "39",
+      "n_matched": 3
+     },
+     {
+      "author": "Macrobius",
+      "work": "Saturnalia",
+      "locus": "5.5.1",
+      "n_matched": 4
+     },
+     {
+      "author": "Corippus",
+      "work": "Johannis",
+      "locus": "4.400",
+      "n_matched": 2
+     },
+     {
+      "author": "Dante",
+      "work": "Divina Comedia",
+      "locus": "11.108",
+      "n_matched": 3
+     },
+     {
+      "author": "Dante",
+      "work": "Divina Comedia",
+      "locus": "25.33",
+      "n_matched": 3
+     },
+     {
+      "author": "Dante",
+      "work": "Divina Comedia",
+      "locus": "92.36",
+      "n_matched": 3
+     },
+     {
+      "author": "Dante",
+      "work": "Divina Comedia",
+      "locus": "59.54",
+      "n_matched": 3
+     },
+     {
+      "author": "Eobanus",
+      "work": "Iliad",
+      "locus": "2.388",
+      "n_matched": 3
+     },
+     {
+      "author": "Gregory of Tours",
+      "work": "Historiarum Libri X",
+      "locus": "5.18.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "3.11",
+      "n_matched": 4
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "vergil.aeneid.part.4_4.1",
+   "work": "vergil.aeneid.part.4",
+   "ref": "verg. aen. 4.1",
+   "text": "At regina gravi iamdudum saucia cura",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8803,
+      "lift": 0.0732,
+      "top": 0.9535
+     },
+     "results": [
+      {
+       "work": "carmina_burana.carmina_burana",
+       "ref_start": "carmina_burana. cb. 98.2.5",
+       "ref_end": "carmina_burana. cb. 98.5.8",
+       "score": 0.9535,
+       "strong": false
+      },
+      {
+       "work": "seneca.phaedra",
+       "ref_start": "sen. phaed. 345-9",
+       "ref_end": "sen. phaed. 375-9",
+       "score": 0.9491,
+       "strong": false
+      },
+      {
+       "work": "seneca.phaedra",
+       "ref_start": "sen. phaed. 160-4",
+       "ref_end": "sen. phaed. 185-9",
+       "score": 0.945,
+       "strong": false
+      },
+      {
+       "work": "attar.diwan",
+       "ref_start": "attar.diwan.55969",
+       "ref_end": "attar.diwan.55980",
+       "score": 0.9427,
+       "strong": false
+      },
+      {
+       "work": "apollonius_rhodius.argonautica.part.4",
+       "ref_start": "A.R. 4.1053",
+       "ref_end": "A.R. 4.1082",
+       "score": 0.9426,
+       "strong": false
+      },
+      {
+       "work": "apollonius_rhodius.argonautica.part.3",
+       "ref_start": "A.R. 3.436",
+       "ref_end": "A.R. 3.465",
+       "score": 0.9421,
+       "strong": false
+      },
+      {
+       "work": "suroor.fasana_e_ajaib",
+       "ref_start": "suroor.fasana_e_ajaib.9.195",
+       "ref_end": "suroor.fasana_e_ajaib.9.206",
+       "score": 0.942,
+       "strong": false
+      },
+      {
+       "work": "catullus.carmina.part.66",
+       "ref_start": "catu. carm. 66.19",
+       "ref_end": "catu. carm. 66.30",
+       "score": 0.9407,
+       "strong": false
+      },
+      {
+       "work": "attar.diwan",
+       "ref_start": "attar.diwan.62623",
+       "ref_end": "attar.diwan.62634",
+       "score": 0.9404,
+       "strong": false
+      },
+      {
+       "work": "ferdowsi.shahnameh",
+       "ref_start": "ferdowsi.shahnameh.66.62.1",
+       "ref_end": "ferdowsi.shahnameh.67.5.2",
+       "score": 0.9403,
+       "strong": false
+      },
+      {
+       "work": "attar.diwan",
+       "ref_start": "attar.diwan.61771",
+       "ref_end": "attar.diwan.61800",
+       "score": 0.9401,
+       "strong": false
+      },
+      {
+       "work": "statius.thebaid.part.11",
+       "ref_start": "stat. theb. 11.631",
+       "ref_end": "stat. theb. 11.642",
+       "score": 0.9398,
+       "strong": false
+      },
+      {
+       "work": "euripides.hippolytus",
+       "ref_start": "eur. hipp. 244",
+       "ref_end": "eur. hipp. 273",
+       "score": 0.9393,
+       "strong": false
+      },
+      {
+       "work": "jami.diwan",
+       "ref_start": "jami.diwan.5791",
+       "ref_end": "jami.diwan.5802",
+       "score": 0.9391,
+       "strong": false
+      },
+      {
+       "work": "apollonius_rhodius.argonautica.part.3",
+       "ref_start": "A.R. 3.685",
+       "ref_end": "A.R. 3.696",
+       "score": 0.939,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 8,
+     "results": [
+      {
+       "author": "Celsus",
+       "work": "De Medicina",
+       "locus": "1.3",
+       "n_matched": 3
+      },
+      {
+       "author": "Apuleius",
+       "work": "Metamorphoses",
+       "locus": "11.21",
+       "n_matched": 3
+      },
+      {
+       "author": "Ambrose",
+       "work": "Expositio Evangelii Secundum Lucan",
+       "locus": "1.44",
+       "n_matched": 3
+      },
+      {
+       "author": "Augustine",
+       "work": "De Natura et Gratia",
+       "locus": "50",
+       "n_matched": 2
+      },
+      {
+       "author": "Augustine",
+       "work": "Epistulae",
+       "locus": "26.6",
+       "n_matched": 3
+      },
+      {
+       "author": "Corippus",
+       "work": "Johannis, Book 4",
+       "locus": "4.177",
+       "n_matched": 2
+      },
+      {
+       "author": "Bede",
+       "work": "Historiam Ecclesiasticam Gentis Anglorum",
+       "locus": "2.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Bede",
+       "work": "Historiam Ecclesiasticam Gentis Anglorum",
+       "locus": "4.20",
+       "n_matched": 3
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 33,
+    "results": [
+     {
+      "author": "Sallust",
+      "work": "Histories",
+      "locus": "2",
+      "n_matched": 3
+     },
+     {
+      "author": "Livy",
+      "work": "Ab Urbe Condita",
+      "locus": "3.17.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Valerius Maximus",
+      "work": "Facta et Dicta Memorabilia",
+      "locus": "4.1.15",
+      "n_matched": 3
+     },
+     {
+      "author": "Celsus",
+      "work": "De Medicina",
+      "locus": "1.3",
+      "n_matched": 3
+     },
+     {
+      "author": "Paul the Apostle Saint",
+      "work": "Epigramma",
+      "locus": "1",
+      "n_matched": 3
+     },
+     {
+      "author": "Seneca",
+      "work": "Ad Lucilium Epistulae Morales",
+      "locus": "80.6",
+      "n_matched": 3
+     },
+     {
+      "author": "Valerius Flaccus",
+      "work": "Argonautica",
+      "locus": "7.292",
+      "n_matched": 2
+     },
+     {
+      "author": "Valerius Flaccus",
+      "work": "Argonautica",
+      "locus": "3.628",
+      "n_matched": 2
+     },
+     {
+      "author": "Statius",
+      "work": "Thebaid",
+      "locus": "9.788",
+      "n_matched": 2
+     },
+     {
+      "author": "Statius",
+      "work": "Thebaid",
+      "locus": "6.491",
+      "n_matched": 2
+     },
+     {
+      "author": "Apuleius",
+      "work": "Metamorphoses",
+      "locus": "11.21",
+      "n_matched": 3
+     },
+     {
+      "author": "Terentianus Maurus",
+      "work": "De litteris, de syllabis, de metris",
+      "locus": "652",
+      "n_matched": 5
+     },
+     {
+      "author": "Terentianus Maurus",
+      "work": "De litteris, de syllabis, de metris",
+      "locus": "545",
+      "n_matched": 3
+     },
+     {
+      "author": "Hegesippus Pseudo",
+      "work": "De Excidio Hierosolymitano",
+      "locus": "1.44.8",
+      "n_matched": 3
+     },
+     {
+      "author": "Ausonius",
+      "work": "Commemoratio Professorum Burdigalensium",
+      "locus": "5",
+      "n_matched": 3
+     },
+     {
+      "author": "Ambrose",
+      "work": "Expositio Evangelii Secundum Lucan",
+      "locus": "1.44",
+      "n_matched": 3
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "4.1",
+      "n_matched": 6
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "8.269",
+      "n_matched": 2
+     },
+     {
+      "author": "Augustine",
+      "work": "Epistulae",
+      "locus": "26.6",
+      "n_matched": 3
+     },
+     {
+      "author": "Orientius Saint",
+      "work": "Commonitorium",
+      "locus": "1",
+      "n_matched": 3
+     },
+     {
+      "author": "Victor Claudius Marius",
+      "work": "Commentariorum in Genesim Libri Tres",
+      "locus": "2",
+      "n_matched": 3
+     },
+     {
+      "author": "Victor Claudius Marius",
+      "work": "Commentariorum in Genesim Libri Tres",
+      "locus": "1",
+      "n_matched": 3
+     },
+     {
+      "author": "Victor Claudius Marius",
+      "work": "Alethia",
+      "locus": "2",
+      "n_matched": 3
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "5",
+      "n_matched": 4
+     },
+     {
+      "author": "Paulinus Petricordiae",
+      "work": "De Vita Sancti Martini",
+      "locus": "4",
+      "n_matched": 4
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "19.27",
+      "n_matched": 4
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "10.21",
+      "n_matched": 3
+     },
+     {
+      "author": "Saxo Grammaticus",
+      "work": "Gesta Danorum",
+      "locus": "8.10.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Saxo Grammaticus",
+      "work": "Gesta Danorum",
+      "locus": "10.12.2",
+      "n_matched": 3
+     },
+     {
+      "author": "Gesta Romanorum",
+      "work": "Gesta Romanorum Oesterley",
+      "locus": "166.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Gregory of Tours",
+      "work": "Historiarum Libri X",
+      "locus": "6.35.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "4.20",
+      "n_matched": 3
+     },
+     {
+      "author": "Bede",
+      "work": "Historiam Ecclesiasticam Gentis Anglorum",
+      "locus": "2.1",
+      "n_matched": 3
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  },
+  {
+   "id": "vergil.aeneid.part.6_6.1",
+   "work": "vergil.aeneid.part.6",
+   "ref": "verg. aen. 6.1",
+   "text": "Sic fatur lacrimans, classique immittit habenas,",
+   "requests": {
+    "similar": "GET /api/passages/similar?work=<part>&ref_start=<ref>&ref_end=<ref>&limit=15&same_names=1&by_language=1",
+    "verbal": "POST /api/line-search {query: <unit text>, language: la, search_type: lemma, max_results: 50, exclude_text_id: <whole work>.tess, exclude_locus: <locus>, refs: [<ref>], rare_focus: true}",
+    "reuse": "GET /api/reuse/line?work=<part>&ref=<ref>&language=la"
+   },
+   "baseline_2026-12-28": {
+    "similar": {
+     "confidence": {
+      "baseline": 0.8774,
+      "lift": 0.0643,
+      "top": 0.9417
+     },
+     "results": [
+      {
+       "work": "silius_italicus.punica.part.13",
+       "ref_start": "sil. 13.496",
+       "ref_end": "sil. 13.525",
+       "score": 0.9417,
+       "strong": false
+      },
+      {
+       "work": "statius.thebaid.part.2",
+       "ref_start": "stat. theb. 2.373",
+       "ref_end": "stat. theb. 2.384",
+       "score": 0.9386,
+       "strong": false
+      },
+      {
+       "work": "statius.silvae.part.4",
+       "ref_start": "stat. silv. 4.3.97",
+       "ref_end": "stat. silv. 4.3.126",
+       "score": 0.9375,
+       "strong": false
+      },
+      {
+       "work": "quintus_smyrnaeus.fall_of_troy.part.12",
+       "ref_start": "quint. smyrn. 12.331",
+       "ref_end": "quint. smyrn. 12.360",
+       "score": 0.9346,
+       "strong": false
+      },
+      {
+       "work": "corippus.johannis.part.1",
+       "ref_start": "coripp. johann. 1.226",
+       "ref_end": "coripp. johann. 1.255",
+       "score": 0.9345,
+       "strong": false
+      },
+      {
+       "work": "polignac.antilucretius",
+       "ref_start": "pol. anti. 5.130",
+       "ref_end": "pol. anti. 5.159",
+       "score": 0.934,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.6",
+       "ref_start": "sil. 6.346",
+       "ref_end": "sil. 6.375",
+       "score": 0.9336,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.13",
+       "ref_start": "sil. 13.391",
+       "ref_end": "sil. 13.420",
+       "score": 0.9333,
+       "strong": false
+      },
+      {
+       "work": "tibullus.elegies.part.2",
+       "ref_start": "tib. 2.5.62",
+       "ref_end": "tib. 2.5.91",
+       "score": 0.9333,
+       "strong": false
+      },
+      {
+       "work": "silius_italicus.punica.part.12",
+       "ref_start": "sil. 12.445",
+       "ref_end": "sil. 12.456",
+       "score": 0.9329,
+       "strong": false
+      },
+      {
+       "work": "polybius.histories",
+       "ref_start": "plb. 1.61.7",
+       "ref_end": "plb. 1.63.1",
+       "score": 0.9328,
+       "strong": false
+      }
+     ]
+    },
+    "verbal": {
+     "count": 30,
+     "results": [
+      {
+       "author": "Lucretius",
+       "work": "De Rerum Natura",
+       "locus": "5.787",
+       "n_matched": 2
+      },
+      {
+       "author": "Caesar",
+       "work": "De Bello Civili",
+       "locus": "3.101.2",
+       "n_matched": 2
+      },
+      {
+       "author": "Pseudo-Vergil",
+       "work": "Culex",
+       "locus": "314",
+       "n_matched": 2
+      },
+      {
+       "author": "Vergil",
+       "work": "Aeneid, Book 6",
+       "locus": "6.1",
+       "n_matched": 5
+      },
+      {
+       "author": "Vergil",
+       "work": "Aeneid",
+       "locus": "8.559",
+       "n_matched": 2
+      },
+      {
+       "author": "Vergil",
+       "work": "Aeneid",
+       "locus": "5.662",
+       "n_matched": 2
+      },
+      {
+       "author": "Propertius",
+       "work": "Elegies",
+       "locus": "3.1.13",
+       "n_matched": 2
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "locus": "1.280",
+       "n_matched": 2
+      },
+      {
+       "author": "Valerius Flaccus",
+       "work": "Argonautica",
+       "locus": "1.687",
+       "n_matched": 2
+      },
+      {
+       "author": "Valerius Flaccus",
+       "work": "Argonautica",
+       "locus": "5.586",
+       "n_matched": 2
+      },
+      {
+       "author": "Valerius Flaccus",
+       "work": "Argonautica",
+       "locus": "8.139",
+       "n_matched": 2
+      },
+      {
+       "author": "Statius",
+       "work": "Thebaid",
+       "locus": "11.426",
+       "n_matched": 2
+      },
+      {
+       "author": "Statius",
+       "work": "Thebaid",
+       "locus": "6.478",
+       "n_matched": 2
+      },
+      {
+       "author": "Quintilian",
+       "work": "Institutio Oratoria",
+       "locus": "8.6.10",
+       "n_matched": 3
+      },
+      {
+       "author": "Silius Italicus",
+       "work": "Punica",
+       "locus": "11.399",
+       "n_matched": 2
+      },
+      {
+       "author": "Silius Italicus",
+       "work": "Punica",
+       "locus": "4.681",
+       "n_matched": 2
+      },
+      {
+       "author": "Fronto",
+       "work": "Epistulae",
+       "locus": "verimp2.2.22",
+       "n_matched": 2
+      },
+      {
+       "author": "Terentianus Maurus",
+       "work": "De litteris, de syllabis, de metris",
+       "locus": "653",
+       "n_matched": 3
+      },
+      {
+       "author": "Tertullian",
+       "work": "De Idololatria",
+       "locus": "14",
+       "n_matched": 2
+      },
+      {
+       "author": "Claudian",
+       "work": "In Eutropium",
+       "locus": "2.533",
+       "n_matched": 2
+      },
+      {
+       "author": "Servius Honoratus",
+       "work": "In Virgilii Aeneidos Libros Commentarius",
+       "locus": "6.1",
+       "n_matched": 3
+      },
+      {
+       "author": "Ennodius",
+       "work": "Epistulae",
+       "locus": "8.21",
+       "n_matched": 5
+      },
+      {
+       "author": "Johannes Hanville",
+       "work": "Architrenius",
+       "locus": "6.122",
+       "n_matched": 2
+      },
+      {
+       "author": "William of Tyre",
+       "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+       "locus": "19.22",
+       "n_matched": 2
+      },
+      {
+       "author": "William of Tyre",
+       "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+       "locus": "20.8",
+       "n_matched": 2
+      },
+      {
+       "author": "William of Tyre",
+       "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+       "locus": "3.8",
+       "n_matched": 2
+      },
+      {
+       "author": "Saxo Grammaticus",
+       "work": "Gesta Danorum",
+       "locus": "7.8.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Saxo Grammaticus",
+       "work": "Gesta Danorum",
+       "locus": "15.5.4",
+       "n_matched": 2
+      },
+      {
+       "author": "Dante",
+       "work": "Divina Comedia",
+       "locus": "45.41",
+       "n_matched": 2
+      },
+      {
+       "author": "Polignac",
+       "work": "Antilucretius",
+       "locus": "1.228",
+       "n_matched": 2
+      }
+     ]
+    }
+   },
+   "verbal_after_pr1424_2026-12-29": {
+    "count": 29,
+    "results": [
+     {
+      "author": "Lucretius",
+      "work": "De Rerum Natura",
+      "locus": "5.787",
+      "n_matched": 2
+     },
+     {
+      "author": "Caesar",
+      "work": "De Bello Civili",
+      "locus": "3.101.2",
+      "n_matched": 2
+     },
+     {
+      "author": "Pseudo-Vergil",
+      "work": "Culex",
+      "locus": "314",
+      "n_matched": 2
+     },
+     {
+      "author": "Vergil",
+      "work": "Aeneid",
+      "locus": "8.559",
+      "n_matched": 2
+     },
+     {
+      "author": "Vergil",
+      "work": "Georgics",
+      "locus": "2.364",
+      "n_matched": 2
+     },
+     {
+      "author": "Vergil",
+      "work": "Aeneid",
+      "locus": "5.662",
+      "n_matched": 2
+     },
+     {
+      "author": "Propertius",
+      "work": "Elegies",
+      "locus": "3.1.13",
+      "n_matched": 2
+     },
+     {
+      "author": "Ovid",
+      "work": "Metamorphoses",
+      "locus": "1.280",
+      "n_matched": 2
+     },
+     {
+      "author": "Valerius Flaccus",
+      "work": "Argonautica",
+      "locus": "1.687",
+      "n_matched": 2
+     },
+     {
+      "author": "Valerius Flaccus",
+      "work": "Argonautica",
+      "locus": "8.139",
+      "n_matched": 2
+     },
+     {
+      "author": "Valerius Flaccus",
+      "work": "Argonautica",
+      "locus": "5.586",
+      "n_matched": 2
+     },
+     {
+      "author": "Statius",
+      "work": "Thebaid",
+      "locus": "6.478",
+      "n_matched": 2
+     },
+     {
+      "author": "Statius",
+      "work": "Thebaid",
+      "locus": "11.426",
+      "n_matched": 2
+     },
+     {
+      "author": "Quintilian",
+      "work": "Institutio Oratoria",
+      "locus": "8.6.10",
+      "n_matched": 3
+     },
+     {
+      "author": "Silius Italicus",
+      "work": "Punica",
+      "locus": "11.399",
+      "n_matched": 2
+     },
+     {
+      "author": "Silius Italicus",
+      "work": "Punica",
+      "locus": "4.681",
+      "n_matched": 2
+     },
+     {
+      "author": "Fronto",
+      "work": "Epistulae",
+      "locus": "verimp2.2.22",
+      "n_matched": 2
+     },
+     {
+      "author": "Terentianus Maurus",
+      "work": "De litteris, de syllabis, de metris",
+      "locus": "653",
+      "n_matched": 3
+     },
+     {
+      "author": "Tertullian",
+      "work": "De Idololatria",
+      "locus": "14",
+      "n_matched": 2
+     },
+     {
+      "author": "Nonius Marcellus",
+      "work": "De Compendiosa Doctrina",
+      "locus": "4.10.161",
+      "n_matched": 2
+     },
+     {
+      "author": "Claudian",
+      "work": "In Eutropium",
+      "locus": "2.533",
+      "n_matched": 2
+     },
+     {
+      "author": "Servius Honoratus",
+      "work": "In Virgilii Aeneidos Libros Commentarius",
+      "locus": "6.1",
+      "n_matched": 3
+     },
+     {
+      "author": "Ennodius",
+      "work": "Epistulae",
+      "locus": "8.21",
+      "n_matched": 5
+     },
+     {
+      "author": "Johannes Hanville",
+      "work": "Architrenius",
+      "locus": "6.122",
+      "n_matched": 2
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "19.22",
+      "n_matched": 2
+     },
+     {
+      "author": "William of Tyre",
+      "work": "Historia Rerum in Partibus Transmarinis Gestarum",
+      "locus": "20.8",
+      "n_matched": 2
+     },
+     {
+      "author": "Saxo Grammaticus",
+      "work": "Gesta Danorum",
+      "locus": "15.5.4",
+      "n_matched": 2
+     },
+     {
+      "author": "Dante",
+      "work": "Divina Comedia",
+      "locus": "45.41",
+      "n_matched": 2
+     },
+     {
+      "author": "Polignac",
+      "work": "Antilucretius",
+      "locus": "1.228",
+      "n_matched": 2
+     }
+    ]
+   },
+   "expected": [],
+   "grades": {}
+  }
+ ]
+}
