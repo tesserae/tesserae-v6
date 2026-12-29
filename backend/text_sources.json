@@ -21960,11 +21960,11 @@
   {
     "author": "Cassius Dio",
     "work": "Roman History",
-    "e_source": "Perseus Digital Library / Open Greek and Latin (canonical-greekLit, TLG 0385.001)",
-    "e_source_url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0385/tlg001",
-    "print_source": "Dio's Roman History, vols. 3-6 (books 36-55). Cary, Earnest, ed., on the basis of H. B. Foster. London: William Heinemann; New York: Macmillan, 1914-1917. Loeb Classical Library. (Licence: CC BY-SA 4.0; translation by Earnest Cary, Loeb, 1914-1927, from LacusCurtius.)",
-    "added_by": "V6 Import (historians, 2026-10-09)",
-    "license": "CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition)"
+    "e_source": "Books 36 to 55: Perseus Digital Library / Open Greek and Latin (canonical-greekLit, TLG 0385.001). Books 56 to 80: CLLG Freed Corpus (Inria), from the TLG CD-ROM E, converted by Diogenes and reworked by the CLLG, file tlg0385/tlg001/tlg0385.tlg001.cllg-grc1.xml",
+    "e_source_url": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0385/tlg001 ; https://gitlab.inria.fr/almanach/cllg/freed-corpus",
+    "print_source": "Books 36 to 55: Dio's Roman History, vols. 3-6. Cary, Earnest, ed., on the basis of H. B. Foster. London: William Heinemann; New York: Macmillan, 1914-1917. Loeb Classical Library. Books 56 to 80: Cassii Dionis Cocceiani historiarum Romanarum quae supersunt, ed. U. P. Boissevain, 3 vols., Berlin: Weidmann, 1895-1901 (books 61 to 80 as Boissevain arranges the epitome of Xiphilinus, the Excerpta Constantiniana and the other excerptors under Dio's book numbers). Translation by Earnest Cary, Loeb, 1914-1927, from LacusCurtius.",
+    "added_by": "V6 Import (historians, 2026-10-09; books 56 to 80 added 2026-12-29)",
+    "license": "Books 36 to 55: CC BY-SA 4.0 (stated in the TEI header of the Perseus / Open Greek and Latin edition). Books 56 to 80: public domain (CC0 1.0) for the text, the citation structure and metadata under Creative Commons Attribution 4.0, released under French law, which does not protect the text of a critical edition (Paris Court of Appeal, 9 June 2017, Garnier v. Droz), as stated in the TEI header of the CLLG Freed Corpus"
   },
   {
     "author": "King James Bible",
