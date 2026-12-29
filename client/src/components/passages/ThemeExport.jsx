@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CiteButton } from '../common';
 import { LANGUAGE_NAMES as LANG_NAMES } from '../../utils/languageNames';
 import { getJson } from '../../utils/api';
+import DownloadResults from './DownloadResults';
 
 /**
  * Taking a Theme Search away with you.
@@ -29,7 +30,7 @@ import { getJson } from '../../utils/api';
  * CSV is the manipulable form, with a BOM so Excel does not turn every Greek
  * and Persian passage into mojibake.
  */
-export default function ThemeExport({ query, language, count, corpusVersion, ranking }) {
+export default function ThemeExport({ query, language, count, corpusVersion, ranking, download = null }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [copied, setCopied] = useState(false);
@@ -70,7 +71,11 @@ export default function ThemeExport({ query, language, count, corpusVersion, ran
       <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
         Export
       </span>
-      {/* PDF FIRST, because it is what people mean by "download". The printable
+      {/* The results file first (2026-12-29): the list as shown, with the facts
+          that cite and rerun the search above it. The three controls after it
+          carry the passage text and rerun the search on the server. */}
+      {download && <DownloadResults build={download.build} filename={download.filename} />}
+      {/* PDF FIRST among the three with text, because it is what people mean by "download". The printable
           page renders the scripts better -- a browser shapes Arabic and lays
           out right-to-left text more faithfully than any PDF library -- but it
           is not a file you can send to a colleague, which a downloadable file is for. */}
@@ -94,7 +99,7 @@ export default function ThemeExport({ query, language, count, corpusVersion, ran
         className="text-xs font-semibold text-gray-700 border border-gray-300 bg-white
                    rounded px-3 py-1.5 hover:bg-gray-50"
       >
-        Download CSV
+        Download CSV with passage text
       </a>
       {/* A link that reproduces this search. The page already reads query and
           languages from the address, so the contract existed and nothing

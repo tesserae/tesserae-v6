@@ -1345,6 +1345,10 @@ def compare_works_route():
                 'tab': 'similar'})
     if with_phrases and not out.get('error') and out.get('pairs'):
         _attach_phrase_parallels(out, work_a, work_b)
+    # The corpus version, as the other two scopes report it, so the page's
+    # results file can record which index the pairs came from (2026-12-29).
+    if not out.get('error'):
+        out['corpus_version'] = passage_index.index_version()
     _log_passage_search('Compare Works', 'all', work_a, work_b, None, 'works',
                         len(out.get('pairs') or []))
     # Like every route in this blueprint: 200 with an `error` field, so a page

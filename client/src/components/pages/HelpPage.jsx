@@ -1327,7 +1327,13 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 <strong>Whole corpus</strong>. The choice is in the address
                 (<code>?scope=one</code>, <code>two</code> or <code>corpus</code>), so a link
                 reopens the right form, and the words in the search box carry over between One text
-                and Whole corpus. The sections below take the scopes in turn.
+                and Whole corpus. The sections below take the scopes in turn. Each scope offers{' '}
+                <strong>Download results</strong> beside its list: a spreadsheet file (CSV) that opens with the
+                question as typed, the scope, the language, the text or texts, the date and time, the
+                corpus version, the link that reruns the search, and the confidence rating with its note, and
+                then holds one row per passage shown, in the order shown, with its position, author, work,
+                first and last reference, score, strong mark and description, so that a search can be kept
+                as it stood on the day.
               </p>
               <h4 className="text-lg font-semibold text-gray-900 mt-6 mb-2" id="theme-scope-one">One text</h4>
               <p className="text-gray-700 mb-4">
