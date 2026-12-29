@@ -1,0 +1,909 @@
+{
+ "name": "Theme Search: three searches from a user of 28 December 2026",
+ "created": "2026-12-29",
+ "purpose": "Standing test of Theme Search ranking. Each probe has a query, the right passages as known now, the known wrong passages, and the first 25 results of 28 December 2026 as the baseline. Later changes to ranking are measured against this set: the number of right passages among the first 10 and the first 25, and the number of known wrong passages among the first 10, on the same corpus version and index fingerprint before and after.",
+ "baseline_conditions": {
+  "date": "2026-12-28 23:02 to 23:26 EST",
+  "code": "c0f17318",
+  "corpus_version": "2026-12-27",
+  "reader": "applied on every page (the gateway model inside one work, the reader service over the corpus)"
+ },
+ "grading": "No grades yet. A grader enters, under grades, each shown passage as yes, partly or no by its reference, with the grader's initials and the date; the right and wrong lists are the seed.",
+ "probes": [
+  {
+   "id": "weather_similes_de_raptu",
+   "scope": "one text",
+   "query": "weather similes",
+   "language": "la",
+   "works": "claudian.de_raptu_proserpinae",
+   "request": "GET /api/passages/theme-search?q=weather+similes&works=claudian.de_raptu_proserpinae&limit=25&offset=0&languages=la (and offset=25)",
+   "right": [
+    {
+     "ref": "claud. rapt. pros 1.67 to 1.78",
+     "note": "Aeolus and the storm, the simile at 1.69 named by the user"
+    },
+    {
+     "ref": "claud. rapt. pros 2.303 to 2.314",
+     "note": "the simile at 2.308 named by the user"
+    }
+   ],
+   "right_note": "The two are what the user happened to name; every weather simile of the poem is not yet listed.",
+   "wrong": [
+    {
+     "ref": "claud. rapt. pros 2.93 to 2.104",
+     "note": "a flowering spring landscape, neither weather nor a simile"
+    },
+    {
+     "ref": "claud. rapt. pros 2.171 to 2.182"
+    },
+    {
+     "ref": "claud. rapt. pros 3.115 to 3.126"
+    },
+    {
+     "ref": "claud. rapt. pros 3.259 to 3.270",
+     "note": "the tigress simile"
+    }
+   ],
+   "unconfirmed": [],
+   "baseline": {
+    "date": "2026-12-28",
+    "files": [
+     "s1_p0_limit25_off0.json",
+     "s1_p1_limit25_off25.json"
+    ],
+    "confidence": {
+     "fitted": "within-work 2026-10-12, re-measured 2026-12-06",
+     "level": "low",
+     "no_known_words": false,
+     "note": "No passage stands far above the rest of the work on this subject, so the order of the list is less certain than usual.",
+     "spread": 0.0093,
+     "top1_lift": 0.0294,
+     "unknown_words": [],
+     "vocab_checked": true,
+     "work_coherence": 0.9018,
+     "work_head_lift": 0.0243,
+     "work_median": 0.7781
+    },
+    "first_25": [
+     {
+      "work": "claudian.de_raptu_proserpinae.part.1",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 1",
+      "ref_start": "claud. rapt. pros 1.67",
+      "ref_end": "claud. rapt. pros 1.78",
+      "score": 0.8103,
+      "strong": false,
+      "reader_score": 10.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.93",
+      "ref_end": "claud. rapt. pros 2.104",
+      "score": 0.8027,
+      "strong": false,
+      "reader_score": 10.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.303",
+      "ref_end": "claud. rapt. pros 2.314",
+      "score": 0.7926,
+      "strong": false,
+      "reader_score": 10.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.171",
+      "ref_end": "claud. rapt. pros 2.182",
+      "score": 0.8115,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.1",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 1",
+      "ref_start": "claud. rapt. pros 1.157",
+      "ref_end": "claud. rapt. pros 1.168",
+      "score": 0.806,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.379",
+      "ref_end": "claud. rapt. pros 3.390",
+      "score": 0.801,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.355",
+      "ref_end": "claud. rapt. pros 3.366",
+      "score": 0.7981,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.1",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 1",
+      "ref_start": "claud. rapt. pros 1.259",
+      "ref_end": "claud. rapt. pros 1.288",
+      "score": 0.7978,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.313",
+      "ref_end": "claud. rapt. pros 3.324",
+      "score": 0.7975,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.1",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 1",
+      "ref_start": "claud. rapt. pros 1.91",
+      "ref_end": "claud. rapt. pros 1.102",
+      "score": 0.7961,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.115",
+      "ref_end": "claud. rapt. pros 3.126",
+      "score": 0.7949,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.157",
+      "ref_end": "claud. rapt. pros 3.168",
+      "score": 0.7941,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.181",
+      "ref_end": "claud. rapt. pros 3.192",
+      "score": 0.7935,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.259",
+      "ref_end": "claud. rapt. pros 3.270",
+      "score": 0.7935,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.189",
+      "ref_end": "claud. rapt. pros 2.200",
+      "score": 0.7932,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.123",
+      "ref_end": "claud. rapt. pros 2.134",
+      "score": 0.7927,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.247",
+      "ref_end": "claud. rapt. pros 3.258",
+      "score": 0.792,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.291",
+      "ref_end": "claud. rapt. pros 2.302",
+      "score": 0.7919,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.1",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 1",
+      "ref_start": "claud. rapt. pros 1.169",
+      "ref_end": "claud. rapt. pros 1.180",
+      "score": 0.7905,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.223",
+      "ref_end": "claud. rapt. pros 3.234",
+      "score": 0.7902,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.111",
+      "ref_end": "claud. rapt. pros 2.122",
+      "score": 0.79,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.249",
+      "ref_end": "claud. rapt. pros 2.260",
+      "score": 0.7894,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.39",
+      "ref_end": "claud. rapt. pros 2.68",
+      "score": 0.7889,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.3",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 3",
+      "ref_start": "claud. rapt. pros 3.367",
+      "ref_end": "claud. rapt. pros 3.378",
+      "score": 0.7885,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "claudian.de_raptu_proserpinae.part.2",
+      "display_name": "Claudian, De Raptu Proserpinae, Book 2",
+      "ref_start": "claud. rapt. pros 2.135",
+      "ref_end": "claud. rapt. pros 2.146",
+      "score": 0.7876,
+      "strong": false,
+      "reader_score": 0.0
+     }
+    ]
+   },
+   "grades": {}
+  },
+  {
+   "id": "calpurnia_pliny_letters",
+   "scope": "one text",
+   "query": "Pliny's wife Calpurnia",
+   "language": "la",
+   "works": "pliny_the_younger.letters",
+   "request": "GET /api/passages/theme-search?q=Pliny's+wife+Calpurnia&works=pliny_the_younger.letters&limit=25&offset=0&languages=la (and offset=25)",
+   "right": [
+    {
+     "ref": "Letters 6.4"
+    },
+    {
+     "ref": "Letters 6.7"
+    },
+    {
+     "ref": "Letters 7.5"
+    },
+    {
+     "ref": "Letters 4.19"
+    },
+    {
+     "ref": "Letters 8.11"
+    }
+   ],
+   "right_note": "The five letters to or about Calpurnia that the search returned on 28 December; confirmed as right by reading.",
+   "unconfirmed": [
+    {
+     "ref": "Letters 8.10",
+     "note": "listed by the assistant of the book project, not confirmed against the text"
+    },
+    {
+     "ref": "Letters 10.120"
+    },
+    {
+     "ref": "Letters 10.121"
+    }
+   ],
+   "wrong": [
+    {
+     "ref": "Letters 10.41 to 10.47",
+     "note": "the canal letter, fifth and marked strong on 28 December"
+    },
+    {
+     "ref": "Letters 8.5",
+     "note": "Macrinus's wife"
+    },
+    {
+     "ref": "Letters 2.20",
+     "note": "Verania"
+    },
+    {
+     "ref": "Letters 5.17",
+     "note": "Calpurnius Piso"
+    },
+    {
+     "ref": "Letters 5.11",
+     "note": "Calpurnius Fabatus"
+    }
+   ],
+   "baseline": {
+    "date": "2026-12-28",
+    "files": [
+     "s2_p0_limit25_off0.json",
+     "s2_p1_limit25_off25.json"
+    ],
+    "confidence": {
+     "fitted": "within-work 2026-10-12, re-measured 2026-12-06",
+     "level": "moderate",
+     "no_known_words": false,
+     "note": "The top passages stand out from the rest of the work, though not by a wide margin.",
+     "spread": 0.012,
+     "top1_lift": 0.0514,
+     "unknown_words": [],
+     "vocab_checked": true,
+     "work_coherence": 0.9045,
+     "work_head_lift": 0.0367,
+     "work_median": 0.7778
+    },
+    "first_25": [
+     {
+      "work": "pliny_the_younger.letters.part.6",
+      "display_name": "Pliny the Younger, Letters, Book 6",
+      "ref_start": "pliny_the_younger. Letters 6.2.9",
+      "ref_end": "pliny_the_younger. Letters 6.5.0",
+      "score": 0.8486,
+      "strong": true,
+      "reader_score": 10.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.7",
+      "display_name": "Pliny the Younger, Letters, Book 7",
+      "ref_start": "pliny_the_younger. Letters 7.4.6",
+      "ref_end": "pliny_the_younger. Letters 7.6.2",
+      "score": 0.8311,
+      "strong": true,
+      "reader_score": 10.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.6",
+      "display_name": "Pliny the Younger, Letters, Book 6",
+      "ref_start": "pliny_the_younger. Letters 6.6.5",
+      "ref_end": "pliny_the_younger. Letters 6.8.2",
+      "score": 0.8416,
+      "strong": true,
+      "reader_score": 5.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.4",
+      "display_name": "Pliny the Younger, Letters, Book 4",
+      "ref_start": "pliny_the_younger. Letters 4.17.10",
+      "ref_end": "pliny_the_younger. Letters 4.19.6",
+      "score": 0.8282,
+      "strong": true,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.41.4",
+      "ref_end": "pliny_the_younger. Letters 10.47.0",
+      "score": 0.816,
+      "strong": true,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.4",
+      "display_name": "Pliny the Younger, Letters, Book 4",
+      "ref_start": "pliny_the_younger. Letters 4.1.0",
+      "ref_end": "pliny_the_younger. Letters 4.2.3",
+      "score": 0.8154,
+      "strong": true,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.4",
+      "display_name": "Pliny the Younger, Letters, Book 4",
+      "ref_start": "pliny_the_younger. Letters 4.26.3",
+      "ref_end": "pliny_the_younger. Letters 4.28.3",
+      "score": 0.8071,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.8",
+      "display_name": "Pliny the Younger, Letters, Book 8",
+      "ref_start": "pliny_the_younger. Letters 8.4.7",
+      "ref_end": "pliny_the_younger. Letters 8.6.5",
+      "score": 0.8067,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.17B.2",
+      "ref_end": "pliny_the_younger. Letters 10.21.0",
+      "score": 0.8054,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.2",
+      "display_name": "Pliny the Younger, Letters, Book 2",
+      "ref_start": "pliny_the_younger. Letters 2.19.7",
+      "ref_end": "pliny_the_younger. Letters 2.20.14",
+      "score": 0.8052,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.5",
+      "display_name": "Pliny the Younger, Letters, Book 5",
+      "ref_start": "pliny_the_younger. Letters 5.16.11",
+      "ref_end": "pliny_the_younger. Letters 5.19.0",
+      "score": 0.8046,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.8.4",
+      "ref_end": "pliny_the_younger. Letters 10.12.1",
+      "score": 0.8045,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.8",
+      "display_name": "Pliny the Younger, Letters, Book 8",
+      "ref_start": "pliny_the_younger. Letters 8.7.0",
+      "ref_end": "pliny_the_younger. Letters 8.9.0",
+      "score": 0.8037,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.1",
+      "display_name": "Pliny the Younger, Letters, Book 1",
+      "ref_start": "pliny_the_younger. Letters 1.20.22",
+      "ref_end": "pliny_the_younger. Letters 1.22.4",
+      "score": 0.8025,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.5",
+      "display_name": "Pliny the Younger, Letters, Book 5",
+      "ref_start": "pliny_the_younger. Letters 5.10.0",
+      "ref_end": "pliny_the_younger. Letters 5.12.3",
+      "score": 0.8019,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.2.3",
+      "ref_end": "pliny_the_younger. Letters 10.4.5",
+      "score": 0.8009,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.9",
+      "display_name": "Pliny the Younger, Letters, Book 9",
+      "ref_start": "pliny_the_younger. Letters 9.23.1",
+      "ref_end": "pliny_the_younger. Letters 9.26.0",
+      "score": 0.8005,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.103.0",
+      "ref_end": "pliny_the_younger. Letters 10.110.2",
+      "score": 0.8003,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.6",
+      "display_name": "Pliny the Younger, Letters, Book 6",
+      "ref_start": "pliny_the_younger. Letters 6.1.0",
+      "ref_end": "pliny_the_younger. Letters 6.2.8",
+      "score": 0.7998,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.75.2",
+      "ref_end": "pliny_the_younger. Letters 10.79.1",
+      "score": 0.7998,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.26.2",
+      "ref_end": "pliny_the_younger. Letters 10.31.1",
+      "score": 0.7994,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.6",
+      "display_name": "Pliny the Younger, Letters, Book 6",
+      "ref_start": "pliny_the_younger. Letters 6.16.5",
+      "ref_end": "pliny_the_younger. Letters 6.16.16",
+      "score": 0.7993,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.10",
+      "display_name": "Pliny the Younger, Letters, Book 10",
+      "ref_start": "pliny_the_younger. Letters 10.114.0",
+      "ref_end": "pliny_the_younger. Letters 10.118.2",
+      "score": 0.7992,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.8",
+      "display_name": "Pliny the Younger, Letters, Book 8",
+      "ref_start": "pliny_the_younger. Letters 8.11.0",
+      "ref_end": "pliny_the_younger. Letters 8.13.1",
+      "score": 0.7992,
+      "strong": false,
+      "reader_score": 0.0
+     },
+     {
+      "work": "pliny_the_younger.letters.part.3",
+      "display_name": "Pliny the Younger, Letters, Book 3",
+      "ref_start": "pliny_the_younger. Letters 3.1.0",
+      "ref_end": "pliny_the_younger. Letters 3.4.1",
+      "score": 0.7989,
+      "strong": false,
+      "reader_score": 0.0
+     }
+    ]
+   },
+   "grades": {}
+  },
+  {
+   "id": "death_of_augustus_corpus",
+   "scope": "whole corpus",
+   "query": "death of Augustus",
+   "language": "",
+   "works": "",
+   "request": "GET /api/passages/theme-search?query=death+of+Augustus&limit=25",
+   "right": [
+    {
+     "ref": "Tacitus, Annals 1.5"
+    },
+    {
+     "ref": "Tacitus, Annals 1.9"
+    },
+    {
+     "ref": "Velleius Paterculus 2.123"
+    },
+    {
+     "ref": "Suetonius, Augustus 97 to 100"
+    }
+   ],
+   "right_outside_corpus_on_baseline_date": [
+    {
+     "ref": "Cassius Dio 56.29 to 56.31",
+     "note": "the corpus held Dio only to 55.9.4 on 28 December 2026; books 56 to 80 were added on 29 December"
+    }
+   ],
+   "wrong": [
+    {
+     "ref": "Aurelius Victor, Epitome de Caesaribus 40"
+    },
+    {
+     "ref": "Aurelius Victor, Epitome de Caesaribus 42"
+    },
+    {
+     "ref": "Eutropius, Breviarium 9.18"
+    },
+    {
+     "ref": "Joannes Zonaras, Epitome Historiarum 3.54c"
+    },
+    {
+     "ref": "Joannes Zonaras, Epitome Historiarum (books 13 to 18) 150"
+    },
+    {
+     "ref": "Joannes Antiochenus, fragment 126"
+    },
+    {
+     "ref": "Poeta Saxo, Annales 4.301"
+    },
+    {
+     "ref": "Paschasius Radbertus, Epitaphium Arsenii 2.9"
+    }
+   ],
+   "wrong_note": "the deaths of later emperors, found because their descriptions say emperor and death",
+   "unconfirmed": [],
+   "baseline": {
+    "date": "2026-12-28",
+    "files": [
+     "s3_p0_limit25_off0.json"
+    ],
+    "confidence": {
+     "baseline": 0.7456,
+     "calibration": null,
+     "coherence": 0.9073,
+     "degenerate": false,
+     "head_lift": 0.0734,
+     "level": "moderate",
+     "lift": 0.0818,
+     "no_known_words": false,
+     "top": 0.8274,
+     "unknown_words": [],
+     "vocab_checked": true
+    },
+    "first_25": [
+     {
+      "work": "tacitus.annales.part.1",
+      "display_name": "Tacitus, Annales, Book 1",
+      "ref_start": "Tac. Ann. 1.5",
+      "ref_end": "Tac. Ann. 1.5",
+      "score": 0.82,
+      "strong": false,
+      "reader_score": 0.8496335744857788
+     },
+     {
+      "work": "aurelius_victor.epitome_de_caesaribus",
+      "display_name": "Aurelius Victor, Epitome de Caesaribus",
+      "ref_start": "vict. epit. 40.1",
+      "ref_end": "vict. epit. 40.12",
+      "score": 0.8051,
+      "strong": false,
+      "reader_score": 0.8119053244590759
+     },
+     {
+      "work": "velleius_paterculus.historiae_romanae",
+      "display_name": "Velleius Paterculus, Historiae Romanae",
+      "ref_start": "vell. hist. 2.102.3",
+      "ref_end": "vell. hist. 2.103.2",
+      "score": 0.8138,
+      "strong": false,
+      "reader_score": 0.7976199984550476
+     },
+     {
+      "work": "seneca.de_consolatione_ad_marciam",
+      "display_name": "Seneca, De Consolatione ad Marciam",
+      "ref_start": "sen. cons. marc. 6.15.2",
+      "ref_end": "sen. cons. marc. 6.15.3",
+      "score": 0.8116,
+      "strong": false,
+      "reader_score": 0.7892714738845825
+     },
+     {
+      "work": "velleius_paterculus.historiae_romanae",
+      "display_name": "Velleius Paterculus, Historiae Romanae",
+      "ref_start": "vell. hist. 2.123.1",
+      "ref_end": "vell. hist. 2.123.2",
+      "score": 0.8319,
+      "strong": false,
+      "reader_score": 0.7868971228599548
+     },
+     {
+      "work": "tacitus.annales.part.1",
+      "display_name": "Tacitus, Annales, Book 1",
+      "ref_start": "Tac. Ann. 1.9",
+      "ref_end": "Tac. Ann. 1.9",
+      "score": 0.8424,
+      "strong": false,
+      "reader_score": 0.7815355658531189
+     },
+     {
+      "work": "rufius_festus.breviarium",
+      "display_name": "Rufius Festus, Breviarium",
+      "ref_start": "rufius_festus. breviarium. 19",
+      "ref_end": "rufius_festus. breviarium. 19",
+      "score": 0.8085,
+      "strong": false,
+      "reader_score": 0.7562037706375122
+     },
+     {
+      "work": "cassius_dio.roman_history.part.54",
+      "display_name": "Cassius Dio, Roman History, Book 54",
+      "ref_start": "cass. dio 54.9.10",
+      "ref_end": "cass. dio 54.10.2",
+      "score": 0.7973,
+      "strong": false,
+      "reader_score": 0.753121554851532
+     },
+     {
+      "work": "tacitus.annales.part.3",
+      "display_name": "Tacitus, Annales, Book 3",
+      "ref_start": "Tac. Ann. 3.75",
+      "ref_end": "Tac. Ann. 3.75",
+      "score": 0.8212,
+      "strong": false,
+      "reader_score": 0.7255585789680481
+     },
+     {
+      "work": "pseudo_aurelius_victor.de_viris_illustribus",
+      "display_name": "Pseudo Aurelius Victor, De Viris Illustribus",
+      "ref_start": "ps-vict. vir. ill. 84.4",
+      "ref_end": "ps-vict. vir. ill. 86.3",
+      "score": 0.8095,
+      "strong": false,
+      "reader_score": 0.7206913232803345
+     },
+     {
+      "work": "seneca.de_consolatione_ad_polybium",
+      "display_name": "Seneca, De Consolatione ad Polybium",
+      "ref_start": "sen. cons. polyb. 11.15.3",
+      "ref_end": "sen. cons. polyb. 11.15.4",
+      "score": 0.8109,
+      "strong": false,
+      "reader_score": 0.7161251306533813
+     },
+     {
+      "work": "aurelius_victor.epitome_de_caesaribus",
+      "display_name": "Aurelius Victor, Epitome de Caesaribus",
+      "ref_start": "vict. epit. 42.10",
+      "ref_end": "vict. epit. 42.21",
+      "score": 0.815,
+      "strong": false,
+      "reader_score": 0.716117799282074
+     },
+     {
+      "work": "servius_honoratus.in_virgilii_aeneidos_libros_commentarius.part.6",
+      "display_name": "Servius Honoratus, In Virgilii Aeneidos Libros Commentarius, Book 6",
+      "ref_start": "serv. a. 6.861",
+      "ref_end": "serv. a. 6.863",
+      "score": 0.8213,
+      "strong": false,
+      "reader_score": 0.713470995426178
+     },
+     {
+      "work": "eutropius.breviarium",
+      "display_name": "Eutropius, Breviarium",
+      "ref_start": "eutrop. brev. 9.18",
+      "ref_end": "eutrop. brev. 9.18",
+      "score": 0.8174,
+      "strong": false,
+      "reader_score": 0.7127227187156677
+     },
+     {
+      "work": "valerius_maximus.facta_et_dicta_memorabilia.part.1",
+      "display_name": "Valerius Maximus, Facta et Dicta Memorabilia, Book 1",
+      "ref_start": "v. max. 1.7.2",
+      "ref_end": "v. max. 1.7.2",
+      "score": 0.8087,
+      "strong": false,
+      "reader_score": 0.7079315185546875
+     },
+     {
+      "work": "suetonius.de_vita_caesarum.part.2.augustus",
+      "display_name": "Suetonius, De Vita Caesarum, Augustus",
+      "ref_start": "suet. vit. aug. 4.1",
+      "ref_end": "suet. vit. aug. 4.2",
+      "score": 0.8247,
+      "strong": false,
+      "reader_score": 0.7071950435638428
+     },
+     {
+      "work": "suetonius.de_vita_caesarum.part.2.augustus",
+      "display_name": "Suetonius, De Vita Caesarum, Augustus",
+      "ref_start": "suet. vit. aug. 100.2",
+      "ref_end": "suet. vit. aug. 100.3",
+      "score": 0.8303,
+      "strong": false,
+      "reader_score": 0.6850072145462036
+     },
+     {
+      "work": "joannes_zonaras.epitome_historiarum",
+      "display_name": "Joannes Zonaras, Epitome Historiarum",
+      "ref_start": "joann.z. epit. hist. 3.54c.24",
+      "ref_end": "joann.z. epit. hist. 3.55c.25",
+      "score": 0.8115,
+      "strong": false,
+      "reader_score": 0.6755390763282776
+     },
+     {
+      "work": "appian.civil_wars.part.2",
+      "display_name": "Appian, Civil Wars, Book 2",
+      "ref_start": "app. bc. 2.21.149",
+      "ref_end": "app. bc. 2.21.149",
+      "score": 0.8008,
+      "strong": false,
+      "reader_score": 0.6651176810264587
+     },
+     {
+      "work": "joannes_zonaras.epitome_historiarum_tlg002",
+      "display_name": "Joannes Zonaras, Epitome Historiarum (lib. 13-18)",
+      "ref_start": "joann.z. epito. histo. 150.15",
+      "ref_end": "joann.z. epito. histo. 151.8",
+      "score": 0.8234,
+      "strong": false,
+      "reader_score": 0.6598671674728394
+     },
+     {
+      "work": "paschasius_radbertus.epitaphium_arsenii.part.2",
+      "display_name": "Paschasius Radbertus, Epitaphium Arsenii, Book 2",
+      "ref_start": "Pasch. Radbert. Epitaph. Arsen. 2.9",
+      "ref_end": "Pasch. Radbert. Epitaph. Arsen. 2.9",
+      "score": 0.818,
+      "strong": false,
+      "reader_score": 0.6567692756652832
+     },
+     {
+      "work": "suetonius.de_vita_caesarum.part.5.claudius",
+      "display_name": "Suetonius, De Vita Caesarum, Claudius",
+      "ref_start": "suet. vit. cl. 1.3",
+      "ref_end": "suet. vit. cl. 1.4",
+      "score": 0.8307,
+      "strong": false,
+      "reader_score": 0.6490655541419983
+     },
+     {
+      "work": "socrates_scholasticus.historia_ecclesiastica.part.1",
+      "display_name": "Socrates Scholasticus, Historia Ecclesiastica, Book 1",
+      "ref_start": "socr. hist. eccl. 1.38",
+      "ref_end": "socr. hist. eccl. 1.38",
+      "score": 0.7916,
+      "strong": false,
+      "reader_score": 0.6476072669029236
+     },
+     {
+      "work": "joannes_antiochenus.fragmenta",
+      "display_name": "Joannes Antiochenus, Fragmenta",
+      "ref_start": "joann.a. frag. 126",
+      "ref_end": "joann.a. frag. 126",
+      "score": 0.8142,
+      "strong": false,
+      "reader_score": 0.640434205532074
+     },
+     {
+      "work": "poeta_saxo.annales_de_gestis_karoli_magni.part.4",
+      "display_name": "Poeta Saxo, Annales de Gestis Karoli Magni, Book 4",
+      "ref_start": "poeta_saxo gest. 4.301",
+      "ref_end": "poeta_saxo gest. 4.312",
+      "score": 0.8138,
+      "strong": false,
+      "reader_score": 0.638805627822876
+     }
+    ]
+   },
+   "grades": {}
+  }
+ ]
+}
