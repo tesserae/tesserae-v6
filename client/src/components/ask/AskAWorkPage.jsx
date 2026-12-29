@@ -2,6 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import SearchProgress from '../common/SearchProgress';
 import SearchableSelect from '../common/SearchableSelect';
 import ScopeBox from '../common/ScopeBox';
+import DownloadResults from '../passages/DownloadResults';
+import { resultsHead } from '../passages/ThemeSearchPage';
+import { buildResultsCsv, confidenceText, fileStem, passageRow, PASSAGE_COLUMNS } from '../../utils/themeResultsCsv';
+import { LANGUAGE_NAMES } from '../../utils/languageNames';
 import { useIsPhone } from '../../hooks/useIsPhone';
 import { baseWorkId, fetchCoveredWorks } from '../../utils/passageCoverage';
 import { readerLink } from '../passages/ThemeSearchPage';
@@ -879,10 +883,33 @@ export default function AskAWorkPage({ prefill = '', onQueryChange = null }) {
 
           {listVisible && (
             <>
-              <h2 className="mt-4 text-base font-semibold text-gray-900" data-testid="ask-heading">
-                {workLabel(askedWork, asked.work, results[0], asked.books)}
-                <span className="font-normal text-gray-600"> on {asked.q}</span>
-              </h2>
+              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-base font-semibold text-gray-900" data-testid="ask-heading">
+                  {workLabel(askedWork, asked.work, results[0], asked.books)}
+                  <span className="font-normal text-gray-600"> on {asked.q}</span>
+                </h2>
+                {/* The list as it stood on the day, with the facts that cite and
+                    rerun the search (a user's report of 2026-12-29: the only
+                    export on this page was the scholarship panel's). */}
+                <DownloadResults
+                  filename={`tesserae-theme-${fileStem(asked.work, 'work')}-${fileStem(asked.q)}.csv`}
+                  build={() => buildResultsCsv({
+                    head: resultsHead({
+                      question: asked.q,
+                      scope: 'One text',
+                      language: LANGUAGE_NAMES[asked.lang] || asked.lang,
+                      texts: workLabel(askedWork, asked.work, results[0], asked.books),
+                      corpusVersion: data?.corpus_version,
+                      ranking: data?.reader?.applied && data.reader.model ? `the index score, re-ranked by reader ${data.reader.model}` : undefined,
+                      confidence: noteUnrated || !fitted ? 'not rated' : confidenceText(level, BANDS[level]?.label),
+                      note: data?.note || '',
+                      shown: results.length,
+                    }),
+                    columns: PASSAGE_COLUMNS,
+                    rows: results.map((r, i) => passageRow(r, i + 1)),
+                  })}
+                />
+              </div>
               {/* The passages come first and the three written boxes stand beside
                   them (owner, 2026-10-12: the summary, the scholarship paragraph and
                   the article list "buries the text results"). On a phone the boxes

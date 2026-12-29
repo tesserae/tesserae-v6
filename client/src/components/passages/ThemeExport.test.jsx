@@ -61,7 +61,7 @@ describe('the export offers itself only when there is something to export', () =
     render(<ThemeExport query="arming" language="" count={3} />);
     expect(screen.getByText('Download PDF')).toBeTruthy();
     expect(screen.getByText('Printable page')).toBeTruthy();
-    expect(screen.getByText('Download CSV')).toBeTruthy();
+    expect(screen.getByText('Download CSV with passage text')).toBeTruthy();
   });
 
   it('the PDF link asks the server for a PDF', () => {
@@ -86,7 +86,7 @@ describe('the Cite label names the language, not the raw code', () => {
 describe('the CSV link carries the search', () => {
   it('asks for csv, the query, and the language filter', () => {
     render(<ThemeExport query="warrior arming" language="grc" count={3} />);
-    const href = screen.getByText('Download CSV').getAttribute('href');
+    const href = screen.getByText('Download CSV with passage text').getAttribute('href');
     expect(href).toContain('/api/passages/export');
     expect(href).toContain('format=csv');
     expect(decodeURIComponent(href)).toContain('warrior arming');

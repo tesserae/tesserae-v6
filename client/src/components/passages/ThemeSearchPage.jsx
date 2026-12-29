@@ -7,6 +7,8 @@ import { LANGUAGE_NAMES as LANG_LABEL } from '../../utils/languageNames';
 import { useCorpus } from '../../hooks';
 import TextSelector from '../search/TextSelector';
 import ThemeExport from './ThemeExport';
+import DownloadResults from './DownloadResults';
+import { buildResultsCsv, confidenceText, fileStem, passageRow, PASSAGE_COLUMNS, whenText } from '../../utils/themeResultsCsv';
 import ConnectionsMap from './ConnectionsMap';
 import ThemeCoins from '../coins/ThemeCoins';
 import ThemeObjects from '../objects/ThemeObjects';
@@ -305,41 +307,76 @@ function CompareWorkPicker({ label, langChoices, language, setLanguage,
   );
 }
 
-function csvCell(v) {
-  const s = String(v ?? '');
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+/** The opening block every results file shares: what was asked, where, when,
+ *  on which index, the link that reruns it, and the rating. */
+export function resultsHead({ question, scope, language, texts, corpusVersion, ranking, order, confidence, note, shown }) {
+  const head = [
+    ['Tesserae Theme Search', ''],
+    ['Question', question || ''],
+    ['Scope', scope],
+    ['Language', language],
+    [scope === 'Two texts' ? 'Texts compared' : 'Searched in', texts],
+    ['Searched', whenText()],
+    ['Corpus version', corpusVersion || 'not reported'],
+    ['Ranking', ranking || 'the index score'],
+  ];
+  if (order) head.push(['Order shown', order]);
+  head.push(['Link', typeof window !== 'undefined' ? window.location.href : '']);
+  head.push(['Confidence', confidence]);
+  head.push(['Note', note || '']);
+  head.push([scope === 'Two texts' ? 'Pairs shown' : 'Passages shown', shown]);
+  return head;
 }
 
-/** The pairs table as a downloadable CSV. Built client-side straight from
- *  the response already on screen: there is no compare-specific export
- *  route the way Theme Search's own results have one (ThemeExport, backed
- *  by /api/passages/export), and one work's worth of pairs is small enough
- *  that a server round trip buys nothing. */
-function downloadComparePairsCsv(data) {
-  const rows = [[
-    'score', 'strong',
-    'work_a', 'title_a', 'ref_start_a', 'ref_end_a', 'gist_a',
-    'work_b', 'title_b', 'ref_start_b', 'ref_end_b', 'gist_b',
-  ]];
-  for (const p of data.pairs || []) {
-    rows.push([
-      p.score, p.strong ? 'yes' : 'no',
-      p.a?.work, p.a?.display_name || p.a?.title || '', p.a?.ref_start, p.a?.ref_end, p.a?.gist || '',
-      p.b?.work, p.b?.display_name || p.b?.title || '', p.b?.ref_start, p.b?.ref_end, p.b?.gist || '',
-    ]);
-  }
-  // A BOM, same reason ThemeExport's CSV carries one: without it Excel turns
-  // Greek, Coptic and Persian text into mojibake.
-  const csv = '﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `theme-comparison-${data.work_a?.work || 'a'}-vs-${data.work_b?.work || 'b'}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+/** The two-text comparison's results file: the shared opening block, then one
+ *  row per pair in the order shown. Built client-side from the response on
+ *  screen, as before: one work's worth of pairs is small enough that a server
+ *  round trip buys nothing. */
+export function comparePairsCsv(data) {
+  const level = data.confidence?.level;
+  const nameOf = (w) => w?.display_name || [w?.author, w?.title].filter(Boolean).join(', ') || w?.work || '';
+  const pairs = data.pairs || [];
+  const head = resultsHead({
+    question: '',
+    scope: 'Two texts',
+    language: [...new Set(pairs.flatMap((p) => [p.a?.language, p.b?.language]).filter(Boolean))]
+      .map((c) => LANG_LABEL[c] || c).join(' and ') || '',
+    texts: `${nameOf(data.work_a)} against ${nameOf(data.work_b)}`,
+    corpusVersion: data.corpus_version,
+    ranking: undefined,
+    confidence: confidenceText(level, (BAND[level] || {}).label),
+    note: level ? (COMPARE_LEVEL_TEXT[level] || '') : '',
+    shown: pairs.length,
+  });
+  const columns = ['position', 'score', 'strong',
+    'author A', 'work A', 'reference start A', 'reference end A', 'description A',
+    'author B', 'work B', 'reference start B', 'reference end B', 'description B'];
+  const rows = pairs.map((p, i) => [
+    i + 1, p.score, p.strong ? 'yes' : 'no',
+    p.a?.author || '', p.a?.title || p.a?.display_name || p.a?.work || '', p.a?.ref_start || '', p.a?.ref_end || p.a?.ref_start || '', p.a?.gist || '',
+    p.b?.author || '', p.b?.title || p.b?.display_name || p.b?.work || '', p.b?.ref_start || '', p.b?.ref_end || p.b?.ref_start || '', p.b?.gist || '',
+  ]);
+  return buildResultsCsv({ head, columns, rows });
+}
+
+/** The whole-corpus results file: the shared opening block, then one row per
+ *  passage in the order the page shows them. */
+export function corpusResultsCsv({ data, query, language, scopeLabel, order, shownRows }) {
+  const level = data.confidence?.level;
+  const langs = (language || '').split(',').filter(Boolean);
+  const head = resultsHead({
+    question: data.query || query,
+    scope: 'Whole corpus',
+    language: langs.length ? langs.map((c) => LANG_LABEL[c] || c).join(', ') : 'all languages',
+    texts: scopeLabel ? `${scopeLabel} (narrowed)` : 'the whole corpus',
+    corpusVersion: data.corpus_version,
+    ranking: data.reader?.applied && data.reader.model ? `the index score, re-ranked by reader ${data.reader.model}` : undefined,
+    order: order === 'date' ? 'oldest first' : 'works in the order of their best-scoring passage, each work\u2019s passages together',
+    confidence: confidenceText(level, (BAND[level] || {}).label),
+    note: data.note || '',
+    shown: shownRows.length,
+  });
+  return buildResultsCsv({ head, columns: PASSAGE_COLUMNS, rows: shownRows.map((r, i) => passageRow(r, i + 1)) });
 }
 
 /** The "in this author or work" restriction as request parameters. A chosen
@@ -933,13 +970,10 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
 
               {!!(cmpData.pairs || []).length && (
                 <div className="mt-3">
-                  <button
-                    onClick={() => downloadComparePairsCsv(cmpData)}
-                    className="text-xs font-semibold text-gray-700 border border-gray-300 bg-white
-                               rounded px-3 py-1.5 hover:bg-gray-50"
-                  >
-                    Download CSV
-                  </button>
+                  <DownloadResults
+                    build={() => comparePairsCsv(cmpData)}
+                    filename={`tesserae-theme-${fileStem(cmpData.work_a?.work, 'a')}-against-${fileStem(cmpData.work_b?.work, 'b')}.csv`}
+                  />
                 </div>
               )}
 
@@ -1305,7 +1339,15 @@ export default function ThemeSearchPage({ scopeName = 'corpus', prefill = '', on
             <ThemeExport query={data.query || query} language={language}
                          corpusVersion={data.corpus_version}
                          ranking={data.reader?.applied && data.reader.model ? `re-ranked by reader ${data.reader.model}` : undefined}
-                         count={data.results?.length || 0} />
+                         count={data.results?.length || 0}
+                         download={{
+                           filename: `tesserae-theme-${fileStem(data.query || query)}.csv`,
+                           build: () => corpusResultsCsv({
+                             data, query, language, scopeLabel, order,
+                             shownRows: byWork(order === 'date' ? chronological(data.results) : byBestMatch(data.results))
+                               .flatMap((g) => g.items),
+                           }),
+                         }} />
           )}
           {!listHidden && (
           <div className="mt-4 mb-2 flex items-center gap-3 text-xs text-gray-500">
