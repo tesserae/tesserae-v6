@@ -396,16 +396,31 @@ def old_name_forms_seen(passage_dir, unit_old_pred, wanted):
     return seen
 
 
+def windows_already_built(have, wmeta, stems):
+    """(the candidate windows the store already holds, the stems all of whose candidate windows it
+    holds). `have` is the set of window ids in the store's windows table."""
+    gone = {w for w in wmeta if w in have}
+    by_stem = {}
+    for w in wmeta:
+        by_stem.setdefault(stem_of(work_of_window(w)), []).append(w)
+    built = {st for st, ws in by_stem.items() if st in set(stems) and ws and all(w in gone for w in ws)}
+    return gone, built
+
+
 def file_candidates(cands, store_path, passage_dir, stems, log=print):
     """Turn the candidates into attributed rows against the (read only) store. Returns a dict with
     list_rows, placed_names, new_rows, new_names and counts."""
     from backend import entity_mergeback as mb
     from backend import entity_regroup as rg
     db = sqlite3.connect(f'file:{store_path}?mode=ro&immutable=1', uri=True)
-    # a work that already has windows in the store was built with it: its rows stay as they are
-    built = {stem_of(w) for (w,) in db.execute('select distinct work from windows')} & set(stems)
-    if built:
-        gone = {w for w in cands['wmeta'] if stem_of(work_of_window(w)) in built}
+    # A window that already has rows in the store was built with it: its rows stay as they are.
+    # Until 2026-12-29 the whole work was skipped once any of its windows was in the store, so a
+    # work that gained books (Cassius Dio 56 to 80 beside 36 to 55) could not have its new windows
+    # filed; now only the windows the store holds are left out, and a work all of whose candidate
+    # windows are already there is reported as skipped.
+    have = {w for (w,) in db.execute('select window_id from windows')}
+    gone, built = windows_already_built(have, cands['wmeta'], stems)
+    if gone:
         cands = dict(cands, list=[c for c in cands['list'] if c[1] not in gone],
                      names=[c for c in cands['names'] if c[1] not in gone],
                      wmeta={w: m for w, m in cands['wmeta'].items() if w not in gone})

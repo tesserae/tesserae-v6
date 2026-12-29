@@ -130,3 +130,16 @@ def test_que_rows_are_filed_under_the_base_entity_or_dropped():
         lambda e: [], lambda f, h: None, lambda s: s)
     assert [(p[0], p[2]) for p in placed] == [(5, 'Martemque')] and not new_rows
     assert c['enclitic_dropped_no_base_entity'] == 1
+
+
+def test_a_built_work_that_gained_windows_has_only_the_new_windows_filed():
+    """Cassius Dio had books 36 to 55 in the store when books 56 to 80 came (2026-12-29): the old
+    windows stay out of the candidates, the new ones go in, and the work is not reported as skipped."""
+    have = {'cassius_dio.roman_history.part.40:prosem:3', 'other.work:fine:0'}
+    wmeta = {'cassius_dio.roman_history.part.40:prosem:3': ('grc', 'cassius_dio.roman_history.part.40', 'a', 'b'),
+             'cassius_dio.roman_history.part.56:prosem:0': ('grc', 'cassius_dio.roman_history.part.56', 'c', 'd'),
+             'other.work:fine:0': ('la', 'other.work', 'e', 'f')}
+    gone, built = nw.windows_already_built(have, wmeta, ['cassius_dio.roman_history', 'other.work'])
+    assert gone == {'cassius_dio.roman_history.part.40:prosem:3', 'other.work:fine:0'}
+    assert built == {'other.work'}
+
