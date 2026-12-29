@@ -37,6 +37,7 @@ from backend import passage_index
 from backend import lexical_density
 from backend import reader_rerank
 from backend import reader_gateway
+from backend import theme_without
 from backend import translations
 from backend import machine_translation
 from backend import window_texts
@@ -245,8 +246,18 @@ def theme_search():
             out['results'], reader_meta = reader_rerank.apply(q, out['results'])
         out['reader'] = reader_meta
         out['results'] = out['results'][offset:offset + limit]
+    # The "Without" field (2026-12-29): terms whose passages the user does not
+    # want, dropped from this page AFTER ranking and the re-order, so the
+    # rating, the scores and the strong marks are the search's own. The page
+    # may come back shorter than `limit`; `without.dropped` says by how much.
+    without_terms = theme_without.parse_terms(request.args.get('without'))
+    if without_terms:
+        out['results'], dropped = theme_without.apply(out.get('results') or [], without_terms)
+        out['without'] = {'terms': without_terms, 'dropped': dropped}
     scope, src, tgt = _theme_scope(author_arg, works_arg)
     mt = scope
+    if without_terms:
+        mt += ', without'
     if (out.get('reader') or {}).get('applied'):
         mt += ', reader'
     if offset > 0:
@@ -1345,6 +1356,12 @@ def compare_works_route():
                 'tab': 'similar'})
     if with_phrases and not out.get('error') and out.get('pairs'):
         _attach_phrase_parallels(out, work_a, work_b)
+    # The "Without" field (2026-12-29), after ranking as on the other scopes:
+    # a pair is dropped when either passage carries a term.
+    without_terms = theme_without.parse_terms(request.args.get('without'))
+    if without_terms and not out.get('error'):
+        out['pairs'], dropped = theme_without.apply_pairs(out.get('pairs') or [], without_terms)
+        out['without'] = {'terms': without_terms, 'dropped': dropped}
     # The corpus version, as the other two scopes report it, so the page's
     # results file can record which index the pairs came from (2026-12-29).
     if not out.get('error'):

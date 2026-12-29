@@ -129,6 +129,10 @@ exports[`App render recording > page / 1`] = `
 <input type="text" placeholder="a subject in plain words, such as fate and the plan of the gods" aria-label="Your question" class="flex-1 border rounded px-3 py-2 text-base sm:text-sm" value="">
 <button type="submit" disabled="" class="rounded bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 disabled:bg-gray-300">Go</button>
 </div>
+<label class="flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+<span class="whitespace-nowrap">Without</span>
+<input type="text" placeholder="terms or names to leave out, separated by commas (Trajan, wife)" aria-label="Without" class="flex-1 border rounded px-3 py-1.5 text-base sm:text-sm" value="">
+</label>
 </form>
 </div>
 </div>
@@ -273,6 +277,10 @@ exports[`App render recording > page / in History view 1`] = `
 <input type="text" placeholder="a subject in plain words, such as fate and the plan of the gods" aria-label="Your question" class="flex-1 border rounded px-3 py-2 text-base sm:text-sm" value="">
 <button type="submit" disabled="" class="rounded bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 disabled:bg-gray-300">Go</button>
 </div>
+<label class="flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+<span class="whitespace-nowrap">Without</span>
+<input type="text" placeholder="terms or names to leave out, separated by commas (Trajan, wife)" aria-label="Without" class="flex-1 border rounded px-3 py-1.5 text-base sm:text-sm" value="">
+</label>
 </form>
 </div>
 </div>
@@ -819,6 +827,10 @@ exports[`App render recording > page /ask-a-work 1`] = `
 <input type="text" placeholder="a subject in plain words, such as fate and the plan of the gods" aria-label="Your question" class="flex-1 border rounded px-3 py-2 text-base sm:text-sm" value="">
 <button type="submit" disabled="" class="rounded bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 disabled:bg-gray-300">Go</button>
 </div>
+<label class="flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+<span class="whitespace-nowrap">Without</span>
+<input type="text" placeholder="terms or names to leave out, separated by commas (Trajan, wife)" aria-label="Without" class="flex-1 border rounded px-3 py-1.5 text-base sm:text-sm" value="">
+</label>
 </form>
 </div>
 </div>
@@ -6357,6 +6369,10 @@ exports[`App render recording > page /theme-search 1`] = `
 <input type="text" placeholder="a subject in plain words, such as fate and the plan of the gods" aria-label="Your question" class="flex-1 border rounded px-3 py-2 text-base sm:text-sm" value="">
 <button type="submit" disabled="" class="rounded bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 disabled:bg-gray-300">Go</button>
 </div>
+<label class="flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+<span class="whitespace-nowrap">Without</span>
+<input type="text" placeholder="terms or names to leave out, separated by commas (Trajan, wife)" aria-label="Without" class="flex-1 border rounded px-3 py-1.5 text-base sm:text-sm" value="">
+</label>
 </form>
 </div>
 </div>
@@ -6467,6 +6483,10 @@ exports[`App render recording > page /theme-search?scope=corpus 1`] = `
 <input placeholder="a warrior arms himself before battle" class="flex-1 border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-red-600" value="">
 <button type="submit" disabled="" class="px-4 py-2 rounded bg-red-700 text-white text-sm font-medium hover:bg-red-800 disabled:opacity-40">Search</button>
 </form>
+<label class="mt-2 flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+<span class="whitespace-nowrap">Without</span>
+<input placeholder="terms or names to leave out, separated by commas (Trajan, wife)" aria-label="Without" class="flex-1 border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-red-600" value="">
+</label>
 <div class="mt-3 flex flex-wrap items-center gap-2 ">
 <span class="text-xs text-gray-600">Search in</span>
 <label class="text-xs px-2 py-0.5 rounded border cursor-pointer select-none bg-red-600 text-white border-red-600">
@@ -6667,6 +6687,10 @@ exports[`App render recording > page /theme-search?scope=two 1`] = `
 </div>
 <label class="mt-4 flex items-center gap-2 text-sm text-gray-700">
 <input type="checkbox" class="rounded border-gray-300" checked="">Show shared wording inside pairs</label>
+<label class="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-gray-700">
+<span class="whitespace-nowrap">Without</span>
+<input placeholder="terms or names to leave out, separated by commas" aria-label="Without" class="flex-1 border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-red-600" value="">
+</label>
 <button disabled="" class="mt-3 px-4 py-2 rounded bg-red-700 text-white text-sm font-medium hover:bg-red-800 disabled:opacity-40">Compare</button>
 </div>
 </div>
