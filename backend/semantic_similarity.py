@@ -702,6 +702,11 @@ def find_dictionary_matches(source_units: List[Dict], target_units: List[Dict],
 
     # Phase 1: Build target lemma index — maps each lemma to the set of
     # target line indices where it appears.
+    # Latin is indexed and compared in its u-spelling (2026-12-29): the lemma
+    # caches spell with u (uasto) and 61 synonym rows of March 2026 with v
+    # (vasto); see synonym_dict.latin_canonical.
+    from backend.synonym_dict import latin_canonical
+    canon = latin_canonical if language == 'la' else (lambda w: w)
     target_lemma_lines = defaultdict(set)
     for tgt_idx, tgt_unit in enumerate(target_units):
         if cancellation:
@@ -709,7 +714,7 @@ def find_dictionary_matches(source_units: List[Dict], target_units: List[Dict],
         for lemma in tgt_unit.get('lemmas', []):
             low = lemma.lower()
             if is_content(low):
-                target_lemma_lines[low].add(tgt_idx)
+                target_lemma_lines[canon(low)].add(tgt_idx)
 
     # Phase 2: For each source line, find target lines that share synonym
     # pairs via the index.  A "synonym pair" is (src_lemma, tgt_lemma) where
@@ -734,12 +739,13 @@ def find_dictionary_matches(source_units: List[Dict], target_units: List[Dict],
             if not synonyms:
                 continue
             for syn in synonyms:
-                if not include_lemma_matches and syn == src_low:
+                syn_c = canon(syn)
+                if not include_lemma_matches and syn_c == canon(src_low):
                     continue
                 if not is_content(syn):
                     continue
-                if syn in target_lemma_lines:
-                    for tgt_idx in target_lemma_lines[syn]:
+                if syn_c in target_lemma_lines:
+                    for tgt_idx in target_lemma_lines[syn_c]:
                         pair_counts[tgt_idx].add((src_low, syn))
 
         for tgt_idx, pairs in pair_counts.items():

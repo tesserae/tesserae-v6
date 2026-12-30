@@ -23,7 +23,8 @@ def _params(source_language, target_language):
 def test_default_scorer_is_live_and_gate_unchanged():
     cs = sm._cross_settings(_params('grc', 'la'), {})
     assert cs.crosslingual_scorer == 'live'
-    assert cs.crosslingual_lemma_gate == 'exclude'
+    # 'exclude' from 2026-05-20 to 2026-12-29, 'penalty' since (issue 42).
+    assert cs.crosslingual_lemma_gate == 'penalty'
 
 
 def test_evaluation_scorer_has_the_gate_off_unless_asked():
@@ -118,7 +119,7 @@ def test_cross_settings_dataclass_holds_gate_off_for_evaluation_without_a_named_
                                                       'crosslingual_lemma_gate': gate})
         assert cs.crosslingual_lemma_gate == gate
     # The live scorer is untouched by the branch.
-    assert sm._cross_settings(_params('grc', 'la'), {}).crosslingual_lemma_gate == 'exclude'
+    assert sm._cross_settings(_params('grc', 'la'), {}).crosslingual_lemma_gate == 'penalty'
 
 
 def test_cache_keys_differ_between_the_scorers_and_between_gate_variants():
