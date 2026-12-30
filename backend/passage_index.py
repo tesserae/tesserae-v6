@@ -18,6 +18,24 @@ Data (built offline, see research/motif_feature/DEVELOPMENT_LOG_2026-08.md):
 Embeddings are memory-mapped, so the resident cost is the id/description tables
 rather than the matrix. Loading is lazy: nothing touches disk until the first
 query, and a missing index degrades to "unavailable" instead of failing import.
+
+Named-person step (issue 41 job 3, draft): when a Theme Search query names a
+person or place that has a heading in the index of mentions (People and Places,
+data/entity_index/entities.sqlite), the windows in which that heading is found
+get a small addition to their score, so they rise above windows that only
+resemble the query's wording. A name is a capitalized word that does not begin
+the query or a sentence, or any word of a query of four words or fewer; a
+trailing 's is removed first. A name has a heading when it equals an entity's
+label, or one of its forms, ignoring capitals; a name the language model
+suggested for an entity (source "model") does not count, because it makes
+"Calpurnia" a heading of Calpurnius. Only people, places and gods count, and a name found in more
+than 5000 windows (Roman, Rome) is passed over because it picks out nothing. A person
+is preferred to a place, then a god, then the entity found in more windows. Only windows whose mention
+is confirmed (not "unconfirmed") are boosted. The amount is NAMED_BETA, the
+same size as the lexical boost, added once per window after the confidence
+figures are taken and before the works are chosen and the reader runs. The
+result carries "named": {names, entities, boosted} when the step fires. It is
+switched off with THEME_NAMED_BOOST=0.
 """
 import collections
 from collections import Counter
@@ -2210,6 +2228,127 @@ def _lexical_boost(query, scores):
     return n
 
 
+# Named-person step: see the module docstring.
+NAMED_BETA = 0.02   # THEME_NAMED_BETA overrides, read at each call
+NAMED_SHORT_QUERY = 4          # words; in a query this short any word may be a name
+_NAMED_TYPE_RANK = {'person': 0, 'place': 1, 'deity': 2}
+# A name found in more windows than this does not pick out passages (Roman, Rome).
+NAMED_MAX_WINDOWS = int(os.environ.get('THEME_NAMED_MAX_WINDOWS', '5000'))
+_named_rows_cache = {}
+_named_lock = threading.Lock()
+_NAMED_ROWS_MAX = 256
+
+
+def _entity_store_path():
+    return (os.environ.get('TESSERAE_ENTITY_STORE') or os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        'data', 'entity_index', 'entities.sqlite'))
+
+
+def _query_names(query):
+    """Candidate names in the query, in order, without duplicates."""
+    toks = re.findall(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*", query or '')
+    short = len(toks) <= NAMED_SHORT_QUERY
+    out, seen = [], set()
+    start = True
+    for m in re.finditer(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*|[.!?]", query or ''):
+        t = m.group(0)
+        if t in '.!?':
+            start = True
+            continue
+        name = re.sub(r"['\u2019]s$", '', t)
+        if (short or (t[0].isupper() and not start)) and len(name) > 1 and name.lower() not in seen:
+            seen.add(name.lower())
+            out.append(name)
+        start = False
+    return out
+
+
+def _named_lookup(name, conn=None):
+    """The entity with a heading `name`, as (eid, entity_id, type, label, n_windows),
+    or None. Replaced by tests."""
+    import sqlite3
+    own = conn is None
+    if own:
+        conn = sqlite3.connect(f'file:{_entity_store_path()}?mode=ro', uri=True)
+    try:
+        use_model = os.environ.get('THEME_NAMED_MODEL') == '1'
+        src = '' if use_model else " and s.source = 'form'"
+        rows = conn.execute(
+            'select eid, entity_id, type, label, n_windows from entities where lower(label) = lower(?) '
+            'union select e.eid, e.entity_id, e.type, e.label, e.n_windows from search_names s '
+            'join entities e using(eid) where lower(s.name) = lower(?)' + src, (name, name)).fetchall()
+    finally:
+        if own:
+            conn.close()
+    rows = [r for r in rows if r[2] in _NAMED_TYPE_RANK and 0 < (r[4] or 0) <= NAMED_MAX_WINDOWS]
+    if not rows:
+        return None
+    return sorted(rows, key=lambda r: (_NAMED_TYPE_RANK[r[2]], -(r[4] or 0)))[0]
+
+
+def _named_windows(entity_id):
+    """Window ids in which the entity is found (mentions not marked unconfirmed)."""
+    import sqlite3
+    path = _entity_store_path()
+    try:
+        st = os.stat(path)
+        key = (entity_id, st.st_mtime_ns, st.st_size)
+    except OSError:
+        return []
+    with _named_lock:
+        hit = _named_rows_cache.get(key)
+    if hit is not None:
+        return hit
+    conn = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+    try:
+        ids = [r[0] for r in conn.execute(
+            "select distinct window_id from mentions where entity_id = ? and confidence != 'unconfirmed'",
+            (entity_id,))]
+    finally:
+        conn.close()
+    with _named_lock:
+        if len(_named_rows_cache) >= _NAMED_ROWS_MAX:
+            _named_rows_cache.pop(next(iter(_named_rows_cache)))
+        _named_rows_cache[key] = ids
+    return ids
+
+
+def _named_person_boost(query, scores, row_by_id=None, beta=None):
+    """Add NAMED_BETA to the scores of the windows in which a person or place
+    named in the query is found. Returns None when no name has a heading, else
+    {'names', 'entities', 'boosted'}. Modifies `scores` in place; call after the
+    confidence figures are taken."""
+    if os.environ.get('THEME_NAMED_BOOST') == '0':
+        return None
+    if beta is None:
+        beta = float(os.environ.get('THEME_NAMED_BETA', NAMED_BETA))
+    names = []
+    ents = []
+    boosted = 0
+    done = set()
+    try:
+        for name in _query_names(query):
+            ent = _named_lookup(name)
+            if not ent or ent[1] in done:
+                continue
+            done.add(ent[1])
+            names.append(name)
+            ents.append(ent[1])
+            for wid in _named_windows(ent[1]):
+                row = row_by_id.get(wid) if row_by_id is not None else _row_of(wid)
+                if row is None or scores[row] <= -1.0:
+                    continue
+                scores[row] += beta
+                boosted += 1
+    except Exception as e:  # noqa: BLE001
+        logger.warning('[PASSAGES] named-person step failed (%s); no boost this query', e)
+        return None
+    if not names:
+        return None
+    return {'names': names, 'entities': ents, 'boosted': boosted}
+
+
 # Windows one work may contribute when Theme Search is restricted to an author
 # or to chosen works. The corpus-wide cap (PASSAGES_PER_WORK) exists so one
 # huge work cannot own a page. Inside a chosen author that reasoning is gone:
@@ -2523,6 +2662,7 @@ def find_by_text(query, limit=25, languages=None, scale=None, expand=False,
         # scores, before the lexical boost reorders them, as it was fitted.
         within = within_work_signals(scores, _restricted_rows(set(only_works)))
     n_lexical = _lexical_boost(query, scores)
+    named = _named_person_boost(query, scores)
     vocab_fields = _vocab_fields(query)
     # The scores are final from here on. Every ranking below sorts the same
     # array, so sort it once.
@@ -2586,6 +2726,7 @@ def find_by_text(query, limit=25, languages=None, scale=None, expand=False,
             'results': results,
             'strong_matches': sum(1 for r in results if r.get('strong')),
             'lexical_boost': n_lexical > 0,
+            **({'named': named} if named else {}),
             'restricted': True,
             'per_work': cap,
             'confidence': confidence,
@@ -2647,6 +2788,7 @@ def find_by_text(query, limit=25, languages=None, scale=None, expand=False,
         'results': results,
         'strong_matches': sum(1 for r in results if r['strong']),
         'lexical_boost': n_lexical > 0,
+        **({'named': named} if named else {}),
         'confidence': {'top': round(top, 4), 'baseline': round(baseline, 4),
                        'head_lift': round(head_lift, 4),
                        'lift': round(lift, 4),
