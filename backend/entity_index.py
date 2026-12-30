@@ -414,15 +414,18 @@ def entity_flags(entities):
 def unit_windows(ids):
     """Counted windows: prose-scale windows plus fine windows of works with no
     prose-scale windows. Coarse windows and shadowed chapter windows are left out."""
+    # Prose-scale ids carry 'prosem' (paragraph windows merged to size) or,
+    # since 2026-12-29, 'prosel' (one letter to a window, Pliny's Letters).
+    prose_scales = ('prosem', 'prosel')
     prose_works = set()
     for w in ids:
         work, scale, _ = w.rsplit(':', 2)
-        if scale == 'prosem':
+        if scale in prose_scales:
             prose_works.add(work)
     unit = set()
     for w in ids:
         work, scale, _ = w.rsplit(':', 2)
-        if scale == 'prosem' or (scale == 'fine' and work not in prose_works):
+        if scale in prose_scales or (scale == 'fine' and work not in prose_works):
             unit.add(w)
     return unit
 
