@@ -46,6 +46,16 @@ def get_cache_key(source_id, target_id, language, settings):
         # needed and none can be forgotten (backend/score_bounds.py).
         'scoring_rule': SCORING_RULE,
     }
+    # Two matching rules changed on 2026-12-29 (coordination issue 42): Latin
+    # synonyms are compared with u and v as one letter, which changes every
+    # Latin result that has the dictionary or structure channel, and the
+    # cross-language two-lemma gate defaults to penalty (off at Min Matches 1),
+    # which changes every cross-language result. Each stamp joins only the
+    # keys it changes, so Greek, English, Persian and the rest keep theirs.
+    if language == 'la':
+        key_parts['latin_synonym_rule'] = 'uv-2026-12-29'
+    if key_parts['source_language'] != key_parts['target_language']:
+        key_parts['cross_gate_rule'] = 'penalty-2026-12-29'
     # Advanced fusion knobs (channel weight overrides + on/off switches) are
     # only added to the key when actually supplied, so a default search keeps a
     # byte-identical key (and reuses existing cache entries), while each custom

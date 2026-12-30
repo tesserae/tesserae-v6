@@ -687,6 +687,12 @@ def get_greek_lookup():
         logger.info(f"Loaded {len(_GREEK_LOOKUP)} Greek synonym entries (V3 + curated, diacritic-normalized)")
     return _GREEK_LOOKUP
 
+def latin_canonical(word: str) -> str:
+    """A Latin word in the spelling the lemma table uses, u for v, so that a
+    synonym written with v (vasto) meets a lemma written with u (uasto)."""
+    return word.replace('v', 'u')
+
+
 def find_synonyms(lemma: str, language: str) -> set:
     """Find synonyms for a given lemma."""
     lemma_lower = lemma.lower()
@@ -724,27 +730,34 @@ def find_synonym_pairs_in_passages(source_lemmas: list, target_lemmas: list,
     else:
         return pairs
     
-    target_lower_set = {l.lower() for l in target_lemmas}
-    target_lower_list = [l.lower() for l in target_lemmas]
-    
+    # Latin is compared in its u-spelling on both sides (2026-12-29): the
+    # lemma caches spell with u (uasto, uia), while 61 rows of the synonym
+    # table added in March 2026 spell with v (vasto), and a plain string
+    # comparison never paired them. The lookup's keys were already merged
+    # across the two spellings; this does the same for the comparison.
+    canon = latin_canonical if language == 'la' else (lambda w: w)
+    target_lower_set = {canon(l.lower()) for l in target_lemmas}
+    target_lower_list = [canon(l.lower()) for l in target_lemmas]
+
     for src_idx, src_lemma in enumerate(source_lemmas):
         src_lower = src_lemma.lower()
         src_synonyms = lookup.get(src_lower, set())
-        
+
         if not src_synonyms:
             continue
-        
-        matching_targets = src_synonyms.intersection(target_lower_set)
-        
+
+        src_canon = canon(src_lower)
+        matching_targets = {canon(s) for s in src_synonyms}.intersection(target_lower_set)
+
         for tgt_lower in matching_targets:
-            if not include_lemma_matches and src_lower == tgt_lower:
+            if not include_lemma_matches and src_canon == tgt_lower:
                 continue
-            
-            pair_key = tuple(sorted([src_lower, tgt_lower]))
+
+            pair_key = tuple(sorted([src_canon, tgt_lower]))
             if pair_key in seen:
                 continue
             seen.add(pair_key)
-            
+
             tgt_indices = [i for i, l in enumerate(target_lower_list) if l == tgt_lower]
             
             pairs.append({

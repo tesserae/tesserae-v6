@@ -1456,19 +1456,28 @@ def _cross_settings(params, settings):
     # koiranos -> rex) as noise at the top of the ranked list. The gate
     # excludes or penalises cross-lingual pairs whose distinct lemma-match
     # count is below a threshold (default 2). Three modes:
-    #   'exclude' (default): drop below-threshold pairs entirely. Applied to
-    #     both scholar-facing benchmark CSVs and user-facing search, since the
-    #     scholar verdict is consistent: single-lemma matches are noise.
-    #   'penalty': multiply the pair's fused score by a factor (default 0.5)
-    #     so single-lemma pairs sink below multi-lemma pairs but stay visible
-    #     to users who scroll. Available for callers who want softer filtering
-    #     than the default.
-    #   'off': no gate; preserves the pre-2026-05-20 behaviour.
+    #   'exclude': drop below-threshold pairs entirely. The default from
+    #     2026-05-20 to 2026-12-29, for benchmark CSVs and the live search alike.
+    #   'penalty' (default since 2026-12-29): multiply the pair's fused score
+    #     by a factor (default 0.5) so single-lemma pairs sink below multi-lemma
+    #     pairs but stay in the list for users who scroll.
+    #   'off': no gate; preserves the pre-2026-05-20 behaviour, and the default
+    #     when the request asks for Min Matches 1 ("Any (include semantic-only)"),
+    #     since 2026-12-29.
+    # Why the change (coordination issue 42, the owner's word of 29 December
+    # 2026): under 'exclude' a pair whose two Greek names translate to one
+    # Latin word (Iliad 1.1 and Achilleid 1.1, Πηληϊάδης and Ἀχιλλεύς to
+    # Aeaciden) counted as one lemma and vanished, and every semantic-only pair
+    # with it, so the page's "Any" setting returned the same list as "2+ words".
     crosslingual_min_lemma_matches = settings.get('crosslingual_min_lemma_matches', 2)
     lang_pair_en = 'en' in (source_language, target_language)
-    crosslingual_lemma_gate = settings.get(
-        'crosslingual_lemma_gate',
-        ENGLISH_CROSS_SETTINGS['lemma_gate'] if lang_pair_en else 'exclude')
+    if lang_pair_en:
+        default_gate = ENGLISH_CROSS_SETTINGS['lemma_gate']
+    elif settings.get('min_matches') is not None and int(settings['min_matches']) <= 1:
+        default_gate = 'off'   # the page's "Any (include semantic-only)"
+    else:
+        default_gate = 'penalty'
+    crosslingual_lemma_gate = settings.get('crosslingual_lemma_gate', default_gate)
     crosslingual_penalty_factor = settings.get('crosslingual_penalty_factor', 0.5)
     if crosslingual_lemma_gate not in ('penalty', 'exclude', 'off'):
         crosslingual_lemma_gate = 'exclude'

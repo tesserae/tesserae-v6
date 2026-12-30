@@ -23,7 +23,8 @@ def test_cross_settings_gate_default_depends_on_the_pair():
                              'source_language': 'la', 'target_language': 'en'}, settings)
     gl = sm._cross_settings({'source_id': 'a', 'target_id': 'b', 'language': 'grc',
                              'source_language': 'grc', 'target_language': 'la'}, settings)
-    assert gl.crosslingual_lemma_gate == 'exclude'
+    # 'exclude' from 2026-05-20 to 2026-12-29, 'penalty' since (issue 42).
+    assert gl.crosslingual_lemma_gate == 'penalty'
     assert en.crosslingual_lemma_gate == sm.ENGLISH_CROSS_SETTINGS['lemma_gate']
     explicit = sm._cross_settings({'source_id': 'a', 'target_id': 'b', 'language': 'la',
                                    'source_language': 'la', 'target_language': 'en'},

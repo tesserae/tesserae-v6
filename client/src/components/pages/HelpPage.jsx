@@ -3213,7 +3213,10 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                     (ἄνδρα→virum, ἔννεπε→cano), so the convergence bonus pushes it above pairs detected by only one channel.
                     The "Min Matches" setting lets you require a minimum number
                     of dictionary word matches. Set it to 1 to include semantic-only pairs, or raise it to focus on
-                    vocabulary-confirmed parallels.
+                    vocabulary-confirmed parallels. At 2 or more, a pair whose dictionary match is a single word on either
+                    side (two Greek names that translate to one Latin word, for example) keeps half its score and stays in
+                    the list; at 1 nothing is held back. Latin synonyms are compared with u and v treated as one letter,
+                    so a dictionary entry spelled <em>vasto</em> meets a text lemmatized as <em>uasto</em>.
                   </p>
                 </div>
               </div>
