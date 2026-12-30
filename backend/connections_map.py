@@ -111,6 +111,13 @@ def _latest_cache_file():
 _current_ids_cache = None
 
 
+# The id scale segments of paragraph-sized prose windows: 'prose' (the
+# October 2026 cut), 'prosem' (the middle cut of 2026-11), 'prosel' (one
+# letter to a window, 2026-12-29). Their rows carry scale 'prose' in
+# descriptions.jsonl, which is what the build reads.
+_PROSE_SCALES = ('prose', 'prosem', 'prosel')
+
+
 def _current_ids():
     """The passage index's own current window ids, loaded once per process
     (2026-09-19) -- reused both to filter drill-down edges against
@@ -203,14 +210,32 @@ def _stale_info(conn, meta):
     therefore a true before/after of the same population, not an estimate.
     """
     cache_works = {r[0] for r in conn.execute('SELECT work FROM works')}
-    current_n = 0
+    # The build (scripts/build_connections_map.py, select_subset) takes every
+    # fine window plus the prose windows of a work that has no fine windows
+    # at all (a long prose work cut into paragraph windows since 2026-10-11,
+    # Cassius Dio, Diodorus's books 1 to 5 and 18 to 20, Nonius, Martianus
+    # among them). Counting fine ids alone here reported, on 2026-12-29, a
+    # difference of 5,831 for a swap that removed 376 fine windows, because
+    # 5,455 of the cache's rows were those prose windows. Both counts are
+    # taken per work file (the build's own `work` field is per part), then
+    # kept when the file's base work is in this cache's works table.
+    fine_by_file = {}
+    prose_by_file = {}
     for window_id in _current_ids():
         parts = window_id.split(':')
-        if len(parts) < 2 or parts[1] != 'fine':
+        if len(parts) < 2:
             continue
-        work = base_work(parts[0])   # matching the works table's own ids
-        if work in cache_works:
-            current_n += 1
+        if parts[1] == 'fine':
+            fine_by_file[parts[0]] = fine_by_file.get(parts[0], 0) + 1
+        elif parts[1] in _PROSE_SCALES:
+            prose_by_file[parts[0]] = prose_by_file.get(parts[0], 0) + 1
+    current_n = 0
+    for file_id, n in fine_by_file.items():
+        if base_work(file_id) in cache_works:   # matching the works table's own ids
+            current_n += n
+    for file_id, n in prose_by_file.items():
+        if file_id not in fine_by_file and base_work(file_id) in cache_works:
+            current_n += n
     cache_n = meta.get('subset_windows')
     return {
         'cache_built_at': meta.get('built_at'),

@@ -7,6 +7,10 @@ so the state of the live site can be reconstructed from this file and
 docs/DATA_OPERATIONS.md. Method and scoring decisions, with the measurement
 behind each, are in docs/DECISIONS.md.
 
+## 2026-12-30
+
+- **Connection map: the staleness note counts the same windows the build does.** When the map's cache is older than the passage index, its API answers carry a note with the cache's window count and the current one. The current count took only line-cut windows, while the build also takes the paragraph windows of a work with no line-cut windows (Cassius Dio, Nonius, Martianus and Diodorus's books 1 to 5 and 18 to 20 among them), so on 29 December the note reported a difference of 5,831 windows for a swap that removed 376. The count now follows the build's rule. No page shows the note.
+
 ## 2026-12-29
 
 - **Pliny the Younger, Letters: one passage window per letter.** The 524 passage windows of the Letters were cut by line count and 467 of them ran across more than one letter, so a Theme Search for Pliny's wife Calpurnia inside the Letters ranked the letters to her behind mixed windows (a user's remark of 28 December through the coordination mailbox). The ten books are now cut one letter to a window, a letter over 2,400 characters split at section boundaries (364 letters, 429 windows), described and encoded like the other prose windows and installed in the live index on 29 December at 21:46 EST, with the window names, People and Places, density files and the coverage check following (docs/DATA_OPERATIONS.md, 2026-12-29 Pliny). The Calpurnia search now answers with the letters 4.19, 6.7, 7.5, 6.4 and 10.120 first. The other letter collections keep their line-count windows until the owner decides.
