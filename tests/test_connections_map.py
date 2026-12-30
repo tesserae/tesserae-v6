@@ -829,6 +829,46 @@ def test_stale_window_count_ignores_non_fine_scale_ids(client, monkeypatch, tmp_
     assert body['stale']['window_diff'] == 0
 
 
+def test_stale_window_count_counts_prose_windows_of_a_work_without_fine_ones(
+        client, monkeypatch, tmp_path):
+    """2026-12-30: the build takes the prose windows of a work file that has
+    no fine windows (select_subset), so the current count must too. Here
+    statius.thebaid's one fine window is gone and the work is now three
+    paragraph windows: the population is 5 - 1 + 3 = 7, not 4."""
+    cache_dir = tmp_path / 'cache'
+    cache_dir.mkdir()
+    old_path = str(cache_dir / 'old-fingerprint.db')
+    _build_fixture_db(old_path, built_at='2026-09-18T12:00:00', subset_windows=5)
+    current_ids = (FULL_CURRENT_IDS - {'statius.thebaid:fine:0'}) | {
+        'statius.thebaid:prosem:0', 'statius.thebaid:prosem:1', 'statius.thebaid:prosel:2'}
+    _isolate_cache_dir(monkeypatch, cache_dir, str(cache_dir / 'current-fingerprint.db'), current_ids)
+
+    status, body = _get(client, '/api/passages/map', view='work')
+    assert status == 200
+    assert body['stale']['current_window_count'] == 7
+    assert body['stale']['window_diff'] == 2
+
+
+def test_stale_window_count_skips_prose_windows_of_a_work_that_keeps_fine_ones(
+        client, monkeypatch, tmp_path):
+    # A work file with both keeps its fine windows in the build and its
+    # prose windows stay out, so they stay out of the count as well. A
+    # part of the same work with no fine windows counts its prose ones
+    # (Diodorus: books 11 to 17 by line, books 1 to 5 by paragraph).
+    cache_dir = tmp_path / 'cache'
+    cache_dir.mkdir()
+    old_path = str(cache_dir / 'old-fingerprint.db')
+    _build_fixture_db(old_path, built_at='2026-09-18T12:00:00', subset_windows=5)
+    current_ids = FULL_CURRENT_IDS | {'homer.iliad:prose:0', 'homer.iliad:prose:1',
+                                      'homer.iliad.part.2:prosem:0'}
+    _isolate_cache_dir(monkeypatch, cache_dir, str(cache_dir / 'current-fingerprint.db'), current_ids)
+
+    status, body = _get(client, '/api/passages/map', view='work')
+    assert status == 200
+    assert body['stale']['current_window_count'] == 6
+    assert body['stale']['window_diff'] == 1
+
+
 def test_stale_window_count_normalizes_part_files_to_their_base_work(client, monkeypatch, tmp_path):
     # A window id from a .part.N file must count against its base work, the
     # same normalization scripts/build_connections_map.py's norm_work() does
