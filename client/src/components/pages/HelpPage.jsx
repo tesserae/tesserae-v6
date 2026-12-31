@@ -771,8 +771,8 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
               <div className="mt-4 bg-amber-50 p-4 rounded-lg">
                 <h4 className="text-sm font-semibold uppercase tracking-wide text-amber-800 mb-2">Individual Channels</h4>
                 <p className="text-amber-700 text-sm">
-                  You can also run individual channels (Lemma, Exact, Semantic, etc.) by changing the Match Type dropdown.
-                  This is useful when you want to isolate a specific kind of similarity, but fusion is recommended for general use.
+                  The Phrases search always runs every channel. To isolate one kind of similarity, open <strong>Channels and weights (advanced)</strong> in
+                  the search settings and uncheck the channels you do not want, so that only the one you keep runs. The full set is recommended for general use.
                 </p>
               </div>
             </div>
@@ -782,9 +782,9 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
             <div className="prose max-w-none">
               <h3 className="text-2xl font-bold text-gray-900 pb-2 border-b border-gray-200 mb-4">Match Types</h3>
               <p className="text-gray-700 mb-4">
-                The default Phrases search runs all channels together (<strong>Fusion</strong>). You can also run a
-                <strong> single method</strong> on its own (choose it from the Match Type dropdown) when you want just one kind of
-                match, such as only exact quotations or only sound. Here is what each method (channel) detects:
+                The Phrases search runs all channels together (<strong>Fusion</strong>). You can also run a
+                <strong> single method</strong> on its own, by unchecking the others under <strong>Channels and weights (advanced)</strong> in the
+                search settings, when you want just one kind of match, such as only exact quotations or only sound. Here is what each method (channel) detects:
               </p>
               <h4 className="text-lg font-semibold text-gray-900 mt-6 mb-2">The Detection Channels</h4>
               <div className="space-y-3">
@@ -799,6 +799,7 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 </div>
                 <div className="border-l-4 border-gray-300 pl-3">
                   <p className="text-sm text-gray-700"><strong>Semantic (AI):</strong> Uses SPhilBERTa neural embeddings to detect lines with similar meaning, even with completely different vocabulary.</p>
+                  <p className="text-sm text-gray-700 mt-2"><strong>Semantic channel limits.</strong> The channel compares SPhilBERTa vectors and reports nothing below a cosine of 0.5. For each line it keeps the 100 closest lines of the other text. Its weight is 1.0 (Rare word 7.0, Quotation 10.0). A pair only this channel finds shares no word, so the rarity rule leaves it 0.25 percent of its score and it ranks deep in the list. The Cross-Language default, 2+ words, leaves out pairs found by meaning alone. Any admits them.</p>
                 </div>
                 <div className="border-l-4 border-gray-300 pl-3">
                   <p className="text-sm text-gray-700"><strong>Dictionary:</strong> Detects synonym substitution (<em>uariatio</em>) using about 29,500 curated Latin word pairs, such as <em>gladius/ensis</em>, <em>mare/pontus</em>.</p>
@@ -818,6 +819,10 @@ export default function HelpPage({ initialSection = null, initialAnchor = null, 
                 <div className="border-l-4 border-gray-300 pl-3">
                   <p className="text-sm text-gray-700"><strong>Verbatim Quotation:</strong> Finds runs of three or more identical consecutive words, in every language. It carries the most weight of any channel, because an exact run is the strongest sign of quotation, and it matters most where authors quote their sources directly, as Coptic writers quote scripture without citation. See the <button type="button" onClick={() => setActiveSection('coptic')} className="text-red-600 hover:underline">Coptic Search</button> section for an example.</p>
                 </div>
+              </div>
+              <h4 className="text-lg font-semibold text-gray-900 mt-6 mb-2">After the Channels: Surrounding Passages</h4>
+              <div className="border-l-4 border-gray-300 pl-3">
+                <p className="text-sm text-gray-700"><strong>Surrounding passages (adjustment):</strong> After the channels are combined, the 3,000 highest-scoring pairs are checked against the passage index that Theme Search uses. Each line belongs to a passage window with a vector that describes its content, and when the two lines' windows are closer in content than is usual for these two works (above the 90th percentile of a sample of 4,000 of the two works' window pairs, with full credit at the 99.5th), the pair's combined score is raised by up to 15 percent. A pair whose surroundings are no more alike than usual keeps its score, and no score is lowered. The adjustment runs after the channels, has no weight box in <strong>Channels and weights (advanced)</strong>, and cannot be turned off. It has run since August 2026.</p>
               </div>
               <p className="text-gray-600 text-sm mt-3">
                 Which channels run depends on the data a language has. The synonym dictionary needs a synonym list and the syntax channels need grammatical parses. Each language's page says which it has.

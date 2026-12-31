@@ -10,7 +10,7 @@ import { fetchFusionDefaultWeights } from '../../utils/api';
 // that runs together with Syntax and isn't separately tunable.
 // The table itself lives in utils/channels.js, shared with the findings block
 // above the results assistant, so the two panels use one vocabulary.
-import { CHANNEL_LABELS, channelDescription } from '../../utils/channels';
+import { CHANNEL_LABELS, channelDescription, channelLabel } from '../../utils/channels';
 
 const SearchSettings = ({ settings, setSettings, showAdvanced, setShowAdvanced, language = 'la' }) => {
   const stopwordExamples = {
@@ -533,6 +533,20 @@ const SearchSettings = ({ settings, setSettings, showAdvanced, setShowAdvanced, 
                   );
                 })}
               </div>
+              {showChannelNotes && (
+                // Two parts of the search have no weight box (owner's word of
+                // 30 December 2026, coordination issue 46): the structural
+                // syntax path, which runs with Syntax, and the adjustment for
+                // surrounding passages, which runs after the channels.
+                <div className="mt-3 text-[11px] leading-snug text-gray-500 space-y-1" data-testid="channels-without-weights">
+                  <p data-testid="channel-note-syntax_structural">
+                    <span className="font-medium text-gray-700">{channelLabel('syntax_structural')}</span> runs with Syntax where the language has grammatical parses, and has no box of its own. {channelDescription('syntax_structural')}
+                  </p>
+                  <p data-testid="channel-note-context">
+                    <span className="font-medium text-gray-700">{channelLabel('context')}</span> is an adjustment after the channels are combined, raising a pair's score by up to 15 percent when the surrounding passages are alike, and cannot be turned off. {channelDescription('context')}
+                  </p>
+                </div>
+              )}
               <div className="mt-3 flex items-center gap-3">
                 <button
                   type="button"
