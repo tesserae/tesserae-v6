@@ -37,7 +37,12 @@ describe('SearchSettings channels panel: help link and notes', () => {
     expect(await screen.findByTestId('channel-note-lemma')).toHaveTextContent(/shared lemmata/);
     // Only channels with a tuned default are listed, so the second check is on sound.
     expect(screen.getByTestId('channel-note-sound')).toHaveTextContent(/trigrams/);
+    // The two that run without a weight box (owner's word of 30 December 2026):
+    // the structural syntax path and the adjustment for surrounding passages.
+    expect(screen.getByTestId('channel-note-syntax_structural')).toHaveTextContent(/no shared lemma/);
+    expect(screen.getByTestId('channel-note-context')).toHaveTextContent(/15 percent/);
     fireEvent.click(screen.getByTestId('channels-notes-toggle'));
     expect(screen.queryByTestId('channel-note-lemma')).toBeNull();
+    expect(screen.queryByTestId('channel-note-context')).toBeNull();
   });
 });
